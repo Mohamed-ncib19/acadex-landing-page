@@ -13,13 +13,13 @@ The rebuild can start with the foundation while most items are open, using expli
 
 `DISCOVERY.md` §12 recommends **Next.js App Router + TypeScript + Tailwind + next-intl** on Vercel. The existing custom static generator can serve static pages and serverless endpoints, but it has no SSR/application runtime; the admin, auth and private delivery would require a bespoke framework around it.
 
-**Decision needed:**
+**Decision (2026-11-30):**
 
-- [ ] Approve Next.js (recommended) or keep the custom static generator.
-- [ ] Base the rebuild on `content-redesign` (contains the completed content-page redesign, not yet merged) or on `main`.
-- [ ] Confirm the production branch and whether `content-redesign` should be merged first.
+- [x] **Next.js App Router + TypeScript + Tailwind + next-intl** on Vercel. The custom static generator is retired.
+- [x] Base the rebuild on `content-redesign` (contains the completed content-page redesign, not yet merged). Tag `pre-rebuild` before the migration.
+- [ ] Confirm whether `content-redesign` should be merged into `main` before the first production deploy, or whether the rebuild branch should merge directly.
 
-**Safe default until answered:** no production code changes; discovery only.
+**Safe default until answered:** build on `rebuild/funnel` from `content-redesign`; keep `main` as the production rollback. See `docs/superpowers/specs/2026-11-30-funnel-rebuild-design.md`.
 
 ---
 
@@ -37,20 +37,18 @@ The desktop app does not accept `ACX-L`. Its existing, unchangeable activation f
 
 The website cannot produce a working `ACX-A` code without both the customer’s `ACX-R` request code and the private key.
 
-**Decision needed:** choose one:
+**Decision (2026-11-30): Option A.**
 
-- [ ] **A. `ACX-L` is only a lead/licence reference.** Mark paid → private installer link + `ACX-L`; customer installs, sends the `ACX-R` shown by the app; owner/admin then issues the `ACX-A`. This matches the desktop app today.
-- [ ] **B. Collect `ACX-R` before payment.** After the demo, the customer installs or opens the app, sends the request code, then pays; “Mark paid” can issue the code immediately.
-- [ ] **C. Sign on the web admin.** Store the private key (or call a signing service) so “Mark paid” can generate `ACX-A`. Requires explicit key-custody, access and rotation approval.
-- [ ] **D. Keep manual issuance.** “Mark paid” sends the private link; the owner issues the code with the existing local CLI.
+- [x] **`ACX-L` is only a lead/order reference.** Mark paid → private installer link + `ACX-L`; the customer installs, sends the `ACX-R` shown by the app; the owner issues the `ACX-A` with the existing offline tool. The signing key stays offline.
+- [x] `ACX-L-XXXXXX` is a human-readable dossier reference, not an activation code.
+- [x] The confirmation page displays it at quiz completion, clearly labelled “référence de dossier”.
+- [x] The website shows it on the confirmation page; the admin includes it in the WhatsApp delivery message. No automatic customer e-mail in v1.
 
-**Also confirm:**
+**Still open:**
 
-- [ ] Is `ACX-L-XXXXXX` intended as a human-readable lead reference, an order reference, or an actual activation code?
-- [ ] Should the success page display it at quiz completion, or only after payment?
-- [ ] Should the code be shown to the customer by the website, e-mail, WhatsApp, or all three?
-- [ ] What expiry, if any, should a licence have? The desktop supports perpetual or dated codes; the current site markets “lifetime”.
-- [ ] What happens on a second PC or a replacement PC? The current app binds one licence to one machine and requires a reissue.
+- [ ] What expiry, if any, should a licence have? The desktop supports perpetual or dated codes; the current site markets “lifetime” (`B7`, `A10`).
+- [ ] What happens on a second PC or a replacement PC? The current app binds one licence to one machine and requires a reissue (`B8`).
+- [ ] Confirm the final French/English/Arabic wording that explains the `ACX-R` → `ACX-A` step to the customer (`B6`).
 
 **Safe default until answered:** treat `ACX-L` as a reference only; never promise that it activates the app; never generate an activation code.
 
@@ -72,7 +70,7 @@ The current `/download` is a public 307 to `https://acadex-backup.zglm.workers.d
 
 ---
 
-### A4. Database, rate limiting and background jobs — before Phase 5
+### A4. Database, rate limiting and background jobs — before Phase 4
 
 The brief requires `leads`, `lead_events`, `orders`, admin sessions and per-IP rate limiting. The current site has none of these.
 
@@ -89,7 +87,7 @@ The brief requires `leads`, `lead_events`, `orders`, admin sessions and per-IP r
 
 ---
 
-### A5. Owner notification channels — before Phase 5
+### A5. Owner notification channels — before Phase 4
 
 A lead must be saved even if notification fails.
 
@@ -138,7 +136,7 @@ A lead must be saved even if notification fails.
 
 ---
 
-### A8. Admin authentication and access — before Phase 6
+### A8. Admin authentication and access — before Phase 5
 
 **Decision needed:**
 
