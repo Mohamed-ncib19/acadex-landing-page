@@ -315,8 +315,10 @@ Public messages:
 
 Claim policy:
 
-- `src/config/claims.ts` is a typed register of product claims, each with `id`, `status` (`approved|pending|rejected`), `ownerApprovedAt` and source.
-- A `<Claim id="…">` renders only approved claims. Pending/rejected claims render nothing; `pnpm content:check` fails if a published page references one.
+- `src/config/claims.ts` is a typed register of product claims, each with `id`, `status` (`approved|verified|pending|rejected`), `ownerApprovedAt`, `verifiedAt` and source.
+- `approved` means the owner has approved the public wording. `verified` means the builder has checked the factual feature against the current desktop code or an approved capture, and the public wording is neutral. `verified` claims may not make a comparison, statistic, guarantee or legal statement. `pending` and `rejected` claims never render.
+- A `<Claim id="…">` renders `approved` and `verified`; `pnpm content:check` fails if a published page references `pending` or `rejected`.
+- Existing FR/AR copy is source material, not approval. The builder seeds the register: facts that can be verified in the desktop code become `verified` with the evidence; anything comparative, statistical, guaranteed or legal stays `pending` until the owner approves it. Phase 3 can publish verified facts without waiting for a blanket approval.
 - No statistics, percentages, customer counts, savings, ratings, awards, “best”, “#1”, “leader”, “trusted by” or guarantees unless the owner has supplied them with permission.
 - No testimonials, client names or logos by default. `src/content/testimonials.ts` starts empty; the section renders only when it contains permitted entries.
 - No founder photo until supplied. The founder section uses a neutral panel and an approved factual paragraph.
@@ -450,7 +452,7 @@ Quiz state persists answers in `sessionStorage` only; no PII is stored before su
 }
 ```
 
-`website` is the honeypot. The server does not trust client scores, pack recommendations or attribution.
+`website` is the honeypot. The server does not trust client scores, pack recommendations or attribution. A retry may also send `confirmationToken`, the raw token the client received from the first successful response; it is optional and never persisted in the request log.
 
 Server sequence:
 
@@ -460,13 +462,14 @@ Server sequence:
 4. Validate with zod: UUID event id, locale enum, all five answer ids, name 2–80 characters without control characters, Tunisian phone, consent true, honeypot empty.
 5. Normalise the phone to `+216XXXXXXXX` (accept local 8 digits, `+216`, `00216`, spaces, dashes; reject other country codes).
 6. Recompute score, band and pack from `quiz.ts`.
-7. Insert lead, `created`/`quiz_completed` lead events and notification outbox rows in one transaction. `event_id` is unique; a duplicate returns the existing reference and confirmation URL without creating another lead.
-8. Commit. Then attempt owner notification with a short timeout. A provider failure updates the outbox to pending/failed and never rolls back the lead.
-9. Return `201` with `reference`, `confirmationUrl`, `recommendedPack` and `scoreBand`.
+7. Insert lead, `created`/`quiz_completed` lead events and notification outbox rows in one transaction. `event_id` is unique; a duplicate does not create another lead.
+8. On a duplicate, if the client sent a `confirmationToken` whose SHA-256 matches the stored hash and the token has not expired, return the existing reference and the same URL. Otherwise rotate the confirmation token, update its hash and expiry, and return the new URL; the previous confirmation link stops working. This keeps the raw token out of the database while making a network retry safe.
+9. Commit. Then attempt owner notification with a short timeout. A provider failure updates the outbox to pending/failed and never rolls back the lead.
+10. Return `201` with `reference`, `confirmationUrl`, `recommendedPack` and `scoreBand`. A duplicate returns `200` with the same shape.
 
 `ACX-L-XXXXXX` uses the Crockford alphabet `0123456789ABCDEFGHJKMNPQRSTVWXYZ`, six characters, generated with `crypto.randomBytes` and a unique constraint with retry.
 
-The confirmation URL contains a 32-byte base64url token. Only its SHA-256 hash and a 30-day expiry are stored. The page shows no phone number and no full attribution.
+The confirmation URL contains a 32-byte base64url token. Only its SHA-256 hash and a 30-day expiry are stored. The page shows no phone number and no full attribution. The client may keep the raw token in memory/`sessionStorage` for a retry, but it is never logged or stored server-side.
 
 Error responses are `{ ok: false, error: { code, message } }`; messages are localized by the client from the code, and no PII or stack trace is returned. If the database is unavailable, the API returns 503 and the quiz shows a direct WhatsApp fallback.
 
@@ -490,8 +493,10 @@ PostgreSQL with Drizzle migrations. Closed sets use `pgEnum`; open event names u
 - `recommended_pack` enum (`essentiel`,`plus`,`complet`)
 - `status` enum (`new`,`contacted`,`demo_booked`,`demo_done`,`won`,`lost`,`spam`)
 - `source` jsonb (UTM, fbclid, referrer, landing path)
-- `meta_consent` boolean
-- `consent_at` timestamptz
+- `meta_consent` boolean (effective analytics permission at submission)
+- `meta_consent_mode` enum (`notice`,`opt-in`)
+- `meta_consent_at` timestamptz nullable (null when permission came from the notice default, not an explicit choice)
+- `consent_at` timestamptz (contact consent, separate from analytics)
 - `consent_version` text
 - `notification_status` enum (`pending`,`sent`,`failed`,`skipped`)
 - `created_at`, `updated_at`, `last_contacted_at`, `demo_at`
@@ -525,8 +530,11 @@ Indexes: lead_id + created_at, type.
 - `status` enum (`pending`,`paid`,`delivered`,`refunded`,`cancelled`)
 - `payment_method` text, `payment_reference` text, `paid_at` timestamptz
 - `delivery_token_hash` text, `delivery_token_expires_at` timestamptz
-- `delivery_download_count` integer default 0, `delivery_last_download_at` timestamptz
-- `delivered_at` timestamptz
+- `delivery_download_count` integer default 0, `delivery_first_downloaded_at` timestamptz, `delivery_last_download_at` timestamptz
+- `request_code` text nullable (the customer’s `ACX-R-…`, validated for shape, never decoded or signed by the website)
+- `activation_issued_at` timestamptz nullable (owner issued `ACX-A` offline)
+- `activation_confirmed_at` timestamptz nullable (customer confirmed the app is activated)
+- `delivered_at` timestamptz nullable (admin marked the order delivered)
 - `purchase_event_id` uuid unique, `purchase_sent_at` timestamptz
 - `notes` text
 - `created_at`, `updated_at`
@@ -583,8 +591,10 @@ Retention periods are configurable and remain an owner decision. Default: leads/
 - Delivery link: 32-byte token, SHA-256 hash stored, 72-hour expiry, maximum three downloads, `no-store`, `noindex`. Regenerating invalidates the previous hash.
 - The download route verifies the hash, increments the count and redirects to a short-lived signed storage URL. If storage is not configured, the admin page disables delivery and explains what is missing; mark paid still works.
 - Storage adapter: `local` for development and S3-compatible private storage (Cloudflare R2/S3) for production, selected by env. Vercel Blob can be added behind the same interface after the owner chooses a provider. The public Worker installer feed is not used.
+- **The public feed is a launch blocker.** The current `https://acadex-backup.zglm.workers.dev/updates/latest` feed remains independently reachable even after the website stops linking to it. Private delivery is only true when the owner disables or rotates that public feed and points desktop CI at the private storage. That is an external ops change in the desktop project, not something this website can do alone. Until it happens, the site must not claim the installer is private; the launch checklist stays blocked.
 - The admin generates a locale-specific WhatsApp message containing the customer name, `ACX-O` order reference, private link, `ACX-L` lead reference and the exact instruction: install, open Acadex, send the `ACX-R` shown on the activation screen, then receive `ACX-A`. The admin reviews and sends; the token is never logged.
-- “Mark delivered” is a manual confirmation after the customer reports a successful install.
+- Licence record: the admin pastes the customer’s `ACX-R` into the order (shape-validated only; the website never decodes or signs it), records when the owner issued `ACX-A` offline, and records when the customer confirms activation. The full `ACX-A` is not stored; it can be reissued from the request code with the owner’s offline tool.
+- “Mark delivered” means the customer confirmed the app is installed **and activated**. A downloaded installer alone is not delivered; the order remains `paid` until activation is confirmed. The funnel’s delivered stage uses `activation_confirmed_at`/`delivered_at`, not the download count.
 
 ### 9.13 Admin
 
@@ -593,11 +603,11 @@ Retention periods are configurable and remain an owner decision. Default: leads/
 - CSRF: random token stored in the session row, rendered as a hidden field in every mutating form, compared timing-safely, plus origin checks.
 - Provisioning: `pnpm admin:create` prompts for email/password, generates a TOTP secret and recovery codes, prints the otpauth URL once and stores only hashes/encrypted secret. `pnpm admin:reset` resets password/TOTP. No public signup or email reset.
 - All admin routes are `noindex, nofollow`, `Cache-Control: no-store`, and protected by a server-side layout check plus per-action checks. Admin is French-only with strings in `messages/admin.fr.json`.
-- Dashboard: funnel counts and conversion rates by date range; recent leads; orders awaiting payment; failed notifications.
+- Dashboard: two distinct views. **Pipeline** is a current-status snapshot (new, contacted, demo booked, demo done, won, lost) for the leads currently in that state. **Funnel** is a cohort view: leads created in the selected date range, counted once per stage they actually reached (via `lead_events`), even if an admin skipped a status. Conversion is stage leads / cohort leads; skipped stages are not backfilled. Revenue is reported separately as the sum of `orders.amount_millimes` with `paid_at` in the range, so a lead with multiple orders counts once in the funnel but all paid orders count in revenue. Source and pack breakdowns use the cohort.
 - Leads: filter by status, pack, score band, locale and date; search by name, phone or reference; paginated; phone masked in the list, full in detail. Detail: answers, score, recommendation, source, consent, timeline, notes, status change, create order, WhatsApp, resend notification, mark spam.
-- Orders: list/filter; detail with payment details, mark paid, generate/regenerate delivery link, copy WhatsApp message, mark delivered, mark refunded/cancelled.
+- Orders: list/filter; detail with payment details, mark paid, generate/regenerate delivery link, copy WhatsApp message, licence panel (paste `ACX-R`, record `ACX-A` issued, record activation confirmed), mark delivered, mark refunded/cancelled.
 - CSV export: leads and orders, filter-aware, UTF-8 BOM, formula-injection protection, `no-store`, audited.
-- Funnel view: new → contacted → demo booked → demo done → paid → delivered, with conversion percentages and source/pack breakdown. No PII in aggregate views.
+- Funnel view: new → contacted → demo booked → demo done → paid → delivered, using the cohort definition above. No PII in aggregate views.
 
 ### 9.14 Meta measurement and consent
 
@@ -619,8 +629,17 @@ Implementation:
 - CAPI client posts to the configured Graph API version with `action_source: website`, `event_source_url`, `client_ip_address`, `client_user_agent`, `fbc`/`fbp`, hashed `em`/`ph` where applicable, and `test_event_code` in non-production. Timeout 5 seconds; failures are logged without PII and never break the user flow.
 - Hashing: SHA-256 of lowercased/trimmed names and E.164 digits for phone. No raw phone/name in CAPI logs.
 - Attribution: first-party `acx_attr` cookie, 30 days, HttpOnly/Secure/SameSite=Lax, stores UTM fields, `fbclid`, `gclid`, referrer, landing path and first/last seen. Middleware captures it. A `_fbc` cookie is set from `fbclid`; a first-party `_fbp` is generated if absent. The lead stores the source object; the admin displays it.
-- Consent: `CONSENT_MODE=notice|opt-in` server env. `notice` shows a dismissible notice and allows analytics until refused; `opt-in` blocks Pixel and CAPI until accepted. The `acx_consent` cookie is first-party, 6 months, `granted|denied`. Pixel loads only when granted; CAPI endpoints read the same cookie and default according to the mode. The lead records `meta_consent` and `consent_at`.
-- CSP allows `connect.facebook.net` for scripts and `www.facebook.com`/`graph.facebook.com` for connections only when Meta is configured; `script-src` uses a nonce for Next and the Pixel loader. Other security headers stay strict.
+- Consent state is explicit. The `acx_consent` cookie is first-party, 6 months, `granted|denied`, and absent means no choice yet:
+
+  | Cookie | `CONSENT_MODE=notice` | `CONSENT_MODE=opt-in` |
+  | --- | --- | --- |
+  | absent | allowed; notice is shown | denied; banner is shown |
+  | `granted` | allowed | allowed |
+  | `denied` | denied | denied |
+
+  The banner sets the cookie and reloads so the Pixel cannot remain loaded after a refusal. The lead stores `meta_consent` (effective permission), `meta_consent_mode` and `meta_consent_at` (null when the notice default, not an explicit choice, granted permission). Contact consent is separate: `consent_at` and `consent_version`.
+- Pixel loading: a first-party `/meta-pixel.js` loader is injected only when analytics is allowed. It reads its pixel id/event id from data attributes, loads `https://connect.facebook.net/en_US/fbevents.js`, initializes and calls the event. There is no inline third-party bootstrap. CAPI endpoints read the same consent cookie and apply the same defaults.
+- CSP strategy: static marketing pages use `script-src 'self' 'unsafe-inline' https://connect.facebook.net` because Next injects its bootstrap inline and the page has no user-generated HTML. Quiz, confirmation and admin are dynamic and use a per-request nonce (`'nonce-…'`, no `'unsafe-inline'`). `style-src` allows `'self' 'unsafe-inline'`; `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`. If the owner later requires a nonce everywhere, marketing pages must become dynamic; that tradeoff is recorded in §10.
 - The old Plausible/Umami/GA4 layer is retired. A secondary provider can be added later behind the same consent gate.
 
 ### 9.15 SEO, metadata and redirects
@@ -641,7 +660,7 @@ Implementation:
 - Password hashing with Node `crypto.scrypt` (per-user salt, 64-byte output, timing-safe compare). TOTP secret encrypted at rest with AES-256-GCM using `AUTH_SECRET`; recovery codes hashed and one-time.
 - All mutations validate with zod, check same-origin, and re-check the admin session. Public endpoints have body caps, honeypots and rate limits.
 - SQL through Drizzle parameterised queries. Admin notes rendered as text, never HTML. MDX is repository content, not user input.
-- Security headers: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `frame-ancestors 'none'`, CSP with nonce. Admin and API `no-store`.
+- Security headers: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `frame-ancestors 'none'`, and the hybrid CSP described in §9.14 (static marketing allowlist, dynamic nonce for quiz/confirmation/admin). Admin and API `no-store`.
 - No PII in logs, error messages or analytics. IP addresses are hashed for rate limiting. Phone/name are hashed before CAPI.
 - CSV exports are authenticated, audited, `no-store`, and protected against formula injection.
 - Data retention and erasure procedures are documented; automatic deletion is not enabled until the owner approves a retention period.
@@ -668,7 +687,7 @@ Performance strategy: static marketing pages, system Latin fonts, Arabic font on
 ### 9.18 Testing and CI
 
 - Unit (Vitest): quiz scoring/pack matrix, phone/name validation, TND formatting, reference/token generation, CSV escaping, CAPI hashing/payload/dedup, consent gating, pathname mapping, content key parity/frontmatter/claim checks.
-- Integration (Vitest + real PostgreSQL test database): lead creation/idempotency/rate limit/honeypot/origin, notification failure does not roll back, confirmation token lookup/expiry, admin login/TOTP/session/CSRF, mark paid + Purchase once, delivery token hash/expiry/download count, CSV export, funnel queries.
+- Integration (Vitest + real PostgreSQL test database): lead creation/idempotency/rate limit/honeypot/origin, duplicate token echo/rotation, consent defaults in both modes, notification failure does not roll back, confirmation token lookup/expiry, admin login/TOTP/session/CSRF, mark paid + Purchase once, delivery token hash/expiry/download count, `ACX-R` recording/activation states, CSV export, pipeline/funnel cohort queries.
 - E2E (Playwright): quiz → lead → confirmation; invalid token; WhatsApp Contact event; admin login → lead → order → mark paid → delivery link; CSV; locale switching/cookie/root redirect; `/download` 301; no public download; RTL and mobile layouts; axe scans.
 - Visual checks: screenshots at 360/768/1280 for fr/en/ar; light/dark section contrast.
 - Lighthouse CI against a production build for home, pricing, quiz and Arabic home.
@@ -687,6 +706,12 @@ Performance strategy: static marketing pages, system Latin fonts, Arabic font on
 - Monitoring: `/api/health` (DB/config check, no secrets), Vercel logs, failed-notification panel, optional Sentry.
 - Launch: verify `/download` 301, no public installer, sitemap/robots, hreflang, admin noindex, Meta test events, a real end-to-end paid order in staging.
 
+### 9.20 Migration from Notion
+
+The current leads/orders live only in Notion. The default is **no automatic import**: the new admin starts with new leads and orders, and the old Notion database remains a read-only archive. This avoids inventing statuses, preserving stale references, or firing Meta events for historical purchases.
+
+If the owner wants continuity, a one-time import script can map exported Notion rows into `leads`/`orders`, preserve `ACX-O` references where they exist, deduplicate by reference/phone, mark `source.imported = true`, and import notes as `lead_notes`. It must not send notifications or Meta events, and it must be reviewed on staging before touching production. This is a separate scope decision, not part of the default build.
+
 ## 10. Builder calls to check
 
 These are implementation decisions I made because the brief or the project leaves them open. They are not owner facts; correct any you disagree with.
@@ -702,25 +727,34 @@ These are implementation decisions I made because the brief or the project leave
 9. Use the lead/order status sets in §9.10; allow free admin transitions with audit, auto-set lead `won` on paid.
 10. Use Postgres-backed fixed-window rate limits rather than Redis.
 11. Use Node `scrypt` + TOTP + database sessions for the single owner account; CLI provisioning/reset, no email reset.
-12. Send all six Meta events to Pixel and CAPI with shared event ids; Purchase is server-only.
+12. Pixel fires the five browser events; CAPI receives all six with shared event ids; Purchase is server-only.
 13. Default `CONSENT_MODE=notice`; no Pixel until the owner supplies a Pixel ID and chooses the legal mode.
 14. Default `CALLBACK_PROMISE` to a no-time-guarantee sentence until the owner supplies exact wording.
 15. Default legal pages to draft/noindex until owner/lawyer copy is approved.
 16. Retire `hero.webp` and any screenshot with identifiable data; publish only audited assets.
 17. Use Cairo Arabic (existing OFL) and the system Latin stack; no new Latin webfont.
-18. Use a claims register and render only approved claims; no testimonials/stats by default.
+18. Use a claims register; render `approved` and builder-`verified` factual claims, never pending/rejected. No testimonials/stats by default.
 19. Implement delivery storage as a `local|s3` adapter; Vercel Blob can be added later.
 20. Use an outbox + immediate attempt + cron retry for owner notifications; no customer auto-email in v1.
+21. Static marketing pages use an allowlist CSP with `'unsafe-inline'` for Next’s bootstrap; quiz/confirmation/admin use a nonce and are dynamic. If nonce everywhere is required, marketing pages become dynamic.
+22. Idempotent lead retries may echo the raw confirmation token; a matching hash returns the same URL, otherwise the token rotates and the old link dies. Only the hash is stored.
+23. Consent defaults: absent cookie is allowed in `notice`, denied in `opt-in`; the banner reloads after a choice.
+24. Record the customer’s `ACX-R`, `ACX-A` issue date and activation confirmation on the order; “delivered” means activated, not merely downloaded.
+25. Funnel reporting uses a lead cohort created in the date range and stage-reached events; pipeline is a separate current-status view; revenue is summed by `paid_at`.
+26. Start with no Notion import; the old database is a read-only archive. A one-time import is separate scope if requested.
+27. Treat the public Worker installer feed as a launch blocker until the owner disables/rotates it and repoints desktop CI.
 
 ## 11. Owner decisions still open
 
 `OPEN_ITEMS.md` remains the full register. The rebuild can start on the defaults above, but these must be answered before the phase that depends on them:
 
-- Before Phase 3 (public pages): final contact details (A14), callback promise (A11), demo method (A12), quiz copy/weights approval (A13), founder photo/bio (B1), testimonials or explicit “none” (B2), claim verification (B3), screenshot/video approval and PII anonymisation (B4/B5), pricing/pack confirmation (B7), content/blog scope (B9), legal page scope (B10).
-- Before Phase 4 (leads): database provider/retention (A4), notification channels (A5).
-- Before Phase 5 (paid delivery): installer hosting (A3), admin account/security details (A8), payment methods/invoicing (A9), second-PC policy (B8).
+- Before Phase 3 (public pages): final contact details (A14), callback promise (A11), demo method (A12), founder photo/bio (B1), testimonials or explicit “none” (B2), claim verification (B3), screenshot/video approval and PII anonymisation (B4/B5), pricing/pack confirmation (B7), content/blog scope (B9), legal page scope (B10).
+- Before Phase 4 (leads): database provider/retention (A4), notification channels (A5), quiz copy/weights approval (A13).
+- Before Phase 5 (paid delivery): installer hosting and public-feed shutdown/CI ownership (A3), admin account/security details (A8), payment methods/invoicing (A9), second-PC policy (B8), existing Notion data decision (A15).
 - Before Phase 6 (measurement): Pixel ID/CAPI token/domain verification, consent mode and banner copy (A6, C8), attribution storage details (C3).
 - Before Phase 7 (launch): final domain/redirects (A7), legal copy/lawyer review (A10), native Arabic/English review (B6), performance/accessibility budgets (C6), hosting/CI plan (C7).
+
+The builder seeds the claims register and publishes only builder-verified facts during Phase 3. The owner still reviews the `pending` claims list before launch; a pending claim is never published just because the page exists.
 
 Where an item is unanswered, the build uses a visible draft placeholder, a feature flag, or omits the claim. It never publishes an invented fact.
 
@@ -744,28 +778,32 @@ Each phase ends with `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` an
 
 1. `/fr`, `/en`, `/ar` exist for home, both segments, four features, pricing, quiz, confirmation and legal pages; RTL, hreflang and `x-default` are correct; root uses cookie → `Accept-Language` → French.
 2. All public copy is in locale files/MDX; no hardcoded strings; Arabic uses Latin “Acadex”, Latin digits and `DT`; TND is the only currency.
-3. No public download: `/download` is 301 to the locale home; no download section, CTA, schema URL or public installer feed; the installer is reachable only through a hashed, expiring token.
+3. No public download from the website: `/download` is 301 to the locale home; no download section, CTA or schema URL; the website installer route is reachable only through a hashed, expiring token. The separate public Worker feed is disabled/rotated before launch; until then, criterion 3 is not met and the launch is blocked.
 4. The quiz has five questions, progress, Back, auto-advance, micro-reactions and no PII before result/contact; recommendation and score are server-recomputed from config.
 5. A successful lead returns `ACX-L-XXXXXX`, shows `CALLBACK_PROMISE` and WhatsApp, and no download; the confirmation page is clear that `ACX-L` is a reference, not an activation code.
 6. `POST /api/leads` has zod validation, honeypot, per-IP rate limit, origin check and `event_id` idempotency; a notification failure never loses the lead.
 7. Admin is noindex, authenticated with password + TOTP + revocable sessions + CSRF; it lists/filters/opens leads, notes, status, orders, marks paid, generates the private link, generates the WhatsApp message, exports CSV and shows the funnel.
-8. Mark paid fires Purchase exactly once, sends the private link, and stores only the token hash; the delivery link expires and has a download cap.
-9. Meta Pixel + CAPI send PageView, QuizStart, QuizComplete, Lead, Contact and Purchase with shared event ids; 30-day UTM/fbclid attribution is stored; phone/name are hashed; consent mode is honored.
+8. Mark paid fires Purchase exactly once, sends the private link, and stores only the token hash; the delivery link expires and has a download cap. The order records the customer’s `ACX-R`, when `ACX-A` was issued offline and when activation was confirmed; “delivered” means activated.
+9. The browser Pixel fires PageView, QuizStart, QuizComplete, Lead and Contact; CAPI receives those five plus the server-only Purchase, all with shared event ids; 30-day UTM/fbclid attribution is stored; phone/name are hashed; consent mode is honored.
 10. The design uses the tokens, calm dark/light rhythm, system Latin + self-hosted Arabic, 360-first layout, logical properties, no popups/carousels/emoji/struck prices/ribbons/stats/transcript/home comparison.
 11. Feature pages and pricing are restyled in all three languages; every CTA goes to the quiz.
 12. Lighthouse/axe budgets in §9.17 pass on key pages; the funnel works by keyboard and at 360 in all locales.
-13. No invented claims, testimonials, logos, statistics, guarantees or scarcity; claims render only from the approved register.
+13. No invented claims, testimonials, logos, statistics, guarantees or scarcity; claims render only from the `approved` or builder-`verified` register, and pending claims are never published.
 14. The desktop app, licence format, activation logic and signing key are untouched.
 15. `README.md`, `.env.example`, migrations, runbook and the admin provisioning instructions are current.
+16. The Notion migration decision is recorded; if no import is chosen, the old database remains a read-only archive, and no historical Meta events or notifications are fired.
+17. The public Worker feed is disabled or rotated, and desktop CI publishes to private storage, before the launch is declared complete.
 
 ## 14. Risks and mitigations
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
 | Customers expect `ACX-L` to activate the app | Support confusion | Label it “référence de dossier”; explain the `ACX-R` → `ACX-A` step on the confirmation page, in the admin message and in the FAQ |
-| Installer storage is not truly private | Public installer leak | Token gate + private S3/R2 signed URL; never reuse the public Worker feed; verify with an unauthenticated request in staging |
+| Installer storage is not truly private | Public installer leak | Token gate + private S3/R2 signed URL; disable/rotate the public Worker feed and repoint desktop CI; verify with an unauthenticated request in staging; launch blocker until then |
 | Existing screenshots contain real PII | Privacy harm | Asset audit; re-capture with demo data or redact; do not copy to `public/` until approved |
-| Current copy contains unverified claims | Misleading marketing | Claims register; content check; owner verification before publish |
+| Current copy contains unverified claims | Misleading marketing | Claims register; builder-verified facts publish, pending/legal claims wait for owner approval; content check |
+| Existing Notion data is stranded | Lost follow-ups | Owner decides: read-only archive or one-time reviewed import; no historical Meta events/notifications |
+| Static marketing CSP allows inline scripts | Weaker XSS defense | No user-generated HTML; dynamic nonce on quiz/confirmation/admin; revisit if the owner requires nonce everywhere |
 | Next/TypeScript ecosystem churn | Build failures | Pin versions; lockfile; CI compatibility check; TypeScript 5.9 |
 | Marketing pages become dynamic through cookies | Slower pages | Only middleware reads the locale cookie; consent is client-side; static generation with `setRequestLocale` |
 | CAPI consent cookie is tamperable | Weak consent evidence | Accepted risk: consent is user-controlled; server gates on the cookie and stores `meta_consent`; no security boundary depends on it |

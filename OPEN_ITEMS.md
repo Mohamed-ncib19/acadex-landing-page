@@ -62,11 +62,12 @@ The current `/download` is a public 307 to `https://acadex-backup.zglm.workers.d
 
 - [ ] Where will the installer live for private delivery? (Vercel Blob private store, Cloudflare R2 signed URL, another object store)
 - [ ] Who uploads the installer and when? The desktop CI currently publishes to the public Worker feed.
+- [ ] **Who disables or rotates the public Worker feed, and when?** This is an external desktop/ops change, not something the website can do. Until it happens, the installer remains publicly reachable and the launch is blocked.
+- [ ] Who changes the desktop CI publish target to the private object store?
 - [ ] Link lifetime (one hour, 24 hours, 7 days) and whether links are one-use or reusable until expiry.
-- [ ] Whether the public feed should be disabled or kept for the owner’s own downloads.
 - [ ] Object-store credentials and bucket/container names.
 
-**Safe default until answered:** no private delivery implementation; no public download re-enabled.
+**Safe default until answered:** no private delivery implementation; no public download re-enabled; do not claim the installer is private.
 
 ---
 
@@ -259,6 +260,19 @@ The repository currently uses:
 
 ---
 
+### A15. Existing Notion leads and orders — before Phase 5
+
+Today every order is written to Notion (`api/order-notion.js`). The rebuild introduces its own Postgres `leads` and `orders`.
+
+**Decision needed:**
+
+- [ ] Is the new admin allowed to start empty, with the Notion database kept as a read-only archive? (design default)
+- [ ] Or should a one-time import preserve existing references, customers and notes? If so, confirm the export, the fields to keep and who reviews the import.
+
+**Safe default until answered:** no import. The new admin starts with new leads. Old Notion rows stay read-only; no historical notifications or Meta Purchase events are fired.
+
+---
+
 ## B. Content, claims and assets
 
 ### B1. Founder section — before Phase 3
@@ -311,7 +325,9 @@ The current copy makes claims that must be checked against the current desktop b
 - [ ] “One PC per licence”.
 - [ ] Any support-response or priority-support claim.
 
-**Safe default until answered:** keep only claims already present in the approved French/Arabic content pages; remove unverified numbers, guarantees and superlatives.
+**How the register is seeded:** the builder checks each statement against the current desktop code or an approved capture. Facts that can be verified are marked `verified` and may be published with neutral wording. Anything comparative, statistical, guaranteed or legal stays `pending` until the owner approves it with a date and source. The existing FR/AR pages are source material, not approval.
+
+**Safe default until answered:** publish only builder-`verified` factual claims; omit pending claims, unverified numbers, guarantees and superlatives. The owner reviews the pending list before launch.
 
 ---
 
@@ -529,7 +545,7 @@ The brief requires Lighthouse/accessibility budgets but gives no numbers.
 1. **A1** stack/branch.
 2. **A14** contact details, **A12** demo method, **A11** callback promise.
 3. **B1–B5** founder/claims/screenshots/video, **B7** pricing.
-4. **A2–A5** licence flow, installer hosting, database, notifications.
+4. **A2–A5** licence flow, installer hosting, database, notifications, **A15** old Notion data.
 5. **A8** admin auth, **A6** Meta, **C1–C5** data/security details.
 6. **A9–A10** payment/legal, **B6/B10** native/legal copy.
 7. **A7** domain and redirects, **C6/C7** quality and hosting, then launch.
