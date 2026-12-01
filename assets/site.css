@@ -503,8 +503,11 @@ main > .hero { padding-block: 56px 88px; overflow: clip; isolation: isolate; }
   .chips { display: block; margin: 0; }
   .chip { position: absolute; padding-block: 10px; padding-inline: 10px 20px; font-size: 0.9375rem; animation: float 7s ease-in-out 3; }
   .chip-ico { inline-size: 38px; block-size: 38px; border-radius: 12px; }
-  .chip-1 { inset-block-start: 16%; inset-inline-start: -40px; }
+  /* On the window's top edge: the school's name in the screenshot stays readable. */
+  .chip-1 { inset-block-start: -28px; inset-inline-start: 24%; }
   .chip-2 { inset-block-start: 42%; inset-inline-end: -44px; animation-delay: -2.4s; }
+  /* The screenshot stays left-to-right on the Arabic page: keep this chip off its menu. */
+  [dir="rtl"] .chip-2 { inset-inline-end: auto; inset-inline-start: -44px; }
   .chip-3 { inset-block-end: -26px; inset-inline-start: 14%; animation-delay: -4.6s; }
 }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }

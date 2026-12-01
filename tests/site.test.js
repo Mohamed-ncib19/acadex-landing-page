@@ -171,6 +171,23 @@ test("the sitemap lists the three pages and nothing else", () => {
   assert.deepEqual(locs, LANGS.map((lang) => `${config.origin}/${lang}/`));
 });
 
+test("a language without its slash, /favicon.ico and the root redirect are handled by the host", () => {
+  for (const lang of LANGS) {
+    const rule = vercel.redirects.find((r) => r.source === `/${lang}`);
+    assert.ok(rule && rule.destination === `/${lang}/` && rule.permanent === true, `/${lang} → /${lang}/`);
+  }
+  assert.ok((vercel.rewrites || []).some((r) => r.source === "/favicon.ico" && r.destination === "/assets/logo-128.png"));
+  const root = vercel.headers.find((rule) => rule.source === "/");
+  assert.ok(root && root.headers.some((h) => h.key === "Vary" && /Accept-Language/.test(h.value)), "the language redirect varies by Accept-Language");
+});
+
+test("every entry of the sitemap carries the date of the last change (site.config.json → updated)", () => {
+  assert.match(config.updated, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(!Number.isNaN(Date.parse(config.updated)) && Date.parse(config.updated) <= Date.now(), "a real date, not in the future");
+  const dates = [...read("sitemap.xml").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  assert.deepEqual(dates, LANGS.map(() => config.updated));
+});
+
 test("fonts are served by the site, and every asset is addressed with its fingerprint", () => {
   const css = read("assets/site.css");
   for (const lang of LANGS) {

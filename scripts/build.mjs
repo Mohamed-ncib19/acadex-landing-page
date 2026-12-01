@@ -500,11 +500,13 @@ function renderNotFound() {
   ].join("\n");
 }
 
-/** The three pages, each one naming its siblings (the same hreflang set as in the pages). */
+/** The three pages, each one naming its siblings (the same hreflang set as in the pages).
+ *  <lastmod> is site.config.json → updated: change that date whenever the words or the page change. */
 function renderSitemap() {
   const entries = LANGS.map((lang) => [
     "  <url>",
     `    <loc>${pageUrl(lang, true)}</loc>`,
+    `    <lastmod>${config.updated}</lastmod>`,
     ...LANGS.map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(code, true)}"/>`),
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(config.defaultLang, true)}"/>`,
     "  </url>",

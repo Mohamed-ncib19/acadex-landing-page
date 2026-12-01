@@ -6,6 +6,9 @@
       "destination": "https://acadex-backup.zglm.workers.dev/updates/latest",
       "permanent": false
     },
+    { "source": "/fr", "destination": "/fr/", "permanent": true },
+    { "source": "/ar", "destination": "/ar/", "permanent": true },
+    { "source": "/en", "destination": "/en/", "permanent": true },
     {
       "source": "/fr/tarifs/",
       "destination": "/fr/#plans",
@@ -257,6 +260,11 @@
       "source": "/assets/(.*)",
       "has": [{ "type": "query", "key": "v" }],
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/",
+      "headers": [{ "key": "Vary", "value": "Accept-Language" }]
     }
-  ]
+  ],
+  "rewrites": [{ "source": "/favicon.ico", "destination": "/assets/logo-128.png" }]
 }
