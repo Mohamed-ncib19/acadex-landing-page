@@ -57,11 +57,15 @@ function text(value, max = 500) {
 // pattern: the function does not depend on a file of assets/. A test keeps the two equal.
 const RC_PATTERN = /^ACX-R-[0-9A-Z]{5}-[0-9A-Z]{5}-[0-9A-Z]{5}-[0-9A-Z]{3}$/;
 
-// The table's column for the request code: its name says "demande" or "request", or else "code" —
-// never the activation code's column, never the reference's.
-function isRequestCodeColumn(lowerName) {
-  if (/activ|ref|réf/.test(lowerName)) return false;
-  return /demande|request|code/.test(lowerName);
+// The table's column for the request code, a text column meant for it. First pass: a name that
+// says "demande" or "request". Else, second pass: a name with "code", leaving aside the
+// activation code, the reference, the licence, the key, the postal code and the promo code.
+function requestCodeColumn(props) {
+  const columns = Object.entries(props).filter(([, value]) => value && value.type === "rich_text").map(([key]) => [key, key.toLowerCase().trim()]);
+  const own = (lk) => !/activ|ref|réf/.test(lk);
+  const found = columns.find(([, lk]) => own(lk) && /demande|request/.test(lk))
+    || columns.find(([, lk]) => own(lk) && /code/.test(lk) && !/licen|clé|cle|key|post|promo/.test(lk));
+  return found ? found[0] : null;
 }
 
 /** A canonical request code, or "" (a non-string, a damaged or a foreign code is dropped). */
@@ -119,12 +123,12 @@ function buildProperties(db, order, reference) {
   let refProp = null;
   let dateProp = null;
   let statusProp = null;
-  let requestCodeProp = null;
+  const requestCodeProp = requestCodeColumn(props);
 
   for (const [key, value] of Object.entries(props)) {
     const lk = key.toLowerCase().trim();
     if (value.type === "title") titleProp = key;
-    else if (!requestCodeProp && isRequestCodeColumn(lk)) requestCodeProp = key;
+    else if (key === requestCodeProp) continue;
     else if (value.type === "phone_number" || /phone|t[eé]l|tel|هاتف/.test(lk)) phoneProp = { name: key, type: value.type };
     else if (/pack|plan|offre|باقة/.test(lk)) packProp = { name: key, type: value.type };
     else if (/price|prix|amount|montant|سعر/.test(lk)) priceProp = { name: key, type: value.type };

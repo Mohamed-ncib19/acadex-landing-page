@@ -195,3 +195,46 @@ test("an order from the site says so and carries no code line", async () => {
 test("the route and the page check the request code with the same pattern", () => {
   assert.equal(handler.RC_PATTERN.source, require("../assets/order.js").RC_PATTERN.source);
 });
+
+const base = { Nom: { type: "title" }, Téléphone: { type: "phone_number" }, Pack: { type: "select" } };
+
+test("the request-code column wins over a column that merely has \"code\" in its name, whatever the order", async () => {
+  const properties = { ...base, "Code postal": { type: "rich_text" }, "Code de demande": { type: "rich_text" } };
+  await withNotion({ properties }, async (notion) => {
+    await call(order({ request_code: RC, source: "app" }), { ip: "203.0.113.60" });
+    const body = saved(notion);
+    assert.deepEqual(body.properties["Code de demande"], { rich_text: [{ text: { content: RC } }] });
+    assert.equal(body.properties["Code postal"], undefined);
+  });
+});
+
+test("a date or status column about the request is not taken", async () => {
+  const properties = { ...base, "Date de la demande": { type: "date" }, "Statut de la demande": { type: "select" } };
+  await withNotion({ properties }, async (notion) => {
+    const answer = await call(order({ request_code: RC, source: "app" }), { ip: "203.0.113.61" });
+    assert.equal(answer.status, 201);
+    const body = saved(notion);
+    assert.ok(body.properties["Date de la demande"].date.start);
+    assert.deepEqual(body.properties["Statut de la demande"], { select: { name: "Nouveau" } });
+    assert.equal(JSON.stringify(body.properties).includes(RC), false);
+    assert.ok(pageText(body).includes(RC));
+  });
+});
+
+test("a licence or key column never receives the request code", async () => {
+  const properties = { ...base, "Code licence": { type: "rich_text" }, "Clé": { type: "rich_text" } };
+  await withNotion({ properties }, async (notion) => {
+    await call(order({ request_code: RC, source: "app" }), { ip: "203.0.113.62" });
+    const body = saved(notion);
+    assert.equal(body.properties["Code licence"], undefined);
+    assert.equal(body.properties["Clé"], undefined);
+    assert.ok(pageText(body).includes(RC));
+  });
+});
+
+test("a valid code typed in lower case or with spaces around is stored in canonical form", async () => {
+  await withNotion({}, async (notion) => {
+    await call(order({ request_code: "  acx-r-7k2mq-0p9tz-4hx1b-c3d ", source: "app" }), { ip: "203.0.113.63" });
+    assert.ok(pageText(saved(notion)).includes(`• Code de demande : ${RC}`));
+  });
+});
