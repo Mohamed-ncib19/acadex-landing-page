@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr" class="dark" data-country="TN">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acadex — gestion scolaire sur PC, 3 jours gratuits</title>
-<meta name="description" content="Logiciel de gestion scolaire hors ligne pour Windows : élèves, emplois du temps, présences, reçus et paie des professeurs. Licence à vie dès 150 DT.">
+<meta name="description" content="Gestion scolaire pour Windows, sans Internet : élèves, planning, présences, reçus, paie des professeurs. 3 jours gratuits, licence à vie dès 150 DT.">
 <link rel="canonical" href="https://acadex-rust.vercel.app/fr/">
 <link rel="alternate" hreflang="ar" href="https://acadex-rust.vercel.app/ar/">
 <link rel="alternate" hreflang="fr" href="https://acadex-rust.vercel.app/fr/">
 <link rel="alternate" hreflang="en" href="https://acadex-rust.vercel.app/en/">
 <link rel="alternate" hreflang="x-default" href="https://acadex-rust.vercel.app/fr/">
 <link rel="icon" type="image/png" href="/assets/logo-128.png?v=91e742d622">
-<meta name="theme-color" content="#07090E">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Acadex">
-<meta property="og:title" content="Acadex — gestion scolaire sur PC, 3 jours gratuits">
-<meta property="og:description" content="Logiciel de gestion scolaire hors ligne pour Windows : élèves, emplois du temps, présences, reçus et paie des professeurs. Licence à vie dès 150 DT.">
+<meta property="og:title" content="Toute votre école sur votre PC — Acadex">
+<meta property="og:description" content="Élèves, planning, présences, reçus et paie des professeurs, sans Internet. Essayez tout pendant 3 jours, puis un seul paiement : licence à vie.">
 <meta property="og:url" content="https://acadex-rust.vercel.app/fr/">
 <meta property="og:locale" content="fr_TN">
 <meta property="og:locale:alternate" content="ar_TN">
@@ -26,977 +26,448 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Acadex : le tableau de bord du logiciel de gestion scolaire sur Windows">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Acadex — gestion scolaire sur PC, 3 jours gratuits">
-<meta name="twitter:description" content="Logiciel de gestion scolaire hors ligne pour Windows : élèves, emplois du temps, présences, reçus et paie des professeurs. Licence à vie dès 150 DT.">
+<meta name="twitter:title" content="Toute votre école sur votre PC — Acadex">
+<meta name="twitter:description" content="Élèves, planning, présences, reçus et paie des professeurs, sans Internet. Essayez tout pendant 3 jours, puis un seul paiement : licence à vie.">
 <meta name="twitter:image" content="https://acadex-rust.vercel.app/assets/og-fr.jpg?v=009759b0e8">
 <meta name="twitter:image:alt" content="Acadex : le tableau de bord du logiciel de gestion scolaire sur Windows">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/demo-poster.webp?v=b2fc3ccf0b" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/shots/finance.webp?v=bee5188277" fetchpriority="high">
 <link rel="stylesheet" href="/assets/site.css?v=87668db8df">
 <script src="/assets/analytics.js?v=40af259e42" defer></script>
-<script src="/assets/countries.js?v=533fd50faa" defer></script>
-<script src="/assets/rates.js?v=99a5921453" defer></script>
-<script src="/assets/localization.js?v=c1c986a3d8" defer></script>
+<script src="/assets/plans.js?v=4f72c7448e" defer></script>
 <script src="/assets/order.js?v=a0aec44128" defer></script>
 <script src="/assets/site.js?v=0d4d51e000" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://acadex-rust.vercel.app/#organization","name":"Acadex","url":"https://acadex-rust.vercel.app/","logo":{"@type":"ImageObject","url":"https://acadex-rust.vercel.app/assets/logo-512.png","width":512,"height":512},"email":"mohamedncib900@gmail.com","telephone":"+21655518492","address":{"@type":"PostalAddress","addressLocality":"Sousse","addressCountry":"TN"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+21655518492","email":"mohamedncib900@gmail.com","availableLanguage":["ar","fr","en"],"areaServed":"TN"}},{"@type":"WebSite","@id":"https://acadex-rust.vercel.app/#website","url":"https://acadex-rust.vercel.app/","name":"Acadex","inLanguage":["ar","fr","en"],"publisher":{"@id":"https://acadex-rust.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://acadex-rust.vercel.app/fr/#webpage","url":"https://acadex-rust.vercel.app/fr/","name":"Acadex — gestion scolaire sur PC, 3 jours gratuits","description":"Logiciel de gestion scolaire hors ligne pour Windows : élèves, emplois du temps, présences, reçus et paie des professeurs. Licence à vie dès 150 DT.","inLanguage":"fr","isPartOf":{"@id":"https://acadex-rust.vercel.app/#website"},"about":{"@id":"https://acadex-rust.vercel.app/#software"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://acadex-rust.vercel.app/assets/og-fr.jpg","width":1200,"height":630}},{"@type":"SoftwareApplication","@id":"https://acadex-rust.vercel.app/#software","name":"Acadex","description":"Logiciel de gestion scolaire hors ligne pour Windows : élèves, emplois du temps, présences, reçus et paie des professeurs. Licence à vie dès 150 DT.","url":"https://acadex-rust.vercel.app/fr/","applicationCategory":"BusinessApplication","applicationSubCategory":"Logiciel de gestion scolaire","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","inLanguage":["ar","fr","en"],"downloadUrl":"https://acadex-rust.vercel.app/download","image":"https://acadex-rust.vercel.app/assets/og-fr.jpg","publisher":{"@id":"https://acadex-rust.vercel.app/#organization"},"offers":[{"@type":"Offer","name":"Acadex Essentiel","description":"Licence à vie, paiement unique, sans abonnement","price":"150","priceCurrency":"TND","availability":"https://schema.org/InStock","url":"https://acadex-rust.vercel.app/fr/#order-essentiel","eligibleRegion":"TN"},{"@type":"Offer","name":"Acadex Plus","description":"Licence à vie, paiement unique, sans abonnement","price":"249","priceCurrency":"TND","availability":"https://schema.org/InStock","url":"https://acadex-rust.vercel.app/fr/#order-plus","eligibleRegion":"TN"},{"@type":"Offer","name":"Acadex Complet","description":"Licence à vie, paiement unique, sans abonnement","price":"299","priceCurrency":"TND","availability":"https://schema.org/InStock","url":"https://acadex-rust.vercel.app/fr/#order-complet","eligibleRegion":"TN"}]},{"@type":"FAQPage","@id":"https://acadex-rust.vercel.app/fr/#faq","inLanguage":"fr","isPartOf":{"@id":"https://acadex-rust.vercel.app/fr/#webpage"},"mainEntity":[{"@type":"Question","name":"Une connexion Internet est-elle obligatoire ?","acceptedAnswer":{"@type":"Answer","text":"Non. Acadex fonctionne à 100% en local hors-ligne. Internet n'est utile que pour la sauvegarde Cloud optionnelle."}},{"@type":"Question","name":"Où sont stockées nos données ?","acceptedAnswer":{"@type":"Answer","text":"Directement sur le disque dur de votre ordinateur, en sécurité totale et sans partage externe."}},{"@type":"Question","name":"Est-ce un abonnement mensuel ?","acceptedAnswer":{"@type":"Answer","text":"Non, c'est un achat unique et définitif (150 DT / 249 DT / 299 DT), sans abonnement."}},{"@type":"Question","name":"Puis-je changer d'offre plus tard ?","acceptedAnswer":{"@type":"Answer","text":"Oui. En saisissant un nouveau code d'activation, les nouvelles options s'activent instantanément en gardant toutes vos données."}},{"@type":"Question","name":"Comment commander et recevoir mon code d'activation ?","acceptedAnswer":{"@type":"Answer","text":"Cliquez sur « Commander » sous le pack choisi et remplissez le court formulaire de cette page. Nous vous appelons pour confirmer la commande et le mode de paiement, puis nous vous envoyons le code d'activation à saisir dans l'application."}},{"@type":"Question","name":"Comment payer ?","acceptedAnswer":{"@type":"Answer","text":"En Tunisie : en espèces ou par D17 (l'application de paiement de La Poste Tunisienne). Le paiement se fait en une seule fois ; le paiement en plusieurs fois n'est pas proposé. Rien n'est demandé au moment de la commande : nous vous appelons d'abord pour la confirmer."}},{"@type":"Question","name":"Puis-je essayer Acadex avant de payer ?","acceptedAnswer":{"@type":"Answer","text":"Il n'y a pas de période d'essai : sans code d'activation, l'application reste sur l'écran d'activation. La démo, elle, est gratuite : la vidéo de cette page montre l'application en fonctionnement, et nous vous la présentons en direct sur simple demande (WhatsApp ou téléphone). Après la remise du code d'activation, la licence n'est pas remboursée."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://acadex-rust.vercel.app/#organization","name":"Acadex","url":"https://acadex-rust.vercel.app/","logo":{"@type":"ImageObject","url":"https://acadex-rust.vercel.app/assets/logo-512.png","width":512,"height":512},"email":"mohamedncib900@gmail.com","telephone":"+21655518492","address":{"@type":"PostalAddress","addressLocality":"Sousse","addressCountry":"TN"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+21655518492","email":"mohamedncib900@gmail.com","availableLanguage":["ar","fr","en"],"areaServed":"TN"}},{"@type":"WebSite","@id":"https://acadex-rust.vercel.app/#website","url":"https://acadex-rust.vercel.app/","name":"Acadex","inLanguage":["ar","fr","en"],"publisher":{"@id":"https://acadex-rust.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://acadex-rust.vercel.app/fr/#webpage","url":"https://acadex-rust.vercel.app/fr/","name":"Acadex — gestion scolaire sur PC, 3 jours gratuits","description":"Gestion scolaire pour Windows, sans Internet : élèves, planning, présences, reçus, paie des professeurs. 3 jours gratuits, licence à vie dès 150 DT.","inLanguage":"fr","isPartOf":{"@id":"https://acadex-rust.vercel.app/#website"},"about":{"@id":"https://acadex-rust.vercel.app/#software"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://acadex-rust.vercel.app/assets/og-fr.jpg","width":1200,"height":630}},{"@type":"SoftwareApplication","@id":"https://acadex-rust.vercel.app/#software","name":"Acadex","description":"Logiciel de gestion scolaire pour Windows, sans Internet : élèves, emplois du temps, présences, paiements et reçus, paie des professeurs. Essai gratuit de 3 jours, puis un seul paiement pour une licence à vie.","url":"https://acadex-rust.vercel.app/fr/","applicationCategory":"BusinessApplication","applicationSubCategory":"Logiciel de gestion scolaire","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","inLanguage":["ar","fr","en"],"downloadUrl":"https://acadex-rust.vercel.app/download","image":"https://acadex-rust.vercel.app/assets/og-fr.jpg","publisher":{"@id":"https://acadex-rust.vercel.app/#organization"},"offers":[{"@type":"Offer","name":"Acadex Essentiel","description":"Licence à vie, paiement unique, sans abonnement","price":"150","priceCurrency":"TND","availability":"https://schema.org/InStock","url":"https://acadex-rust.vercel.app/fr/#order-essentiel","eligibleRegion":"TN"},{"@type":"Offer","name":"Acadex Plus","description":"Licence à vie, paiement unique, sans abonnement","price":"249","priceCurrency":"TND","availability":"https://schema.org/InStock","url":"https://acadex-rust.vercel.app/fr/#order-plus","eligibleRegion":"TN"},{"@type":"Offer","name":"Acadex Complet","description":"Licence à vie, paiement unique, sans abonnement","price":"299","priceCurrency":"TND","availability":"https://schema.org/InStock","url":"https://acadex-rust.vercel.app/fr/#order-complet","eligibleRegion":"TN"}]},{"@type":"FAQPage","@id":"https://acadex-rust.vercel.app/fr/#faq","inLanguage":"fr","isPartOf":{"@id":"https://acadex-rust.vercel.app/fr/#webpage"},"mainEntity":[{"@type":"Question","name":"Y a-t-il un essai ?","acceptedAnswer":{"@type":"Answer","text":"Oui : 3 jours, avec tout ouvert sauf la sauvegarde cloud. Téléchargez Acadex, installez-le et travaillez avec vos vraies données. Sans carte, sans code, sans inscription."}},{"@type":"Question","name":"Que se passe-t-il après les 3 jours ?","acceptedAnswer":{"@type":"Answer","text":"Acadex passe en lecture seule : vos données restent consultables et vous pouvez toujours en faire une sauvegarde. Choisissez votre plan ; dès que vous collez votre code, vous reprenez là où vous vous étiez arrêté."}},{"@type":"Question","name":"Mes données sont-elles conservées ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Tout ce que vous avez saisi pendant l'essai reste en place quand vous entrez votre code : rien n'est à refaire. Vos données sont enregistrées sur votre PC."}},{"@type":"Question","name":"Comment se passe le paiement ?","acceptedAnswer":{"@type":"Answer","text":"Vous choisissez un plan, dans l'application ou sur cette page, et nous vous appelons pour le confirmer. Vous réglez en une seule fois, en Tunisie en espèces ou par D17, puis vous recevez votre code d'activation."}},{"@type":"Question","name":"Y a-t-il un abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Vous payez une seule fois — 150 DT, 249 DT ou 299 DT selon le plan — et la licence est à vous, à vie. Pas d'abonnement, pas de renouvellement."}},{"@type":"Question","name":"Puis-je l'utiliser sur plusieurs PC ?","acceptedAnswer":{"@type":"Answer","text":"Une licence vaut pour un PC : chaque poste supplémentaire demande sa propre licence. Si vous changez de PC, contactez-nous pour activer votre licence sur le nouveau."}},{"@type":"Question","name":"Faut-il Internet ?","acceptedAnswer":{"@type":"Answer","text":"Non. Acadex fonctionne sur votre PC, sans Internet. Internet ne sert qu'à la sauvegarde cloud, qui vient avec le plan Plus, et aux mises à jour."}}]}]}</script>
 </head>
 <body>
 
-<!-- ── Navigation Bar ──────────────────────────────────────── -->
+<!-- ── Header ─────────────────────────────────────────────────── -->
 <header class="topbar">
   <div class="topbar-in">
     <a href="/fr/" class="brand">
       <img src="/assets/logo-128.png?v=91e742d622" alt="" class="brand-logo" width="34" height="34">
-      <span>Acadex</span>
+      <span class="brand-name">Acadex</span>
     </a>
 
-    <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
-      <a href="#features">Fonctionnalités</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#who">Pour qui</a>
+      <a href="#features">Ce qu'Acadex apporte</a>
+      <a href="#how">Comment ça marche</a>
       <a href="#plans">Plans</a>
-    <a href="/fr/tarifs/">Tarifs détaillés</a>
-    <a href="/fr/ecoles-privees/">Écoles privées</a>
-    <a href="/fr/centres-formation-soutien/">Centres de soutien</a>
-      <a href="#compare">Comparatif</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
     </nav>
 
-    <div class="nav-right">
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-      </button>
+    <nav class="lang-switcher" aria-label="Langue">
+      <a class="lang-btn" data-lang="ar" href="/ar/" hreflang="ar" lang="ar">عربي</a>
+      <a class="lang-btn active" data-lang="fr" href="/fr/" hreflang="fr" lang="fr" aria-current="page">FR</a>
+      <a class="lang-btn" data-lang="en" href="/en/" hreflang="en" lang="en">EN</a>
+    </nav>
 
-      <!-- Language Switcher -->
-      <nav class="lang-switcher" aria-label="Langue">
-        <a class="lang-btn" data-lang="ar" href="/ar/" hreflang="ar" lang="ar">عربي</a>
-        <a class="lang-btn active" data-lang="fr" href="/fr/" hreflang="fr" lang="fr" aria-current="page">FR</a>
-        <a class="lang-btn" data-lang="en" href="/en/" hreflang="en" lang="en">EN</a>
-      </nav>
-
-      <!-- Named by its content, not by an aria-label: a phone shows the code (TN), a wide
-           screen the name, and what is announced must contain what is shown. -->
-      <button type="button" class="country-chip" id="country-chip" aria-haspopup="dialog" title="Tunisie · TND">
-        <span id="country-chip-name">Tunisie</span>
-        <span id="country-chip-code" hidden>TN</span>
-        <span class="cc-sep">·</span>
-        <span class="cc-cur" id="country-chip-currency">TND</span>
-        <span class="sr-only">Changer de pays et de devise</span>
-      </button>
-
-      <a class="btn-nav-dl" href="/download" aria-label="Télécharger">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Télécharger</span>
-      </a>
-    </div>
+    <a class="btn btn-primary nav-cta" href="/download" data-download>Essayer 3 jours gratuits</a>
   </div>
 </header>
 
 <main>
-  <!-- ── Hero Section ────────────────────────────────────────── -->
+  <!-- ── 1. Hero: try everything for 3 days, keep it for life ──── -->
   <section class="hero" id="top">
-    <div class="hero-glow-top"></div>
-    <div class="hero-in">
-      <div class="hero-tag">
-        <span class="dot-pulse"></span>
-        <span>100% Hors-Ligne · Données sécurisées sur votre PC</span>
-      </div>
-
-      <h1 class="hero-title">
-        <span class="text-gradient">Gérez votre école simplement.</span><br>
-        <span class="text-gold">Sans connexion Internet.</span>
-      </h1>
-
-      <p class="hero-lead">Élèves, planning, présences, reçus et paie des professeurs — sans Internet.</p>
-
-      <div class="hero-btns">
-        <a class="btn-primary" href="/download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Télécharger pour Windows</span>
-        </a>
-        <a class="btn-secondary" href="#plans">
-          <span>Découvrir les offres</span>
-        </a>
-      </div>
-
-      <p class="hero-note">Sans carte · sans code · sans inscription · Windows 10 / 11</p>
-
-      <div class="hero-meta">
-        <span>◆ Windows 10 / 11 (64-bit)</span>
-        <span>◆ ~111 MB</span>
-        <span>◆ Achat unique à vie</span>
-        <span class="version-badge" data-version>◆ Acadex 2.0</span>
-      </div>
-
-      <!-- App Mockup -->
-      <div class="hero-mockup-wrap">
-        <div class="mockup-ambient-light"></div>
-        <div class="mockup-frame">
-          <div class="mockup-bar">
-            <div class="mockup-dots">
-              <span class="mockup-dot" style="background:#EF4444;"></span>
-              <span class="mockup-dot" style="background:#F59E0B;"></span>
-              <span class="mockup-dot" style="background:#10B981;"></span>
-            </div>
-            <div class="mockup-title" data-version>Acadex 2.0 — Gestion scolaire pour Windows</div>
-            <div class="mockup-actions">
-              <span class="mockup-live-badge">
-                <span class="mockup-live-dot"></span>
-                <span>Démo vidéo</span>
-              </span>
-              <button type="button" class="mockup-ctrl-btn" id="mockup-play-toggle" aria-label="Lecture / Pause" title="Lecture / Pause">
-                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" width="13" height="13" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </button>
-              <button type="button" class="mockup-ctrl-btn" id="mockup-fullscreen" aria-label="Plein écran" title="Plein écran">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="mockup-video-wrap" id="mockup-video-wrap">
-            <video
-              id="hero-demo-video"
-              class="mockup-video"
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster="/assets/demo-poster.webp?v=b2fc3ccf0b"
-              width="1920"
-              height="1080"
-            >
-              <source src="/assets/demo.mp4?v=b25d1455b9" type="video/mp4">
-              <img src="/assets/demo-poster.webp?v=b2fc3ccf0b" class="mockup-img" width="1920" height="1080" alt="Capture d'écran du tableau de bord d'Acadex">
-            </video>
-            <div class="mockup-center-play" id="mockup-center-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            </div>
-          </div>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1 class="hero-title">Toute votre école sur votre PC.</h1>
+        <p class="hero-sub">Essayez tout pendant 3 jours, gardez-le à vie.</p>
+        <p class="hero-lead">Élèves, planning, présences, reçus et paie des professeurs — sans Internet.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/download" data-download>Télécharger — 3 jours gratuits</a>
+          <a class="btn btn-secondary" href="#plans">Voir les plans</a>
         </div>
-        <details class="demo-transcript">
-          <summary>Ce que montre la vidéo, étape par étape</summary>
-          <ol>
-            <li>Première ouverture : création de l'école et du compte administrateur, puis questionnaire de configuration (niveaux, frais, part des professeurs, horaires).</li>
-            <li>Connexion et tableau de bord.</li>
-            <li>Élèves : la liste, les fiches et l'ajout d'un élève.</li>
-            <li>Finances : encaissement d'un paiement et son reçu.</li>
-            <li>Paie des professeurs : un versement et ses documents.</li>
-            <li>Analyses, rapports et liste des transactions.</li>
-            <li>Emploi du temps de la semaine, séances, salles et horaires d'ouverture.</li>
-            <li>Feuille de présence d'un groupe et tableau blanc.</li>
-            <li>Utilisateurs, journal d'audit, import Excel, paramètres et mode sombre.</li>
-          </ol>
-        </details>
+        <!-- The installer's version, filled by the page script from the update feed. -->
+        <p class="version" data-version hidden></p>
+        <p class="hero-note">Sans carte · sans code · sans inscription · Windows 10 / 11</p>
+        <p class="hero-after">Ensuite : un seul paiement, licence à vie.</p>
       </div>
+      <figure class="shot hero-shot">
+        <img src="/assets/shots/finance.webp?v=bee5188277" width="1280" height="710" fetchpriority="high" alt="Acadex sur Windows : le tableau de bord d'une école">
+      </figure>
     </div>
   </section>
 
-  <!-- ── Minimal Trust Strip ─────────────────────────────────── -->
-  <section class="trust-strip" aria-label="En bref">
-    <div class="trust-grid">
-      <div>
-        <div class="trust-metric-num">100%</div>
-        <div class="trust-metric-label">Fonctionne sans Internet</div>
-      </div>
-      <div>
-        <div class="trust-metric-num">0 DT</div>
-        <div class="trust-metric-label">Aucun abonnement mensuel</div>
-      </div>
-      <div>
-        <div class="trust-metric-num">⚡ 1 clic</div>
-        <div class="trust-metric-label">Impression directe en 1 clic</div>
-      </div>
-      <div>
-        <div class="trust-metric-num">🔒 Local</div>
-        <div class="trust-metric-label">Confidentialité totale des données</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Who it is for: private schools / course and training centres ── -->
-  <section id="who" class="seg-sec">
+  <!-- ── 2. For whom: the target ───────────────────────────────── -->
+  <section class="who" id="who">
     <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">Pour qui ?</span>
-        <h2 class="sec-title">Fait pour votre type d'établissement</h2>
-      </div>
-
-      <div class="seg-grid">
-        <article class="seg-card reveal" id="schools">
-          <h3>Pour les écoles privées</h3>
-          <ul class="p-list">
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Frais de scolarité et reçus :</b> chaque paiement donne un reçu imprimable, et vous voyez qui reste à payer.</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Emplois du temps sans conflit :</b> l'application signale un professeur ou une salle déjà pris.</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Présences à chaque séance :</b> l'appel se fait en classe et les feuilles de présence s'impriment.</span></li>
-          </ul>
-          <button type="button" class="btn-order is-gold-cta" data-order-pack="complet">
-            <span>Commander pour mon école</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </button>
-          <a class="more-link" href="/fr/ecoles-privees/">Acadex pour les écoles privées : le détail</a>
-        </article>
-
-        <article class="seg-card reveal" id="centers">
-          <h3>Pour les centres de soutien et de formation</h3>
-          <ul class="p-list">
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Paie des professeurs au pourcentage :</b> la part de chaque professeur se calcule à partir des paiements encaissés de ses groupes.</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Groupes, paiements et reçus :</b> les élèves sont rangés par groupe, et chaque paiement encaissé donne un reçu.</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Séances et salles :</b> planning hebdomadaire des séances, salle par salle, et feuille de présence par groupe.</span></li>
-          </ul>
-          <button type="button" class="btn-order" data-order-pack="plus">
-            <span>Commander pour mon centre</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </button>
-          <a class="more-link" href="/fr/centres-formation-soutien/">Acadex pour les centres de soutien et de formation : le détail</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Features Bento Grid ─────────────────────────────────── -->
-  <section id="features" class="features-sec">
-    <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">Essentiel &amp; Efficace</span>
-        <h2 class="sec-title">Tout pour piloter votre établissement</h2>
-        <p class="sec-desc">Des outils pensés pour vous libérer des fichiers Excel dispersés et des registres papier.</p>
-      </div>
-
-      <div class="bento-grid">
-        <!-- 1 -->
-        <div class="bento-card reveal">
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </div>
-            <span class="bento-badge ess">Essentiel</span>
-          </div>
-          <h3>Présences &amp; Absences</h3>
-          <p>Appel rapide à chaque séance et génération de feuilles d'émargement imprimables.</p>
-          <a class="more-link" href="/fr/fonctionnalites/presences/">Feuilles de présence : le détail</a>
+      <h2 class="sec-title">Pour les écoles et les centres privés</h2>
+      <div class="who-grid">
+        <ul class="who-card who-kinds">
+          <li>École privée</li>
+          <li>Centre de formation</li>
+          <li>Centre de soutien</li>
+          <li>Centre de langues</li>
+        </ul>
+        <div class="who-card">
+          <h3>Qui l'utilise</h3>
+          <p>La direction et le secrétariat, qui tiennent aujourd'hui tout à la main.</p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- 2 -->
-        <div class="bento-card reveal">
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <span class="bento-badge ess">Essentiel</span>
-          </div>
+  <!-- ── 3. The problem: five pains, in the reader's words ─────── -->
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <h2 class="sec-title">Cahiers, feuilles volantes, fichiers Excel dispersés</h2>
+      <ol class="subjects problem-list">
+        <li class="subject" data-subject="payments">
+          <h3>Paiements</h3>
+          <p>Les paiements sont dans un cahier ou un fichier Excel : savoir qui doit encore demande de tout reprendre.</p>
+        </li>
+        <li class="subject" data-subject="payroll">
+          <h3>Paie des professeurs</h3>
+          <p>Chaque mois, la part de chaque professeur se recalcule à la main.</p>
+        </li>
+        <li class="subject" data-subject="timetable">
           <h3>Emplois du temps</h3>
-          <p>Planning hebdomadaire intelligent avec détection automatique des conflits de salles et profs.</p>
-          <a class="more-link" href="/fr/fonctionnalites/emploi-du-temps/">Emploi du temps : le détail</a>
-        </div>
+          <p>Une salle, deux classes à la même heure : on le découvre le jour même.</p>
+        </li>
+        <li class="subject" data-subject="attendance">
+          <h3>Présences</h3>
+          <p>Les présences sont sur des feuilles volantes qui se perdent.</p>
+        </li>
+        <li class="subject" data-subject="data">
+          <h3>Sécurité des données</h3>
+          <p>Un PC en panne, et l'année est perdue.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-        <!-- 3 -->
-        <div class="bento-card reveal">
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <span class="bento-badge ess">Essentiel</span>
+  <!-- ── 4. What Acadex brings: the same five, answered ─────────── -->
+  <!-- The screenshots are frames of the demo video, caption bar included: shown whole. -->
+  <section class="value" id="features">
+    <div class="wrap">
+      <h2 class="sec-title">Ce qu'Acadex apporte</h2>
+      <div class="value-list">
+        <article class="value-card" data-subject="payments">
+          <div class="value-text">
+            <h3>Paiements</h3>
+            <p class="value-plan">Dès le plan Essentiel</p>
+            <p>Chaque paiement est enregistré, son reçu s'imprime, les retards s'affichent d'eux-mêmes.</p>
           </div>
-          <h3>Finances &amp; Reçus</h3>
-          <p>Édition instantanée des reçus, gestion de caisse et calcul précis des salaires des enseignants.</p>
-          <div class="bento-links">
-            <a class="more-link" href="/fr/fonctionnalites/recus-paiements/">Reçus de paiement</a>
-            <a class="more-link" href="/fr/fonctionnalites/paie-professeurs/">Paie des professeurs</a>
+          <figure class="shot">
+            <img src="/assets/shots/receipt.webp?v=6cd953e6c8" width="1280" height="710" loading="lazy" alt="Acadex : le suivi des paiements, des retards et du recouvrement">
+          </figure>
+        </article>
+        <article class="value-card" data-subject="payroll">
+          <div class="value-text">
+            <h3>Paie des professeurs</h3>
+            <p class="value-plan">Dès le plan Essentiel</p>
+            <p>Chaque professeur a sa règle — pourcentage, fixe, par élève ou par classe — et son solde.</p>
           </div>
-        </div>
+          <figure class="shot">
+            <img src="/assets/shots/payroll.webp?v=772a8f199f" width="1280" height="710" loading="lazy" alt="Acadex : la paie des professeurs, avec le solde de chacun">
+          </figure>
+        </article>
+        <article class="value-card" data-subject="timetable">
+          <div class="value-text">
+            <h3>Emplois du temps</h3>
+            <p class="value-plan">Dès le plan Essentiel</p>
+            <p>Un planning de la semaine qui signale les conflits de salles et de professeurs.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/shots/timetable.webp?v=4004ce562d" width="1280" height="710" loading="lazy" alt="Acadex : l'emploi du temps de la semaine, par salle et par professeur">
+          </figure>
+        </article>
+        <article class="value-card" data-subject="attendance">
+          <div class="value-text">
+            <h3>Présences</h3>
+            <p class="value-plan">Dès le plan Essentiel</p>
+            <p>L'appel à chaque séance, et des feuilles d'émargement prêtes à imprimer.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/shots/attendance.webp?v=a02da8797e" width="1280" height="710" loading="lazy" alt="Acadex : une feuille de présence prête à imprimer">
+          </figure>
+        </article>
+        <!-- #data: the anchor of the former « your data » section. -->
+        <article class="value-card" id="data" data-subject="data">
+          <div class="value-text">
+            <h3>Sécurité des données</h3>
+            <p class="value-plan">Dès le plan Essentiel</p>
+            <p>Tout est sur votre PC, sans Internet ; une sauvegarde et une restauration en un clic. La sauvegarde cloud vient avec le plan Plus.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/shots/backup.webp?v=b5b5bb6231" width="1280" height="760" loading="lazy" alt="Acadex : les sauvegardes et la restauration en un clic">
+          </figure>
+        </article>
+      </div>
 
-        <!-- 4 -->
-        <div class="bento-card reveal">
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-            </div>
-            <span class="bento-badge plus">Plus</span>
-          </div>
-          <h3>Importation Excel</h3>
-          <p>Importez des centaines d'élèves et contacts en quelques secondes via modèles prêts.</p>
-        </div>
-
-        <!-- 5 -->
-        <div class="bento-card reveal">
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            </div>
-            <span class="bento-badge plus">Plus</span>
-          </div>
-          <h3>Sauvegarde Cloud</h3>
-          <p>Sauvegarde automatique chiffrée pour restaurer vos données immédiatement sur un nouveau PC.</p>
-        </div>
-
-        <!-- 6 -->
-        <div class="bento-card reveal">
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </div>
-            <span class="bento-badge comp">Complet</span>
-          </div>
-          <h3>Rapports &amp; Audit</h3>
-          <p>Analyses de revenus par filière/niveau et journal d'audit complet (qui a fait quoi et quand).</p>
-        </div>
+      <!-- The demo: a plain player, played in place, never before the visitor asks. -->
+      <div class="demo">
+        <h3 class="demo-title">Acadex en vidéo</h3>
+        <video class="demo-video" id="hero-demo-video" controls preload="none" poster="/assets/demo-poster.webp?v=b2fc3ccf0b" width="1920" height="1080" playsinline aria-label="Vidéo de démonstration d'Acadex">
+          <source src="/assets/demo.mp4?v=b25d1455b9" type="video/mp4">
+        </video>
       </div>
     </div>
   </section>
 
-  <!-- ── Is my data safe? ────────────────────────────────────── -->
-  <section id="data" class="data-sec">
+  <!-- ── 5. The result: before → with Acadex ───────────────────── -->
+  <section class="result" id="result">
     <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">Vos données</span>
-        <h2 class="sec-title">Vos données sont-elles en sécurité ?</h2>
-        <p class="sec-desc">Tout reste sur votre ordinateur, avec des sauvegardes pour le jour où il tombe en panne.</p>
-      </div>
-
-      <div class="how-grid data-grid">
-        <div class="how-step reveal">
-          <h3>Stockées sur votre PC</h3>
-          <p>Les données de l'école sont enregistrées sur le disque de votre ordinateur. Rien ne quitte la machine, sauf la sauvegarde cloud si votre pack l'inclut.</p>
-        </div>
-        <div class="how-step reveal">
-          <h3>Sauvegarde locale dans tous les packs</h3>
-          <p>Une sauvegarde automatique quotidienne à régler dans les paramètres (les 7 dernières sont conservées), des sauvegardes manuelles quand vous voulez, et une restauration en un clic.</p>
-        </div>
-        <div class="how-step reveal">
-          <h3>Sauvegarde cloud avec Plus et Complet</h3>
-          <p>Une copie de vos données est envoyée dans le cloud depuis l'application, pour les restaurer sur un autre ordinateur.</p>
-        </div>
-        <div class="how-step reveal">
-          <h3>Si le PC tombe en panne</h3>
-          <p>Avec Plus ou Complet, vous restaurez la sauvegarde cloud sur le nouveau PC. Avec Essentiel, les sauvegardes sont sur le même ordinateur : enregistrez-en régulièrement une copie sur une clé USB ou un disque externe. La licence étant liée à un PC, contactez-nous pour l'activer sur la nouvelle machine.</p>
-        </div>
-      </div>
+      <h2 class="sec-title">Ce qui change avec Acadex</h2>
+      <ol class="subjects result-list">
+        <li class="subject" data-subject="payments">
+          <h3>Paiements</h3>
+          <p class="before"><span class="result-label">Avant</span> <span>Les paiements sont dans un cahier ou un fichier Excel : savoir qui doit encore demande de tout reprendre.</span></p>
+          <p class="after"><span class="result-label">Avec Acadex</span> <span>Vous savez chaque jour qui a payé et ce qui reste à encaisser.</span></p>
+        </li>
+        <li class="subject" data-subject="payroll">
+          <h3>Paie des professeurs</h3>
+          <p class="before"><span class="result-label">Avant</span> <span>Chaque mois, la part de chaque professeur se recalcule à la main.</span></p>
+          <p class="after"><span class="result-label">Avec Acadex</span> <span>Chaque professeur est payé au juste montant, avec son justificatif imprimé.</span></p>
+        </li>
+        <li class="subject" data-subject="timetable">
+          <h3>Emplois du temps</h3>
+          <p class="before"><span class="result-label">Avant</span> <span>Une salle, deux classes à la même heure : on le découvre le jour même.</span></p>
+          <p class="after"><span class="result-label">Avec Acadex</span> <span>Un emploi du temps imprimé, sans double réservation.</span></p>
+        </li>
+        <li class="subject" data-subject="attendance">
+          <h3>Présences</h3>
+          <p class="before"><span class="result-label">Avant</span> <span>Les présences sont sur des feuilles volantes qui se perdent.</span></p>
+          <p class="after"><span class="result-label">Avec Acadex</span> <span>Un registre complet, par classe et par élève.</span></p>
+        </li>
+        <li class="subject" data-subject="data">
+          <h3>Sécurité des données</h3>
+          <p class="before"><span class="result-label">Avant</span> <span>Un PC en panne, et l'année est perdue.</span></p>
+          <p class="after"><span class="result-label">Avec Acadex</span> <span>Vos données se retrouvent sur un nouveau PC, et elles restent les vôtres.</span></p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ── How it works ────────────────────────────────────────── -->
-  <section id="how" class="how-sec">
+  <!-- ── 6. The six steps: the page's signature ────────────────── -->
+  <section class="how" id="how">
     <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">En 3 étapes</span>
-        <h2 class="sec-title">De l'essai à la licence, en six étapes</h2>
-      </div>
-
-      <div class="how-grid">
-        <div class="how-step reveal">
-          <div class="how-num">1</div>
-          <h3>Téléchargez et installez</h3>
-          <p>Un seul fichier pour Windows. Installé en moins d'une minute, sans réglage compliqué.</p>
-        </div>
-        <div class="how-step reveal">
-          <div class="how-num">2</div>
-          <h3>Choisissez votre pack et commandez</h3>
-          <p>Directement sur cette page : un court formulaire, sans paiement d'avance. Nous vous appelons pour confirmer.</p>
-        </div>
-        <div class="how-step reveal">
-          <div class="how-num">3</div>
-          <h3>Activez et démarrez</h3>
-          <p>Vous recevez le code d'activation, vous le saisissez dans l'application, et tout votre pack se débloque aussitôt.</p>
-        </div>
-      </div>
+      <h2 class="sec-title">De l'essai à la licence, en six étapes</h2>
+      <ol class="steps">
+        <li data-step="1"><span class="step-num" aria-hidden="true">1</span><h3>Installez</h3><p>Téléchargez Acadex et installez-le sur votre PC Windows. Aucun code, aucune inscription.</p></li>
+        <li data-step="2"><span class="step-num" aria-hidden="true">2</span><h3>Utilisez 3 jours</h3><p>Tout est ouvert : saisissez vos vrais élèves, vos classes, vos paiements.</p></li>
+        <li data-step="3"><span class="step-num" aria-hidden="true">3</span><h3>Choisissez votre plan</h3><p>Dans l'application ou sur cette page. Laissez votre nom et votre téléphone.</p></li>
+        <li data-step="4"><span class="step-num" aria-hidden="true">4</span><h3>Nous vous appelons</h3><p>Pour confirmer votre plan et répondre à vos questions.</p></li>
+        <li data-step="5"><span class="step-num" aria-hidden="true">5</span><h3>Vous réglez une fois</h3><p>Un seul paiement. Pas d'abonnement, pas de renouvellement.</p></li>
+        <li data-step="6"><span class="step-num" aria-hidden="true">6</span><h3>Vous recevez votre code</h3><p>Collez-le dans Acadex : il est à vous, à vie. Tout ce que vous avez saisi reste en place.</p></li>
+      </ol>
+      <p class="motto">Un seul paiement. Une licence à vie.</p>
     </div>
   </section>
 
-  <!-- ── Pricing Plans ───────────────────────────────────────── -->
-  <section id="plans" class="pricing-sec">
+  <!-- ── 7. Plans: the app's own lists, prices from assets/plans.js ── -->
+  <!-- data-order-pack: read by assets/analytics.js to tell a plan button from a link. -->
+  <section class="plans" id="plans">
     <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">Tarification Claire</span>
-        <h2 class="sec-title">Choisissez votre pack — Licence à vie</h2>
-        <p class="sec-desc">Payez une seule fois, sans abonnement ni frais récurrents.</p>
-      </div>
-      <div class="pricing-loc-hint" id="pricing-loc-hint">
-        <span class="pricing-loc-dot" aria-hidden="true"></span>
-        <span id="pricing-loc-text">Prix affichés pour Tunisie (TND)</span>
-        <button type="button" class="pricing-loc-change" id="pricing-loc-change">Modifier</button>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Essentiel -->
-        <div class="pricing-card reveal">
-          <div class="p-head">
-            <h3>Essentiel</h3>
-            <span class="bento-badge ess">Essentiel</span>
-          </div>
-          <p class="p-tagline">Le quotidien de l'école : gestion, planning, présence, encaissements, impressions.</p>
-
-          <div class="p-price-row">
-            <span class="p-amount" data-price="essentiel">150</span>
-            <span class="p-currency" data-currency>DT</span>
-            <span class="p-badge-once">Paiement unique</span>
-          </div>
-
-          <ul class="p-list">
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Étudiants, professeurs, classes, niveaux et filières</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Planning des séances et emploi du temps (impression)</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Feuilles de présence et impression du registre</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Paiements élèves et professeurs, reçus, cycle de paie</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Sauvegardes locales et restauration en un clic</span></li>
+      <h2 class="sec-title">Choisissez votre plan</h2>
+      <div class="plan-grid">
+        <article class="plan" data-plan="essentiel">
+          <h3 class="plan-name">Essentiel</h3>
+          <p class="plan-tag">Le quotidien de l'école : gestion, planning, présence, encaissements, impressions.</p>
+          <p class="plan-price"><span class="plan-amount" data-price="essentiel">150 DT</span></p>
+          <p class="plan-once">Paiement unique · licence à vie</p>
+          <ul class="plan-list">
+            <li>Étudiants, professeurs, classes, niveaux et filières</li>
+            <li>Planning des séances et emploi du temps (impression)</li>
+            <li>Feuilles de présence et impression du registre</li>
+            <li>Paiements élèves et professeurs, reçus, cycle de paie</li>
+            <li>Sauvegardes locales et restauration en un clic</li>
+            <li>Utilisateurs, paramètres, logo et identité visuelle</li>
           </ul>
+          <a class="btn btn-secondary" href="#order-essentiel" data-order-plan="essentiel" data-order-pack="essentiel">Choisir Essentiel</a>
+        </article>
 
-          <button type="button" class="btn-order" data-order-pack="essentiel">
-            <span>Commander le pack Essentiel</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </button>
-        </div>
-
-        <!-- Plus -->
-        <div class="pricing-card is-plus is-popular reveal">
-          <div class="pricing-ribbon">Le plus populaire</div>
-          <div class="p-head">
-            <h3>Plus</h3>
-            <span class="bento-badge plus">Professionnel</span>
-          </div>
-          <p class="p-tagline">Tout l'Essentiel, plus l'import Excel et la sauvegarde cloud automatique.</p>
-
-          <div class="p-price-row">
-            <del class="p-old-amount" data-old-price="plus">450</del>
-            <span class="p-amount" data-price="plus">249</span>
-            <span class="p-currency" data-currency>DT</span>
-            <span class="p-badge-once">Paiement unique</span>
-          </div>
-
-          <ul class="p-list">
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><b>Tout ce que contient Essentiel</b></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Import Excel des élèves (modèle prêt à l'emploi)</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Sauvegarde cloud automatique vers le serveur central</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Téléchargement de la sauvegarde cloud et restauration</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Assistance prioritaire à l'installation</span></li>
+        <article class="plan" data-plan="plus">
+          <h3 class="plan-name">Plus</h3>
+          <p class="plan-tag">Tout l'Essentiel, plus l'import Excel et la sauvegarde cloud automatique.</p>
+          <p class="plan-price"><del class="plan-old" data-old-price="plus">450 DT</del> <span class="plan-amount" data-price="plus">249 DT</span></p>
+          <p class="plan-once">Paiement unique · licence à vie</p>
+          <ul class="plan-list">
+            <li>Tout ce que contient Essentiel</li>
+            <li>Import Excel des élèves (modèle prêt à l'emploi)</li>
+            <li>Sauvegarde cloud automatique vers le serveur central</li>
+            <li>Téléchargement de la sauvegarde cloud et restauration</li>
           </ul>
+          <a class="btn btn-secondary" href="#order-plus" data-order-plan="plus" data-order-pack="plus">Choisir Plus</a>
+        </article>
 
-          <button type="button" class="btn-order" data-order-pack="plus">
-            <span>Commander le pack Plus</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </button>
-        </div>
-
-        <!-- Complet -->
-        <div class="pricing-card is-featured reveal">
-          <div class="pricing-ribbon gold">Tout inclus</div>
-          <div class="p-head">
-            <h3>Complet</h3>
-            <span class="bento-badge comp">Complet</span>
-          </div>
-          <p class="p-tagline">Tout le Plus, plus le pilotage de l'école : analyses, rapports, exports et audit.</p>
-
-          <div class="p-price-row">
-            <del class="p-old-amount" data-old-price="complet">600</del>
-            <span class="p-amount" data-price="complet">299</span>
-            <span class="p-currency" data-currency>DT</span>
-            <span class="p-badge-once">Paiement unique</span>
-          </div>
-
-          <p class="p-value" data-i18n="p3_value" data-price-template="diff">Seulement 50 DT de plus que Plus pour ouvrir les rapports, l'audit et l'export Excel.</p>
-
-          <ul class="p-list">
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><b>Tout ce que contient Plus</b></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Analyse des recettes avec exploration par niveau, filière, professeur</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Rapports financiers et export Excel des rapports</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Export Excel du registre de présence</span></li>
-            <li><span class="p-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span><span>Journal d'audit complet (qui a fait quoi, quand)</span></li>
+        <article class="plan plan-complet" data-plan="complet">
+          <p class="plan-ribbon">Tout inclus</p>
+          <h3 class="plan-name">Complet</h3>
+          <p class="plan-tag">Tout le Plus, plus le pilotage de l'école : analyses, rapports, exports et audit.</p>
+          <p class="plan-price"><del class="plan-old" data-old-price="complet">600 DT</del> <span class="plan-amount" data-price="complet">299 DT</span></p>
+          <p class="plan-once">Paiement unique · licence à vie</p>
+          <ul class="plan-list">
+            <li>Tout ce que contient Plus</li>
+            <li>Analyse des recettes avec exploration par niveau, filière, professeur</li>
+            <li>Rapports financiers et export Excel des rapports</li>
+            <li>Export Excel du registre de présence</li>
+            <li>Journal d'audit complet (qui a fait quoi, quand)</li>
+            <li>Tableau blanc pour annotations et supports de cours</li>
           </ul>
-
-          <button type="button" class="btn-order is-gold-cta" data-order-pack="complet">
-            <span>Commander le pack Complet</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </button>
-          <p class="p-note">Aucun paiement à la commande — nous vous appelons pour confirmer</p>
-        </div>
+          <a class="btn btn-primary" href="#order-complet" data-order-plan="complet" data-order-pack="complet">Choisir Complet</a>
+        </article>
       </div>
+      <p class="plans-note">Choisir un plan ne coûte rien sur le moment : nous vous appelons d'abord. En Tunisie, le paiement se fait en espèces ou par D17.</p>
 
-      <!-- Compact Guarantee Notice -->
-      <div class="pricing-guarantee reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span><b>Licence à vie pour un PC :</b> paiement unique. Vous pouvez passer à un pack supérieur plus tard sans perdre vos données.</span>
-      </div>
-
-      <!-- Accepted payment methods (owner decision 2026-11-21: cash and D17, no installments) -->
-      <div class="pricing-guarantee pricing-pay reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span><b>Paiement en Tunisie :</b> en espèces ou par D17. En une seule fois, sans échelonnement.</span>
-      </div>
-
-      <!-- Trial and refund terms (owner decision 2026-11-21: demo first, no refund) -->
-      <div class="terms-box reveal" id="terms">
-        <h3 class="terms-title">Avant d'acheter : ce qu'il faut savoir</h3>
-        <div class="how-grid terms-grid">
-          <div class="how-step">
-            <h4>Pas de période d'essai</h4>
-            <p>Le téléchargement est gratuit, mais l'application s'ouvre sur l'écran d'activation : sans code, elle ne peut pas être utilisée.</p>
-          </div>
-          <div class="how-step">
-            <h4>Démo gratuite avant l'achat</h4>
-            <p>Regardez la vidéo de démonstration en haut de page, ou demandez une démo en direct par WhatsApp ou par téléphone. Aucun paiement à la commande.</p>
-          </div>
-          <div class="how-step">
-            <h4>Pas de remboursement après l'activation</h4>
-            <p>Une fois le code d'activation remis, la licence n'est pas remboursée. Prenez le temps de voir la démo avant de décider.</p>
-          </div>
+      <!-- Each row is marked from the first plan that includes it (the app's planIncludes). -->
+      <details class="compare">
+        <summary>Comparer les plans en détail</summary>
+        <div class="compare-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr><th scope="col">Fonctionnalité</th><th scope="col">Essentiel</th><th scope="col">Plus</th><th scope="col">Complet</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Élèves, professeurs, classes, niveaux, filières</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Planning des séances et emploi du temps imprimé</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Feuilles de présence et registre</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Paiements, reçus et paie des professeurs</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Sauvegarde locale et restauration</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Utilisateurs, paramètres et logo</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Import Excel des élèves</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Sauvegarde cloud automatique</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Restauration depuis le cloud</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Analyse des recettes</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Rapports financiers et export Excel</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Export Excel du registre de présence</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Journal d'audit</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Tableau blanc</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-
-      <!-- ── Comparison Matrix ───────────────────────────────── -->
-      <div id="compare" class="cmp-container reveal">
-        <!-- Mobile Segmented Tabs -->
-        <div class="cmp-tabs-wrap" role="group" aria-label="Choisir un pack">
-          <button type="button" class="cmp-tab-btn active" data-cmp-tab="all" aria-pressed="true">
-            <span>Tout comparer ⇋</span>
-          </button>
-          <button type="button" class="cmp-tab-btn" data-cmp-tab="essentiel" aria-pressed="false">
-            <span>Essentiel</span>
-            <span class="cmp-tab-price"><span data-price-full="essentiel">150 DT</span></span>
-          </button>
-          <button type="button" class="cmp-tab-btn" data-cmp-tab="plus" aria-pressed="false">
-            <span>Plus</span>
-            <span class="cmp-tab-price"><span data-price-full="plus">249 DT</span> ⭐</span>
-          </button>
-          <button type="button" class="cmp-tab-btn" data-cmp-tab="complet" aria-pressed="false">
-            <span>Complet</span>
-            <span class="cmp-tab-price"><span data-price-full="complet">299 DT</span> 👑</span>
-          </button>
-        </div>
-
-        <div class="cmp-scroll-hint" id="cmp-scroll-hint" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14"><path d="M18 8L22 12L18 16"/><path d="M6 8L2 12L6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-          <span>Faites glisser horizontalement pour tout comparer</span>
-        </div>
-
-        <div class="cmp-box" id="cmp-box" data-pack-view="all">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th scope="col">Fonctionnalité</th>
-              <th scope="col">Essentiel <span class="cmp-price">(<span data-price-full="essentiel">150 DT</span>)</span></th>
-              <th scope="col" class="cmp-plus-col">Plus <span class="cmp-price"><del class="cmp-old" data-old-price-full="plus">450 DT</del> (<span data-price-full="plus">249 DT</span>) ⭐</span></th>
-              <th scope="col" class="cmp-pop-col">Complet <span class="cmp-price"><del class="cmp-old" data-old-price-full="complet">600 DT</del> (<span data-price-full="complet">299 DT</span>) 👑</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Élèves, professeurs, classes et filières</th>
-              <td><span class="cmp-check">✓</span></td>
-              <td><span class="cmp-check">✓</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Planning hebdomadaire et impression</th>
-              <td><span class="cmp-check">✓</span></td>
-              <td><span class="cmp-check">✓</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Gestion des présences et retards</th>
-              <td><span class="cmp-check">✓</span></td>
-              <td><span class="cmp-check">✓</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Reçus de paiement et caisse</th>
-              <td><span class="cmp-check">✓</span></td>
-              <td><span class="cmp-check">✓</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Import des élèves depuis Excel</th>
-              <td><span class="cmp-dash">—</span></td>
-              <td><span class="cmp-check">✓</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Sauvegarde Cloud chiffrée</th>
-              <td><span class="cmp-dash">—</span></td>
-              <td><span class="cmp-check">✓</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Rapports financiers et statistiques avancées</th>
-              <td><span class="cmp-dash">—</span></td>
-              <td><span class="cmp-dash">—</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Journal d'audit complet (Audit Log)</th>
-              <td><span class="cmp-dash">—</span></td>
-              <td><span class="cmp-dash">—</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Export Excel des rapports et des présences</th>
-              <td><span class="cmp-dash">—</span></td>
-              <td><span class="cmp-dash">—</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Tableau blanc</th>
-              <td><span class="cmp-dash">—</span></td>
-              <td><span class="cmp-dash">—</span></td>
-              <td class="cmp-pop-col"><span class="cmp-check">✓</span></td>
-            </tr>
-            <tr class="cmp-cta-row">
-              <th scope="row">Commander</th>
-              <td><button type="button" class="cmp-order" data-order-pack="essentiel">Essentiel</button></td>
-              <td><button type="button" class="cmp-order blue" data-order-pack="plus">Plus</button></td>
-              <td class="cmp-pop-col"><button type="button" class="cmp-order gold" data-order-pack="complet">Complet</button></td>
-            </tr>
-          </tbody>
-        </table>
-        </div>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- ── FAQ Section (Minimal Accordion) ─────────────────────── -->
-  <section id="faq" class="faq-sec">
+  <!-- ── 8. Questions: the structured data reads the same seven ─── -->
+  <section class="faq" id="faq">
     <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">Questions Fréquentes</span>
-        <h2 class="sec-title">Questions fréquentes</h2>
-      </div>
-
-      <div class="faq-wrap">
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a1">
-            <span>Une connexion Internet est-elle obligatoire ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a1">
-            <p>Non. Acadex fonctionne à 100% en local hors-ligne. Internet n'est utile que pour la sauvegarde Cloud optionnelle.</p>
-          </div>
-        </div>
-
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a2">
-            <span>Où sont stockées nos données ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a2">
-            <p>Directement sur le disque dur de votre ordinateur, en sécurité totale et sans partage externe.</p>
-          </div>
-        </div>
-
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a3">
-            <span>Est-ce un abonnement mensuel ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a3">
-            <p data-i18n="faq_a3" data-price-template="all">Non, c'est un achat unique et définitif (150 DT / 249 DT / 299 DT), sans abonnement.</p>
-          </div>
-        </div>
-
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a4">
-            <span>Puis-je changer d'offre plus tard ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a4">
-            <p>Oui. En saisissant un nouveau code d'activation, les nouvelles options s'activent instantanément en gardant toutes vos données.</p>
-          </div>
-        </div>
-
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a5">
-            <span>Comment commander et recevoir mon code d'activation ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a5">
-            <p>Cliquez sur « Commander » sous le pack choisi et remplissez le court formulaire de cette page. Nous vous appelons pour confirmer la commande et le mode de paiement, puis nous vous envoyons le code d'activation à saisir dans l'application.</p>
-          </div>
-        </div>
-
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a6">
-            <span>Comment payer ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a6">
-            <p>En Tunisie : en espèces ou par D17 (l'application de paiement de La Poste Tunisienne). Le paiement se fait en une seule fois ; le paiement en plusieurs fois n'est pas proposé. Rien n'est demandé au moment de la commande : nous vous appelons d'abord pour la confirmer.</p>
-          </div>
-        </div>
-
-        <div class="faq-card reveal">
-          <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a7">
-            <span>Puis-je essayer Acadex avant de payer ?</span>
-            <span class="faq-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </button></h3>
-          <div class="faq-content" id="faq-a7">
-            <p>Il n'y a pas de période d'essai : sans code d'activation, l'application reste sur l'écran d'activation. La démo, elle, est gratuite : la vidéo de cette page montre l'application en fonctionnement, et nous vous la présentons en direct sur simple demande (WhatsApp ou téléphone). Après la remise du code d'activation, la licence n'est pas remboursée.</p>
-          </div>
-        </div>
+      <h2 class="sec-title">Questions fréquentes</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Y a-t-il un essai ?</summary><p>Oui : 3 jours, avec tout ouvert sauf la sauvegarde cloud. Téléchargez Acadex, installez-le et travaillez avec vos vraies données. Sans carte, sans code, sans inscription.</p></details>
+        <details class="faq-item"><summary>Que se passe-t-il après les 3 jours ?</summary><p>Acadex passe en lecture seule : vos données restent consultables et vous pouvez toujours en faire une sauvegarde. Choisissez votre plan ; dès que vous collez votre code, vous reprenez là où vous vous étiez arrêté.</p></details>
+        <details class="faq-item"><summary>Mes données sont-elles conservées ?</summary><p>Oui. Tout ce que vous avez saisi pendant l'essai reste en place quand vous entrez votre code : rien n'est à refaire. Vos données sont enregistrées sur votre PC.</p></details>
+        <details class="faq-item"><summary>Comment se passe le paiement ?</summary><p>Vous choisissez un plan, dans l'application ou sur cette page, et nous vous appelons pour le confirmer. Vous réglez en une seule fois, en Tunisie en espèces ou par D17, puis vous recevez votre code d'activation.</p></details>
+        <details class="faq-item"><summary>Y a-t-il un abonnement ?</summary><p>Non. Vous payez une seule fois — 150 DT, 249 DT ou 299 DT selon le plan — et la licence est à vous, à vie. Pas d'abonnement, pas de renouvellement.</p></details>
+        <details class="faq-item"><summary>Puis-je l'utiliser sur plusieurs PC ?</summary><p>Une licence vaut pour un PC : chaque poste supplémentaire demande sa propre licence. Si vous changez de PC, contactez-nous pour activer votre licence sur le nouveau.</p></details>
+        <details class="faq-item"><summary>Faut-il Internet ?</summary><p>Non. Acadex fonctionne sur votre PC, sans Internet. Internet ne sert qu'à la sauvegarde cloud, qui vient avec le plan Plus, et aux mises à jour.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- ── Bottom CTA ──────────────────────────────────────────── -->
-  <section class="dl-strip" id="get">
-    <div class="dl-strip-in reveal">
-      <h2>Prêt à moderniser votre école ?</h2>
-      <p>Un seul fichier d'installation Windows configure l'application et la base en moins d'une minute.</p>
-      
-      <div class="hero-btns">
-        <a class="btn-primary" href="/download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Télécharger pour Windows</span>
-        </a>
-        <button type="button" class="btn-secondary" data-order-pack="complet">
-          <span>Commander mon pack</span>
-        </button>
-      </div>
+  <!-- ── 9. Last call ──────────────────────────────────────────── -->
+  <section class="get" id="get">
+    <div class="wrap get-in">
+      <h2 class="sec-title">Essayez Acadex pendant 3 jours</h2>
+      <p class="get-text">Installez-le et travaillez avec vos vraies données. Sans carte, sans code, sans inscription. Ensuite, un seul paiement pour une licence à vie.</p>
+      <a class="btn btn-primary" href="/download" data-download>Télécharger — 3 jours gratuits</a>
+      <p class="version" data-version hidden></p>
     </div>
   </section>
 
-  <!-- ── Who is behind Acadex ────────────────────────────────── -->
-  <section id="about" class="about-sec">
+  <section class="contact" id="contact">
     <div class="wrap">
-      <div class="sec-header reveal">
-        <span class="sec-badge">Qui sommes-nous</span>
-        <h2 class="sec-title">Un logiciel conçu en Tunisie, un interlocuteur direct</h2>
-      </div>
-      <p class="about-text reveal">Acadex est conçu et développé à Sousse, en Tunisie, par Mohamed Ncib. Quand vous appelez ou écrivez, vous parlez directement à la personne qui développe le logiciel.</p>
-
-      <div class="how-grid about-grid">
-        <div class="how-step reveal">
-          <h3>Basé à Sousse</h3>
-          <p>Conception, développement et support depuis Sousse, Tunisie.</p>
-        </div>
-        <div class="how-step reveal">
-          <h3>Contact direct</h3>
-          <p>WhatsApp, téléphone ou e-mail : les coordonnées sont juste en dessous.</p>
-        </div>
-        <div class="how-step reveal">
-          <h3>Mises à jour depuis l'application</h3>
-          <p>Les nouvelles versions se téléchargent dans l'application et s'installent avec votre accord.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── Contact Section ─────────────────────────────────────── -->
-  <section id="contact" class="contact-sec">
-    <div class="wrap">
-      <h2 class="contact-title">Nous contacter</h2>
-      <div class="contact-chips reveal">
-        <a class="contact-chip wa" href="https://wa.me/21655518492?text=Bonjour%2C%20je%20veux%20une%20d%C3%A9mo%20d'Acadex%20pour%20mon%20%C3%A9cole%2Fcentre." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>
-          <span>WhatsApp : +216 55 518 492</span>
-        </a>
-        <a class="contact-chip" href="mailto:mohamedncib900@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
-          <span>mohamedncib900@gmail.com</span>
-        </a>
-        <a class="contact-chip" href="tel:+21655518492">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+216 55 518 492</span>
-        </a>
-      </div>
+      <h2 class="sec-title">Nous contacter</h2>
+      <ul class="contact-list">
+        <li><a class="contact-link" target="_blank" rel="noopener" href="https://wa.me/21655518492?text=Bonjour%2C%20je%20voudrais%20des%20informations%20sur%20Acadex."><span>WhatsApp</span> <span class="contact-value" dir="ltr">+216 55 518 492</span></a></li>
+        <li><a class="contact-link" href="tel:+21655518492"><span>Téléphone</span> <span class="contact-value" dir="ltr">+216 55 518 492</span></a></li>
+        <li><a class="contact-link" href="mailto:mohamedncib900@gmail.com"><span>E-mail</span> <span class="contact-value" dir="ltr">mohamedncib900@gmail.com</span></a></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<!-- ── Cinematic Theater Fullscreen Modal ────────────────────── -->
-<div class="theater-overlay" id="theater-overlay" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Vidéo de démonstration d'Acadex">
-  <div class="theater-backdrop" id="theater-backdrop"></div>
-  <div class="theater-window" id="theater-window">
-    <div class="theater-bar">
-      <div class="mockup-dots">
-        <button type="button" class="mockup-dot red-btn" id="theater-close-dot" aria-label="Fermer" title="Fermer"></button>
-        <span class="mockup-dot" style="background:#F59E0B;"></span>
-        <span class="mockup-dot" style="background:#10B981;"></span>
-      </div>
-      <div class="theater-title" data-version>Acadex 2.0 — Gestion scolaire pour Windows</div>
-      <div class="theater-actions">
-        <button type="button" class="theater-icon-btn close" id="theater-close-btn" aria-label="Fermer" title="Fermer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="14" height="14"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="theater-stage" id="theater-stage">
-      <video
-        id="theater-video"
-        class="theater-video"
-        playsinline
-        preload="none"
-        poster="/assets/demo-poster.webp?v=b2fc3ccf0b"
-      >
-        <source src="/assets/demo.mp4?v=b25d1455b9" type="video/mp4">
-      </video>
-      <div class="theater-center-play" id="theater-center-play" role="button" tabindex="0" aria-label="Lecture / Pause">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-      </div>
-      <div class="theater-controls" id="theater-controls">
-        <div class="theater-progress-wrap" id="theater-progress-wrap" role="slider" tabindex="0" aria-label="Barre de progression">
-          <div class="theater-progress-bar" id="theater-progress-bar" style="width: 0%;">
-            <span class="theater-progress-thumb"></span>
-          </div>
-        </div>
-        <div class="theater-ctrls-row">
-          <div class="theater-ctrls-left">
-            <button type="button" class="theater-ctrl-btn" id="theater-play-toggle" aria-label="Lecture / Pause">
-              <svg class="th-pause" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-              <svg class="th-play" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="display:none;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            </button>
-            <button type="button" class="theater-ctrl-btn" id="theater-mute-toggle" aria-label="Son">
-              <svg class="th-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              <svg class="th-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-            </button>
-            <span class="theater-time" id="theater-time">0:00 / 0:00</span>
-          </div>
-          <div class="theater-ctrls-right">
-            <button type="button" class="theater-ctrl-btn" id="theater-native-fs" aria-label="Plein écran" title="Plein écran">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ── Footer ──────────────────────────────────────────────── -->
-<footer>
-  <nav class="footer-nav" aria-label="Liens de bas de page">
-    <a href="#features">Fonctionnalités</a>
-    <a href="#plans">Plans</a>
-    <a href="#data">Vos données</a>
-    <a href="#faq">FAQ</a>
-    <a href="#about">Qui sommes-nous</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="footer-in">
-    <div><b data-version>Acadex 2.0</b> — © 2026. <span>Vos données sur votre machine, en toute confiance.</span></div>
-    <div>Windows 10 & 11 · 64-bit</div>
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="footer-note">Vos données restent sur votre PC. Un seul paiement, licence à vie.</p>
+    <p class="footer-copy">© 2026 Acadex · Windows 10 / 11</p>
   </div>
 </footer>
 
-<!-- ── Sticky mobile call-to-action ───────────────────────── -->
-<div class="mobile-cta" id="mobile-cta">
-  <a class="m-wa" href="https://wa.me/21655518492?text=Bonjour%2C%20je%20veux%20une%20d%C3%A9mo%20d'Acadex%20pour%20mon%20%C3%A9cole%2Fcentre." target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>
-    <span>Démo sur WhatsApp</span>
-  </a>
-  <button type="button" class="m-order" data-order-pack="complet">
-    <span data-i18n="m_order" data-price-template="complet">Commander · 299 DT</span>
-  </button>
-</div>
+<!-- ── Phone bar (shown under 760 px by the stylesheet) ──────── -->
+<nav class="bottom-bar" aria-label="Accès rapide">
+  <a class="btn btn-primary" href="/download" data-download>Télécharger</a>
+  <a class="btn btn-secondary" href="#plans">Choisir un plan</a>
+</nav>
 
-<!-- ── Country picker dialog ────────────────────────────────── -->
-<dialog class="country-dialog" id="country-dialog" aria-labelledby="country-dialog-title">
-  <div class="cd-head">
-    <h2 id="country-dialog-title">Pays et devise</h2>
-    <button type="button" class="od-close" data-country-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-  </div>
-  <input class="cd-search" id="country-search" type="search" autocomplete="off"
-         placeholder="Rechercher un pays">
-  <ul class="cd-list" id="country-list" role="listbox"></ul>
-  <p class="cd-empty" id="country-empty" hidden>Aucun pays trouvé</p>
-</dialog>
-
-<!-- ── Order dialog ────────────────────────────────────────── -->
+<!-- ── Order dialog: opened by a plan button or #order-<plan> ──── -->
+<!-- The panels carry data-step and the class od-step (the shown one: active) for
+     assets/analytics.js, which watches them from the outside. -->
 <dialog class="order-dialog" id="order-dialog" aria-labelledby="od-title">
   <div class="od-head">
-    <div>
-      <h2 id="od-title">Commander un pack</h2>
-      <p class="od-terms" id="od-terms"></p>
-    </div>
-    <button type="button" class="od-close" data-od-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    <h2 id="od-title">Votre plan</h2>
+    <button type="button" class="od-close" data-od-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </div>
 
-  <div class="od-body">
-    <!-- 1 · the form -->
-    <div class="od-step active" data-step="form">
-      <form id="order-form" novalidate>
-        <div class="od-field">
-          <label class="od-label">Tarification Claire</label>
-          <div class="od-packs-selector" id="od-packs-selector">
-            <button type="button" class="od-pack-btn" data-pack="essentiel">
-              <span class="pk-title">Essentiel</span>
-              <span class="pk-price"><span data-price="essentiel">150</span> <span data-currency>DT</span></span>
-            </button>
-            <button type="button" class="od-pack-btn" data-pack="plus">
-              <span class="pk-title">Plus</span>
-              <span class="pk-price"><span data-price="plus">249</span> <span data-currency>DT</span></span>
-            </button>
-            <button type="button" class="od-pack-btn selected" data-pack="complet">
-              <span class="pk-title">Complet</span>
-              <span class="pk-price"><span data-price="complet">299</span> <span data-currency>DT</span></span>
-            </button>
-          </div>
-          <input type="hidden" name="pack" value="complet">
-        </div>
+  <!-- 1 · the form -->
+  <div class="od-step active" data-od-step="form" data-step="form">
+    <form id="order-form" novalidate>
+      <fieldset class="od-plans" aria-label="Choisir un plan">
+        <label class="od-plan"><input type="radio" name="pack" value="essentiel"> <span class="od-plan-name">Essentiel</span> <span class="od-plan-price" data-price="essentiel">150 DT</span></label>
+        <label class="od-plan"><input type="radio" name="pack" value="plus"> <span class="od-plan-name">Plus</span> <span class="od-plan-price" data-price="plus">249 DT</span></label>
+        <label class="od-plan"><input type="radio" name="pack" value="complet" checked> <span class="od-plan-name">Complet</span> <span class="od-plan-price" data-price="complet">299 DT</span></label>
+      </fieldset>
+      <p class="od-price" id="od-price">299 DT, une seule fois</p>
 
-        <div class="od-field">
-          <label class="od-label" for="od-name">Nom et prénom</label>
-          <input class="od-input" id="od-name" name="contact_name" type="text" autocomplete="name" maxlength="80" required>
-        </div>
-        <div class="od-field">
-          <label class="od-label" for="od-phone">Téléphone</label>
-          <div class="od-phone-row">
-            <span class="od-dial" id="od-dial">+216</span>
-            <input class="od-input od-ltr" id="od-phone" name="phone" type="tel"
-                   inputmode="tel" autocomplete="tel" maxlength="18"
-                   placeholder="Votre numéro de téléphone" required>
-          </div>
-        </div>
-
-        <!-- Not for people: a field only bots fill. -->
-        <div class="od-hp" aria-hidden="true">
-          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <!-- Stays in view while the form scrolls: the way out is never below the fold. -->
-        <div class="od-send">
-          <p class="od-error" id="od-error" role="alert"></p>
-          <button type="submit" class="od-submit" id="od-submit">
-            <span class="od-spinner" aria-hidden="true"></span>
-            <span id="od-submit-label">Envoyer ma demande</span>
-          </button>
-        </div>
-        <p class="od-foot">Rien n'est payé maintenant. Nous vous appelons d'abord.</p>
-      </form>
-    </div>
-
-    <!-- 2 · received -->
-    <div class="od-step od-done" data-step="done">
-      <div class="od-done-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <h3>Demande reçue</h3>
-      <p>Conservez cette référence :</p>
-      <div class="od-ref">
-        <code id="od-ref">ACX-O-······</code>
-        <button type="button" class="od-copy" id="od-copy">Copier</button>
+      <div class="od-field">
+        <label class="od-label" for="od-name">Nom et prénom</label>
+        <input class="od-input" id="od-name" name="contact_name" type="text" autocomplete="name" maxlength="80" required>
       </div>
-      <ol class="od-next">
-        <li><span class="n">1</span><span>Téléchargez et installez l'application maintenant — une minute.</span></li>
-        <li><span class="n">2</span><span id="od-next2"></span></li>
-        <li><span class="n">3</span><span id="od-next3"></span></li>
-      </ol>
-      <div class="od-actions">
-        <a class="btn-primary" href="/download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Télécharger — 3 jours gratuits</span>
-        </a>
-        <button type="button" class="btn-secondary" data-od-close>Fermer</button>
+      <div class="od-field">
+        <label class="od-label" for="od-phone">Téléphone</label>
+        <div class="od-phone-row" dir="ltr">
+          <span class="od-dial" aria-hidden="true">+216</span>
+          <input class="od-input" id="od-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="Votre numéro de téléphone">
+        </div>
       </div>
-    </div>
+      <p class="od-rc" id="od-rc" hidden></p>
 
-    <!-- 3 · the online registration failed -->
-    <div class="od-step od-done" data-step="fallback">
-      <div class="od-done-icon warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-      <h3>La demande n'a pas pu être envoyée</h3>
-      <p>Réessayez, ou contactez-nous directement par WhatsApp ou par téléphone.</p>
-      <div class="od-actions">
-        <button type="button" class="btn-primary" id="od-fb-retry">Réessayer</button>
-        <button type="button" class="btn-secondary" data-od-close>Fermer</button>
+      <!-- Not for people: a field only robots fill. -->
+      <div class="od-trap" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-    </div>
+
+      <p class="od-error" id="od-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary od-submit" id="od-submit">
+        <span class="od-spinner" aria-hidden="true"></span>
+        <span id="od-submit-label">Envoyer ma demande</span>
+      </button>
+      <p class="od-foot">Rien n'est payé maintenant. Nous vous appelons d'abord.</p>
+    </form>
+  </div>
+
+  <!-- 2 · received -->
+  <div class="od-step" data-od-step="done" data-step="done">
+    <h3>Demande reçue</h3>
+    <p class="od-ref-line"><span>Votre référence :</span> <code class="od-ref" id="od-ref" dir="ltr"></code> <button type="button" class="btn btn-small" id="od-copy">Copier</button></p>
+    <ol class="steps" start="4">
+      <li data-step="4"><span class="step-num" aria-hidden="true">4</span><span class="step-title">Nous vous appelons</span></li>
+      <li data-step="5"><span class="step-num" aria-hidden="true">5</span><span class="step-title">Vous réglez une fois</span></li>
+      <li data-step="6"><span class="step-num" aria-hidden="true">6</span><span class="step-title">Vous recevez votre code</span></li>
+    </ol>
+    <p class="od-done-note" id="od-done-note">En attendant notre appel, commencez l'essai : 3 jours gratuits.</p>
+    <a class="btn btn-primary" id="od-done-dl" href="/download" data-download>Télécharger — 3 jours gratuits</a>
+    <button type="button" class="btn btn-secondary" data-od-close>Fermer</button>
+  </div>
+
+  <!-- 3 · the request could not be sent: direct contact -->
+  <div class="od-step" data-od-step="fallback" data-step="fallback">
+    <h3>La demande n'a pas pu être envoyée</h3>
+    <p>Réessayez, ou contactez-nous directement par WhatsApp ou par téléphone.</p>
+    <button type="button" class="btn btn-primary" id="od-fb-retry">Réessayer</button>
+    <ul class="contact-list">
+      <li><a class="contact-link" target="_blank" rel="noopener" href="https://wa.me/21655518492?text=Bonjour%2C%20je%20voudrais%20des%20informations%20sur%20Acadex."><span>WhatsApp</span> <span class="contact-value" dir="ltr">+216 55 518 492</span></a></li>
+      <li><a class="contact-link" href="tel:+21655518492"><span>Téléphone</span> <span class="contact-value" dir="ltr">+216 55 518 492</span></a></li>
+      <li><a class="contact-link" href="mailto:mohamedncib900@gmail.com"><span>E-mail</span> <span class="contact-value" dir="ltr">mohamedncib900@gmail.com</span></a></li>
+    </ul>
+    <button type="button" class="btn btn-secondary" data-od-close>Fermer</button>
   </div>
 </dialog>
 
-<script type="application/json" id="acadex-i18n">{"faq_a3":"Non, c'est un achat unique et définitif ({p1} / {p2} / {p3}), sans abonnement.","m_order":"Commander · {price}","od_copied":"Copié","od_copy":"Copier","od_err_country":"Impossible de déterminer le pays ou la devise. Choisissez à nouveau le pays.","od_err_name":"Indiquez votre nom.","od_err_phone":"Ce numéro de téléphone n'est pas valide.","od_err_rate":"Trop de demandes depuis cette connexion. Réessayez plus tard ou contactez-nous directement.","od_next2":"Nous vous appelons au {phone} pour confirmer la commande.","od_next3":"Vous recevez le code d'activation ; saisissez-le dans l'application : le pack {pack} se débloque aussitôt.","od_sending":"Envoi…","od_submit":"Envoyer ma demande","od_terms":"paiement unique · licence à vie","od_title":"Votre plan","p3_value":"Seulement {diff} de plus que Plus pour ouvrir les rapports, l'audit et l'export Excel.","pricing_loc_hint":"Prix affichés pour {country} ({currency})"}</script>
+<script type="application/json" id="acadex-i18n">{"od_close":"Fermer","od_copied":"Copié","od_copy":"Copier","od_dl":"Télécharger — 3 jours gratuits","od_done_app":"Gardez Acadex ouvert : vous collerez votre code sous « J'ai mon code ».","od_done_ref":"Votre référence :","od_done_site":"En attendant notre appel, commencez l'essai : 3 jours gratuits.","od_done_title":"Demande reçue","od_err_name":"Indiquez votre nom.","od_err_phone":"Ce numéro de téléphone n'est pas valide.","od_err_rate":"Trop de demandes depuis cette connexion. Réessayez plus tard ou contactez-nous directement.","od_fb_retry":"Réessayer","od_fb_sub":"Réessayez, ou contactez-nous directement par WhatsApp ou par téléphone.","od_fb_title":"La demande n'a pas pu être envoyée","od_foot":"Rien n'est payé maintenant. Nous vous appelons d'abord.","od_name":"Nom et prénom","od_once":"{price}, une seule fois","od_phone":"Téléphone","od_phone_ph":"Votre numéro de téléphone","od_rc":"Poste reconnu : {code}","od_sending":"Envoi…","od_submit":"Envoyer ma demande","od_title":"Votre plan"}</script>
 </body>
 </html>

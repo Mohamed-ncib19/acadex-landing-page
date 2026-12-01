@@ -5,19 +5,18 @@
 //   node scripts/build.mjs --check   fails when a published file is out of date
 //
 // Sources: src/page.html (the page, with data-i18n hooks), src/i18n/<lang>.json
-// (every text), site.config.json (address of the site, contacts). The output is
-// committed: the host serves the folder as it is, there is no build step there.
+// (every text), assets/plans.js (the prices), site.config.json (address of the
+// site, contacts). The output is committed: the host serves the folder as it is,
+// there is no build step there.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { createContent } from "./content.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const Localization = require("../assets/localization.js");
-const RATES = require("../assets/rates.js");
+const Plans = require("../assets/plans.js");
 
 export const LANGS = ["ar", "fr", "en"];
 const DIR = { ar: "rtl", fr: "ltr", en: "ltr" };
@@ -60,7 +59,7 @@ const MAIN_FONT = { ar: "assets/fonts/cairo-arabic.woff2", fr: "assets/fonts/plu
 
 /** Calls `fn(value, open, inner)` for every element carrying `attr`; `fn` returns `{ open, inner }`. */
 function mapElements(html, attr, fn) {
-  // The attribute may come without a value (`data-currency`); a longer name (`data-price-full`) is another hook.
+  // The attribute may come without a value (`data-version`); a longer name (`data-i18n-aria`) is another hook.
   const pattern = new RegExp(`<([a-zA-Z0-9]+)\\b[^<>]*\\s${attr}(?:="([^"]*)")?(?=[\\s>/])[^<>]*>`, "g");
   let out = "";
   let last = 0;
@@ -103,11 +102,7 @@ function setAttr(open, name, value) {
 }
 const dropAttr = (open, name) => open.replace(new RegExp(`\\s${name}(="[^"]*")?`), "");
 
-// ── Prices, as the page script would write them for the default country ──
-
-function priceTable(lang) {
-  return Localization.priceTable(config.pricingCountry, lang, RATES);
-}
+// ── Prices: dinars, written the same in every language ──────────
 
 function fill(text, vars) {
   let out = text;
@@ -115,17 +110,20 @@ function fill(text, vars) {
   return out;
 }
 
-function priceVars(lang) {
-  const table = priceTable(lang);
-  const diff = Localization.formatMoney(table.complet.amount - table.plus.amount, table.complet.currency, lang, config.pricingCountry).formatted;
-  return { p1: table.essentiel.formatted, p2: table.plus.formatted, p3: table.complet.formatted, diff, price: table.complet.formatted };
+/** The price placeholders a text may carry: {p1} {p2} {p3}, {diff} (Complet − Plus), {price} (Complet, the form's default). */
+function priceVars() {
+  const { PLANS, priceText } = Plans;
+  return {
+    p1: priceText("essentiel"), p2: priceText("plus"), p3: priceText("complet"),
+    diff: `${PLANS.complet.price - PLANS.plus.price} DT`, price: priceText("complet"),
+  };
 }
 
 /** A text of a language with its price placeholders filled; HTML kept when the text carries some. */
 function text(lang, key) {
   const value = dictionaries[lang][key];
   if (value === undefined) throw new Error(`missing dictionary key "${key}" (${lang})`);
-  return fill(value, priceVars(lang));
+  return fill(value, priceVars());
 }
 const textHtml = (lang, key) => {
   const value = text(lang, key);
@@ -134,16 +132,16 @@ const textHtml = (lang, key) => {
 
 // ── The body ───────────────────────────────────────────────────
 
-/** The dictionary keys the page script reads at run time (order form, country picker, prices). */
-export function runtimeKeys(template) {
+/**
+ * The dictionary keys the page script reads at run time: every text of the
+ * order form (od_*), and any other key the script names as a literal, such as
+ * `tr("key")`. A name that is not a dictionary key is ignored.
+ */
+export function runtimeKeys() {
   const script = readText("assets/site.js");
-  const keys = new Set();
+  const keys = new Set(Object.keys(dictionaries.fr).filter((key) => key.startsWith("od_")));
   for (const [, literal] of script.matchAll(/"([a-z0-9_]+)"/g)) {
     if (literal in dictionaries.fr) keys.add(literal);
-  }
-  for (const [open] of template.matchAll(/<[a-zA-Z0-9]+\b[^<>]*\sdata-price-template="[^"]*"[^<>]*>/g)) {
-    const key = /\sdata-i18n="([^"]*)"/.exec(open);
-    if (key) keys.add(key[1]);
   }
   return [...keys].sort();
 }
@@ -184,15 +182,10 @@ export function dropPlaceholders(html) {
   return html;
 }
 
-/** Fills the hooks of a piece of the template (texts, prices, links) for one language. */
+/** Fills the hooks of the template (texts, prices, links) for one language. */
 function renderFragment(html, lang) {
-  const table = priceTable(lang);
-
   // Texts.
-  html = mapElements(html, "data-i18n", (key, open, inner) => {
-    const keep = /\sdata-price-template=/.test(open);
-    return { open: keep ? open : dropAttr(open, "data-i18n"), inner: textHtml(lang, key) };
-  });
+  html = mapElements(html, "data-i18n", (key, open) => ({ open: dropAttr(open, "data-i18n"), inner: textHtml(lang, key) }));
   // Attributes that carry a text.
   for (const [hook, attr] of [["data-i18n-ph", "placeholder"], ["data-i18n-aria", "aria-label"], ["data-i18n-title", "title"], ["data-i18n-alt", "alt"]]) {
     html = mapOpenTags(html, hook, (key, open) => setAttr(dropAttr(open, hook), attr, stripTags(text(lang, key))));
@@ -200,41 +193,26 @@ function renderFragment(html, lang) {
   // WhatsApp links open on a message prefilled in the page's language.
   html = mapOpenTags(html, "data-wa-msg", (key, open) =>
     setAttr(dropAttr(open, "data-wa-msg"), "href", `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text(lang, key))}`));
-  // Prices of the default country: the page script replaces them for a visitor elsewhere.
-  html = mapElements(html, "data-price", (pack, open) => ({ open, inner: escapeHtml(table[pack].amountText) }));
-  html = mapElements(html, "data-price-full", (pack, open) => ({ open, inner: escapeHtml(table[pack].formatted) }));
-  html = mapElements(html, "data-old-price", (pack, open) => table[pack].oldAmount != null
-    ? { open, inner: escapeHtml(table[pack].oldAmountText) }
-    : { open: setAttr(open, "hidden", ""), inner: "" });
-  html = mapElements(html, "data-old-price-full", (pack, open) => table[pack].oldAmount != null
-    ? { open, inner: escapeHtml(table[pack].oldFormatted) }
-    : { open: setAttr(open, "hidden", ""), inner: "" });
-  html = mapElements(html, "data-currency", (_, open) => ({ open, inner: escapeHtml(table.essentiel.currencyText) }));
-  // The default country, as the page script would write it: name, button label, hint.
-  const countryName = Localization.countryName(config.pricingCountry, lang);
-  const countryCurrency = Localization.effectiveCurrency(config.pricingCountry, RATES);
-  html = mapElements(html, "data-country-name", (_, open) => ({ open: dropAttr(open, "data-country-name"), inner: escapeHtml(countryName) }));
-  html = mapOpenTags(html, "data-country-title", (_, open) => setAttr(dropAttr(open, "data-country-title"), "title", `${countryName} · ${countryCurrency}`));
-  html = mapElements(html, "data-country-hint", (key, open) => ({
-    open: dropAttr(open, "data-country-hint"),
-    inner: escapeHtml(fill(dictionaries[lang][key], { country: countryName, currency: countryCurrency })),
-  }));
-  html = html.replace(/ hidden=""/g, " hidden");
+  // Prices, from assets/plans.js: the page script and the order form read the same file.
+  const plan = (key) => {
+    if (!Plans.PLAN_KEYS.includes(key)) throw new Error(`unknown plan "${key}" in a price hook`);
+    return key;
+  };
+  html = mapElements(html, "data-price", (key, open) => ({ open, inner: escapeHtml(Plans.priceText(plan(key))) }));
+  html = mapElements(html, "data-old-price", (key, open) => {
+    const old = Plans.oldPriceText(plan(key));
+    if (old === null) throw new Error(`the ${key} plan has no old price: remove its data-old-price hook`);
+    return { open, inner: escapeHtml(old) };
+  });
 
   // The language links: this page's own is marked as the current one.
   html = mapOpenTags(html, "data-lang", (code, open) =>
     code === lang ? setAttr(open.replace('class="lang-btn"', 'class="lang-btn active"'), "aria-current", "page") : open);
   html = html.split("{{HOME}}").join(pageUrl(lang));
-  // Links to the content pages (segments, features, pricing, blog): written in
-  // the page's language, and left out where that language does not have the page.
-  html = html.replace(/[ \t]*<a\b[^<>]*\sdata-page="([a-z-]+)"[^<>]*>[\s\S]*?<\/a>\n?/g, (link, id) => {
-    const href = content().pageHref(id, lang);
-    return href ? link.replace(/\sdata-page="[a-z-]+"/, "").replace(/\shref="[^"]*"/, ` href="${href}"`) : "";
-  });
   // Images and the video are addressed with their fingerprint, like the stylesheet.
   html = html.replace(/\b(src|poster)="\/(assets\/[^"?#]+)"/g, (_, attr, file) => `${attr}="${asset(file)}"`);
 
-  const leftover = /data-i18n-(ph|aria|title|alt)=|data-wa-msg=|data-page=|{{[A-Z_]+}}/.exec(html);
+  const leftover = /data-i18n(-ph|-aria|-title|-alt)?=|data-wa-msg=|{{[A-Z_]+}}/.exec(html);
   if (leftover) throw new Error(`unresolved hook in the ${lang} page: ${leftover[0]}`);
   return html;
 }
@@ -247,22 +225,20 @@ function renderHead(lang) {
     '<meta charset="UTF-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
     `<title>${escapeHtml(t("meta_title"))}</title>`,
-    `<meta name="description" content="${escapeAttr(t("meta_description"))}">`,
+    `<meta name="description" content="${escapeAttr(t("meta_desc"))}">`,
     `<link rel="canonical" href="${pageUrl(lang, true)}">`,
     ...LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${pageUrl(code, true)}">`),
     `<link rel="alternate" hreflang="x-default" href="${pageUrl(config.defaultLang, true)}">`,
     `<link rel="icon" type="image/png" href="${asset("assets/logo-128.png")}">`,
-    '<meta name="theme-color" content="#07090E">',
+    '<meta name="theme-color" content="#FFFFFF">',
     ...renderVerificationTags(),
     ...renderSocialTags(lang),
     `<link rel="preload" as="font" type="font/woff2" href="/${MAIN_FONT[lang]}" crossorigin>`,
-    // The demo poster is the largest thing in the first screen (on a phone too,
-    // where its top shows under the Arabic headline): fetch it first.
-    `<link rel="preload" as="image" href="${asset("assets/demo-poster.webp")}" fetchpriority="high">`,
+    // The hero's screenshot is the largest thing in the first screen: fetch it first.
+    `<link rel="preload" as="image" href="${asset("assets/shots/finance.webp")}" fetchpriority="high">`,
     `<link rel="stylesheet" href="${asset("assets/site.css")}">`,
     renderAnalyticsTag(),
-    ...["assets/countries.js", "assets/rates.js", "assets/localization.js", "assets/order.js", "assets/site.js"]
-      .map((file) => `<script src="${asset(file)}" defer></script>`),
+    ...["assets/plans.js", "assets/order.js", "assets/site.js"].map((file) => `<script src="${asset(file)}" defer></script>`),
   ];
   return lines.join("\n");
 }
@@ -306,8 +282,8 @@ function renderSocialTags(lang) {
   return [
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Acadex">',
-    `<meta property="og:title" content="${t("meta_title")}">`,
-    `<meta property="og:description" content="${t("meta_description")}">`,
+    `<meta property="og:title" content="${t("og_title")}">`,
+    `<meta property="og:description" content="${t("og_desc")}">`,
     `<meta property="og:url" content="${pageUrl(lang, true)}">`,
     `<meta property="og:locale" content="${OG_LOCALE[lang]}">`,
     ...LANGS.filter((code) => code !== lang).map((code) => `<meta property="og:locale:alternate" content="${OG_LOCALE[code]}">`),
@@ -317,8 +293,8 @@ function renderSocialTags(lang) {
     '<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${t("og_image_alt")}">`,
     '<meta name="twitter:card" content="summary_large_image">',
-    `<meta name="twitter:title" content="${t("meta_title")}">`,
-    `<meta name="twitter:description" content="${t("meta_description")}">`,
+    `<meta name="twitter:title" content="${t("og_title")}">`,
+    `<meta name="twitter:description" content="${t("og_desc")}">`,
     `<meta name="twitter:image" content="${image}">`,
     `<meta name="twitter:image:alt" content="${t("og_image_alt")}">`,
   ];
@@ -327,8 +303,8 @@ function renderSocialTags(lang) {
 /** The FAQ of the page, read from the template: the questions shown and nothing else. */
 function faqEntries(lang) {
   const template = readText("src/page.html");
-  const numbers = [...template.matchAll(/data-i18n="faq_q(\d+)"/g)].map((match) => match[1]);
-  return numbers.map((n) => ({ question: stripTags(text(lang, `faq_q${n}`)), answer: stripTags(text(lang, `faq_a${n}`)) }));
+  const numbers = [...template.matchAll(/data-i18n="faq(\d+)_q"/g)].map((match) => match[1]);
+  return numbers.map((n) => ({ question: stripTags(text(lang, `faq${n}_q`)), answer: stripTags(text(lang, `faq${n}_a`)) }));
 }
 
 /**
@@ -337,10 +313,8 @@ function faqEntries(lang) {
  */
 export function structuredData(lang) {
   const t = (key) => stripTags(text(lang, key));
-  const table = priceTable(lang);
   const home = `${config.origin}/`;
   const page = pageUrl(lang, true);
-  const packs = ["essentiel", "plus", "complet"];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -375,7 +349,7 @@ export function structuredData(lang) {
         "@id": `${page}#webpage`,
         url: page,
         name: t("meta_title"),
-        description: t("meta_description"),
+        description: t("meta_desc"),
         inLanguage: lang,
         isPartOf: { "@id": `${home}#website` },
         about: { "@id": `${home}#software` },
@@ -385,7 +359,7 @@ export function structuredData(lang) {
         "@type": "SoftwareApplication",
         "@id": `${home}#software`,
         name: "Acadex",
-        description: t("meta_description"),
+        description: t("ld_app_desc"),
         url: page,
         applicationCategory: "BusinessApplication",
         applicationSubCategory: t("ld_category"),
@@ -395,12 +369,12 @@ export function structuredData(lang) {
         downloadUrl: `${config.origin}/download`,
         image: `${config.origin}/assets/og-${lang}.jpg`,
         publisher: { "@id": `${home}#organization` },
-        offers: packs.map((pack) => ({
+        offers: Plans.PLAN_KEYS.map((pack) => ({
           "@type": "Offer",
-          name: `Acadex ${pack[0].toUpperCase()}${pack.slice(1)}`,
+          name: `Acadex ${Plans.PLANS[pack].label}`,
           description: t("ld_offer"),
-          price: String(table[pack].amount),
-          priceCurrency: table[pack].currency,
+          price: String(Plans.PLANS[pack].price),
+          priceCurrency: "TND",
           availability: "https://schema.org/InStock",
           url: `${page}#order-${pack}`,
           eligibleRegion: config.country,
@@ -427,7 +401,7 @@ function renderStructuredData(lang) {
 
 /** The texts the page script needs, as data: nothing here is executed. */
 function renderRuntimeDictionary(lang) {
-  const keys = runtimeKeys(readText("src/page.html"));
+  const keys = runtimeKeys();
   const subset = Object.fromEntries(keys.map((key) => [key, dictionaries[lang][key]]));
   return `<script type="application/json" id="acadex-i18n">${JSON.stringify(subset).replace(/</g, "\\u003c")}</script>`;
 }
@@ -435,8 +409,7 @@ function renderRuntimeDictionary(lang) {
 export function renderPage(lang) {
   return [
     "<!DOCTYPE html>",
-    // data-country: the country whose prices are written in the page (read by the page script).
-    `<html lang="${lang}" dir="${DIR[lang]}" class="dark" data-country="${config.pricingCountry}">`,
+    `<html lang="${lang}" dir="${DIR[lang]}">`,
     "<head>",
     renderHead(lang),
     renderStructuredData(lang),
@@ -487,20 +460,20 @@ function renderNotFound() {
       `    <section class="nf-block" lang="${lang}" dir="${DIR[lang]}">`,
       `      <h2>${t("nf_title")}</h2>`,
       `      <p>${t("nf_text")}</p>`,
-      `      <a class="btn-primary" href="${pageUrl(lang)}">${t("nf_home")}</a>`,
+      `      <a class="btn btn-primary" href="${pageUrl(lang)}">${t("nf_home")}</a>`,
       "    </section>",
     ].join("\n");
   });
   return [
     "<!DOCTYPE html>",
-    `<html lang="${config.defaultLang}" dir="${DIR[config.defaultLang]}" class="dark">`,
+    `<html lang="${config.defaultLang}" dir="${DIR[config.defaultLang]}">`,
     "<head>",
     '<meta charset="UTF-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
     `<title>${escapeHtml(stripTags(text(config.defaultLang, "nf_title")))} — Acadex</title>`,
     '<meta name="robots" content="noindex">',
     `<link rel="icon" type="image/png" href="${asset("assets/logo-128.png")}">`,
-    '<meta name="theme-color" content="#07090E">',
+    '<meta name="theme-color" content="#FFFFFF">',
     `<link rel="stylesheet" href="${asset("assets/site.css")}">`,
     "</head>",
     "<body>",
@@ -517,19 +490,15 @@ function renderNotFound() {
   ].join("\n");
 }
 
-/** Every published page, each one naming its siblings (the same hreflang set as in the pages). */
+/** The three pages, each one naming its siblings (the same hreflang set as in the pages). */
 function renderSitemap() {
-  const homes = LANGS.map((lang) => [pageUrl(lang, true), LANGS.map((code) => [code, pageUrl(code, true)])]);
-  const entries = [...homes, ...content().sitemapEntries()].map(([loc, alternates]) => {
-    const xDefault = (alternates.find(([code]) => code === config.defaultLang) || alternates[0])[1];
-    return [
-      "  <url>",
-      `    <loc>${loc}</loc>`,
-      ...alternates.map(([code, href]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`),
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefault}"/>`,
-      "  </url>",
-    ].join("\n");
-  });
+  const entries = LANGS.map((lang) => [
+    "  <url>",
+    `    <loc>${pageUrl(lang, true)}</loc>`,
+    ...LANGS.map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(code, true)}"/>`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(config.defaultLang, true)}"/>`,
+    "  </url>",
+  ].join("\n"));
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -551,46 +520,15 @@ function renderRobots() {
   ].join("\n");
 }
 
-// ── The content pages (scripts/content.mjs) ────────────────────
-
-let drafts = false;
-const contents = new Map();
-/** The content pages; with `drafts`, the ones still waiting for the owner's review too. */
-function content() {
-  if (!contents.has(drafts)) {
-    contents.set(drafts, createContent({
-      ROOT, LANGS, DIR, OG_LOCALE, config, dictionaries, asset, escapeHtml, escapeAttr, stripTags, text, priceTable, readText,
-      renderFragment, MAIN_FONT, analyticsTag: renderAnalyticsTag, includeDrafts: drafts,
-    }));
-  }
-  return contents.get(drafts);
-}
-/** The content pages as data, for the tests: `contentPages({ drafts: true })` includes the drafts. */
-export function contentPages(options = {}) {
-  const before = drafts;
-  drafts = Boolean(options.drafts);
-  try { return content(); } finally { drafts = before; }
-}
-
-/**
- * Every published file. `outputs({ drafts: true })` also renders the pages
- * marked « status: draft »: the preview server shows them, they are never written.
- */
-export function outputs(options = {}) {
-  const before = drafts;
-  drafts = Boolean(options.drafts);
-  try {
-    const files = {};
-    for (const lang of LANGS) files[`${lang}/index.html`] = renderPage(lang);
-    Object.assign(files, content().outputs());
-    files["index.html"] = renderRootStub();
-    files["404.html"] = renderNotFound();
-    files["sitemap.xml"] = renderSitemap();
-    files["robots.txt"] = renderRobots();
-    return files;
-  } finally {
-    drafts = before;
-  }
+/** Every published file. */
+export function outputs() {
+  const files = {};
+  for (const lang of LANGS) files[`${lang}/index.html`] = renderPage(lang);
+  files["index.html"] = renderRootStub();
+  files["404.html"] = renderNotFound();
+  files["sitemap.xml"] = renderSitemap();
+  files["robots.txt"] = renderRobots();
+  return files;
 }
 
 /** Pages written by an earlier build that no source produces any more (a renamed or unpublished page). */
@@ -623,8 +561,10 @@ if (isMain) {
   for (const file of orphans(outputs())) {
     if (check) { stale.push(`${file} (to delete)`); continue; }
     fs.rmSync(path.join(ROOT, file));
-    const dir = path.dirname(path.join(ROOT, file));
-    if (!fs.readdirSync(dir).length) fs.rmdirSync(dir);
+    // The folders it leaves empty go too, up to the language folder.
+    for (let dir = path.dirname(file); dir.includes("/") && !fs.readdirSync(path.join(ROOT, dir)).length; dir = path.dirname(dir)) {
+      fs.rmdirSync(path.join(ROOT, dir));
+    }
     console.log(`removed ${file}`);
   }
   if (check && stale.length) {
