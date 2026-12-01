@@ -8,67 +8,90 @@
   "use strict";
 
   const PACKS = ["essentiel", "plus", "complet"];
+  const RC_PATTERN = /^ACX-R-[0-9A-Z]{5}-[0-9A-Z]{5}-[0-9A-Z]{5}-[0-9A-Z]{3}$/;
 
-  function normalizePhone(dial, national) {
-    let digits = String(national).replace(/[^0-9]/g, "");
-    if (digits.slice(0, 2) === "00") {
-      digits = digits.slice(2);
+  // "#order-plus" names a plan, a bare "#order" is Complet, anything else opens nothing.
+  function planFromHash(hash) {
+    if (hash === "#order") return "complet";
+    const match = /^#order-([a-z]+)$/.exec(String(hash));
+    return match && PACKS.indexOf(match[1]) !== -1 ? match[1] : null;
+  }
+
+  // A malformed escape such as %E0%A4%A makes URLSearchParams throw in some engines: give "".
+  function paramFrom(search, name) {
+    try {
+      return new URLSearchParams(String(search || "")).get(name);
+    } catch (e) {
+      return null;
     }
-    if (
-      typeof dial === "string" && dial.length > 0 &&
-      digits.slice(0, dial.length) === dial &&
-      digits.length - dial.length >= 4
-    ) {
-      digits = digits.slice(dial.length);
+  }
+
+  function requestCodeFrom(search) {
+    const raw = paramFrom(search, "rc");
+    if (typeof raw !== "string") return "";
+    const code = raw.replace(/\s+/g, "").toUpperCase();
+    return RC_PATTERN.test(code) ? code : "";
+  }
+
+  function sourceFrom(search) {
+    return paramFrom(search, "from") === "app" ? "app" : "site";
+  }
+
+  // A leading + or 00 means international as typed (8 to 15 digits); otherwise
+  // 8 digits, or 216 followed by 8 digits, are Tunisian.
+  function phoneFromInput(text) {
+    const typed = String(text || "").trim();
+    let digits = typed.replace(/[^0-9]/g, "");
+    if (/^\+/.test(typed) || /^00/.test(digits)) {
+      if (!/^\+/.test(typed)) digits = digits.slice(2);
+      return digits.length >= 8 && digits.length <= 15 ? "+" + digits : null;
     }
-    if (digits.slice(0, 1) === "0") {
-      digits = digits.slice(1);
-    }
-    if (typeof dial !== "string" || dial.length === 0) return null;
-    if (digits.length < 4) return null;
-    const total = dial.length + digits.length;
-    if (total < 8 || total > 15) return null;
-    return "+" + dial + digits;
+    if (digits.length === 8) return "+216" + digits;
+    if (digits.length === 11 && digits.slice(0, 3) === "216") return "+" + digits;
+    return null;
   }
 
   function buildOrderPayload(input) {
     const args = input || {};
-    const pack = args.pack;
     const contactName = args.contactName;
     const phone = args.phone;
-    const country = args.country;
-    const currency = args.currency;
     const amountMinor = args.amountMinor;
-    const lang = args.lang;
-    const website = args.website;
 
-    if (PACKS.indexOf(pack) === -1) return null;
+    if (PACKS.indexOf(args.pack) === -1) return null;
     if (typeof contactName !== "string" || contactName.trim().length < 2) return null;
     if (typeof phone !== "string" || phone.indexOf("+") !== 0) return null;
-    if (typeof country !== "string" || !/^[A-Z]{2}$/.test(country)) return null;
-    if (typeof currency !== "string" || !/^[A-Z]{3}$/.test(currency)) return null;
-    if (
-      typeof amountMinor !== "number" ||
-      !Number.isInteger(amountMinor) ||
-      amountMinor < 0
-    ) return null;
+    if (typeof amountMinor !== "number" || !Number.isInteger(amountMinor) || amountMinor < 0) return null;
 
     return {
-      pack: pack,
+      pack: args.pack,
       billing: "once",
       school_name: contactName.trim(),
       contact_name: contactName.trim(),
       phone: phone,
-      country: country,
-      currency: currency,
+      country: "TN",
+      currency: "TND",
       amount_minor: amountMinor,
-      lang: lang,
-      website: website || ""
+      amount_text: typeof args.amountText === "string" ? args.amountText : "",
+      lang: args.lang,
+      website: args.website || "",
+      request_code: typeof args.requestCode === "string" && RC_PATTERN.test(args.requestCode) ? args.requestCode : "",
+      source: args.source === "app" ? "app" : "site"
     };
   }
 
+  function confirmationFor(source) {
+    return source === "app"
+      ? { download: false, noteKey: "od_done_app" }
+      : { download: true, noteKey: "od_done_site" };
+  }
+
   return {
-    normalizePhone: normalizePhone,
-    buildOrderPayload: buildOrderPayload
+    RC_PATTERN: RC_PATTERN,
+    planFromHash: planFromHash,
+    requestCodeFrom: requestCodeFrom,
+    sourceFrom: sourceFrom,
+    phoneFromInput: phoneFromInput,
+    buildOrderPayload: buildOrderPayload,
+    confirmationFor: confirmationFor
   };
 });
