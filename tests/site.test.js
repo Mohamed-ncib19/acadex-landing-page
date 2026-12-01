@@ -80,6 +80,17 @@ test("French is the default language, and the old single address leads to a lang
   assert.ok(read("index.html").includes("url=fr/"), "the root stub must lead to the default language");
 });
 
+test("the root page carries the default language's description, share preview and icon", () => {
+  const stub = read("index.html");
+  const tag = (pattern) => (stub.match(pattern) || [])[0];
+  for (const pattern of [/<meta name="description"[^>]*>/, /<meta property="og:title"[^>]*>/, /<meta property="og:description"[^>]*>/,
+    /<meta property="og:image"[^>]*>/, /<meta name="twitter:card"[^>]*>/, /<link rel="icon"[^>]*>/]) {
+    assert.ok(tag(pattern), `the root page lacks ${pattern}`);
+    assert.equal(tag(pattern), (page.fr.match(pattern) || [])[0], `${pattern} differs from the French page`);
+  }
+  assert.ok(stub.includes('<meta name="robots" content="noindex">'), "the root page itself stays out of search results");
+});
+
 test("language links are plain links, the page's own marked as current", () => {
   for (const lang of LANGS) {
     for (const other of LANGS) {

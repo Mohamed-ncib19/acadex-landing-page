@@ -437,17 +437,26 @@ export function renderPage(lang) {
 
 // ── Every published file ───────────────────────────────────────
 
-/** A plain page for hosts that do not apply vercel.json: it sends the visitor to the default language. */
+/**
+ * A plain page for hosts that do not apply vercel.json: it sends the visitor to the default language.
+ * It carries that page's description, share preview and icon, so a link to the bare address still looks right.
+ */
 function renderRootStub() {
-  const target = `${config.defaultLang}/`;
+  const lang = config.defaultLang;
+  const target = `${lang}/`;
+  const t = (key) => stripTags(text(lang, key));
   return [
     "<!DOCTYPE html>",
-    `<html lang="${config.defaultLang}">`,
+    `<html lang="${lang}">`,
     "<head>",
     '<meta charset="UTF-8">',
-    "<title>Acadex</title>",
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+    `<title>${escapeHtml(t("meta_title"))}</title>`,
+    `<meta name="description" content="${escapeAttr(t("meta_desc"))}">`,
     '<meta name="robots" content="noindex">',
-    `<link rel="canonical" href="${pageUrl(config.defaultLang, true)}">`,
+    `<link rel="canonical" href="${pageUrl(lang, true)}">`,
+    `<link rel="icon" type="image/png" href="${asset("assets/logo-128.png")}">`,
+    ...renderSocialTags(lang),
     `<meta http-equiv="refresh" content="0; url=${target}">`,
     "</head>",
     "<body>",
