@@ -70,3 +70,16 @@ test("the confirmation depends on where the visitor came from", () => {
   assert.deepEqual(O.confirmationFor("app"), { download: false, noteKey: "od_done_app" });
   assert.deepEqual(O.confirmationFor("anything"), { download: true, noteKey: "od_done_site" });
 });
+
+test("digits typed on an Arabic keyboard are read as the digits they are", () => {
+  assert.equal(O.phoneFromInput("٥٥ ٥١٨ ٤٩٢"), "+21655518492");
+  assert.equal(O.phoneFromInput("+٢١٦ ٥٥٥١٨٤٩٢"), "+21655518492");
+  assert.equal(O.phoneFromInput("۵۵ ۵۱۸ ۴۹۲"), "+21655518492");
+});
+
+test("a Tunisian prefix with the wrong length is refused, not passed on as international", () => {
+  assert.equal(O.phoneFromInput("+216 5551849"), null);
+  assert.equal(O.phoneFromInput("00216555184921"), null);
+  assert.equal(O.phoneFromInput("+21655518492"), "+21655518492");
+  assert.equal(O.phoneFromInput("+33 6 12 34 56 78"), "+33612345678");
+});

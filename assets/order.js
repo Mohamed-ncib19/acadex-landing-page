@@ -37,13 +37,23 @@
     return paramFrom(search, "from") === "app" ? "app" : "site";
   }
 
-  // A leading + or 00 means international as typed (8 to 15 digits); otherwise
+  // Arabic-Indic (U+0660-0669) and Persian (U+06F0-06F9) digits become 0-9.
+  function latinDigits(text) {
+    return text.replace(/[٠-٩۰-۹]/g, function (c) {
+      const code = c.charCodeAt(0);
+      return String(code >= 0x06F0 ? code - 0x06F0 : code - 0x0660);
+    });
+  }
+
+  // A leading + or 00 means international as typed (8 to 15 digits), except that
+  // the Tunisian prefix must then be followed by exactly 8 digits; otherwise
   // 8 digits, or 216 followed by 8 digits, are Tunisian.
   function phoneFromInput(text) {
-    const typed = String(text || "").trim();
+    const typed = latinDigits(String(text || "")).trim();
     let digits = typed.replace(/[^0-9]/g, "");
     if (/^\+/.test(typed) || /^00/.test(digits)) {
       if (!/^\+/.test(typed)) digits = digits.slice(2);
+      if (digits.slice(0, 3) === "216" && digits.length !== 11) return null;
       return digits.length >= 8 && digits.length <= 15 ? "+" + digits : null;
     }
     if (digits.length === 8) return "+216" + digits;
