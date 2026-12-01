@@ -100,3 +100,20 @@ test("the licence for life is said in the hero, the steps, the plans and the for
   const life = { fr: /à vie|une seule fois/i, en: /for life|lifetime|only once|one payment/i, ar: /مدى الحياة|مرة واحدة/ };
   for (const lang of LANGS) for (const key of ["hero_after", "how_motto", "plans_once", "od_once"]) assert.ok(life[lang].test(dict[lang][key]), `${lang}.${key}`);
 });
+
+test("the hero title turns through the four audiences, starting with the title itself", () => {
+  for (const lang of LANGS) {
+    const marked = dict[lang].hero_rotate.split("|").map((frame) => frame.trim().split(" / "));
+    const noun = marked[0].findIndex((text) => text.startsWith("*"));
+    assert.ok(noun >= 0, `${lang}: the audience line is marked with *`);
+    assert.ok(marked.every((frame) => frame.length === marked[0].length && frame[noun].startsWith("*") && frame.filter((text) => text.startsWith("*")).length === 1),
+      `${lang}: every frame has the same lines, the audience on the same one`);
+    const frames = marked.map((frame) => frame.map((text) => text.replace(/^\*/, "")));
+    assert.equal(frames.length, 4, `${lang}: école, soutien, formation, langues`);
+    assert.ok(dict[lang].hero_title.startsWith(frames[0].join(" ")), `${lang}: the first frame is the start of hero_title`);
+    assert.equal(new Set(frames.map((frame) => frame.join(" "))).size, 4, `${lang}: four different frames`);
+  }
+  assert.ok(/[؀-ۿ]/.test(dict.ar.hero_rotate) && !/[؀-ۿ]/.test(dict.fr.hero_rotate + dict.en.hero_rotate));
+  const script = fs.readFileSync(path.join(__dirname, "..", "assets", "site.js"), "utf8");
+  assert.ok(/"hero_rotate"/.test(script) && /reducedMotion \|\|/.test(script), "site.js reads hero_rotate and stays still for less motion");
+});

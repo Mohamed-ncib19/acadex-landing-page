@@ -434,6 +434,23 @@ main > .hero { padding-block: 56px 88px; overflow: clip; isolation: isolate; }
   letter-spacing: -0.05em;
 }
 :lang(ar) .hero-title { font-size: clamp(2.375rem, 1.2rem + 4.8vw, 4.5rem); line-height: 1.35; letter-spacing: 0; font-weight: 600; }
+/* The audience turning in the title (written by site.js): each line is a grid
+   whose items share one cell, so the title keeps the size of its longest words
+   and nothing below it moves. The noun fits one line, down to a 360 px phone. */
+.hero-turn, .hero-rest { display: block; }
+.hero-rot { display: grid; justify-items: center; align-items: center; }
+.hero-rot-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+.hero-rot-item.is-on { opacity: 1; transform: none; }
+.hero-rot-item.is-off { opacity: 0; transform: translateY(-0.45em); }
+.hero-rot-noun .hero-rot-item { padding-block-end: 0.06em; color: var(--accent-strong); white-space: nowrap; }
+/* The other lines never move: only their grammar changes, in place. */
+.hero-rot-still .hero-rot-item { transform: none; transition: none; }
+@media (max-width: 759px) { .hero-rot-noun { font-size: min(1em, 9.6vw); } }
 .hero-sub {
   margin-block-start: 20px;
   font-family: var(--font-display);
@@ -1294,8 +1311,9 @@ main > .contact { padding-block: 88px; }
    colour above stays (dark blue on light, white on the dark band). The
    gradients run from the start of the line: turned round in Arabic. */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .hero-sub, .motto, .nf-code { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-sub, .nf-code { background-image: var(--grad-text); }
+  .hero-sub, .motto, .nf-code, .hero-rot-noun .hero-rot-item { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub, .nf-code, .hero-rot-noun .hero-rot-item { background-image: var(--grad-text); }
+  [dir="rtl"] .hero-rot-noun .hero-rot-item { background-image: linear-gradient(270deg, #1D4ED8 0%, #4F46E5 50%, #7C3AED 100%); }
   .motto { background-image: linear-gradient(90deg, #FFFFFF 0%, #C7DBFF 45%, #D8C8FF 100%); }
   [dir="rtl"] .hero-sub { background-image: linear-gradient(270deg, #1D4ED8 0%, #4F46E5 50%, #7C3AED 100%); }
   [dir="rtl"] .motto { background-image: linear-gradient(270deg, #FFFFFF 0%, #C7DBFF 45%, #D8C8FF 100%); }
@@ -1343,5 +1361,5 @@ main > .contact { padding-block: 88px; }
   body { padding-block-end: 0; }
   .chips, .hero-field, .hero-stage::before { display: none; }
   .how, .how *, .footer, .footer *, .plan-complet, .plan-complet *, .get-in, .get-in * { color: #0B1126 !important; background: none !important; box-shadow: none !important; -webkit-text-fill-color: currentColor !important; }
-  .hero-sub, .motto, .nf-code { background: none !important; -webkit-text-fill-color: currentColor !important; }
+  .hero-sub, .motto, .nf-code, .hero-rot-noun .hero-rot-item { background: none !important; -webkit-text-fill-color: currentColor !important; }
 }
