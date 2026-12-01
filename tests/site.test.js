@@ -309,7 +309,8 @@ test("an unknown address gets a page in the three languages, kept out of search 
 
 test("no file of the old site is rendered or left behind", async () => {
   const { outputs } = await import(pathToFileURL(path.join(root, "scripts", "build.mjs")).href);
-  assert.deepEqual(Object.keys(outputs()).sort(), ["404.html", "ar/index.html", "en/index.html", "fr/index.html", "index.html", "robots.txt", "sitemap.xml"]);
+  const { stubFiles } = await import(pathToFileURL(path.join(root, "scripts", "redirects.mjs")).href);
+  assert.deepEqual(Object.keys(outputs()).sort(), ["404.html", "ar/index.html", "en/index.html", "fr/index.html", "index.html", "robots.txt", "sitemap.xml", ...Object.keys(stubFiles())].sort());
   for (const gone of ["scripts/content.mjs", "src/pages", "assets/localization.js", "assets/countries.js", "assets/rates.js", "api/geo.js"]) {
     assert.equal(fs.existsSync(path.join(root, gone)), false, gone);
   }

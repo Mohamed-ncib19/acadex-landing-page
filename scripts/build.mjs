@@ -13,6 +13,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { stubFiles } from "./redirects.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -528,6 +529,8 @@ export function outputs() {
   files["404.html"] = renderNotFound();
   files["sitemap.xml"] = renderSitemap();
   files["robots.txt"] = renderRobots();
+  // The fourteen former addresses: a page each that sends the visitor to its section.
+  Object.assign(files, stubFiles());
   return files;
 }
 

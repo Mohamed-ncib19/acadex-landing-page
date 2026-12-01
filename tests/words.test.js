@@ -3,7 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const LANGS = ["ar", "fr", "en"];
-const dict = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src", "i18n", `${l}.json`), "utf8"))]));
+// The dictionaries use no-break spaces (3 days, Windows 10 / 11, French punctuation); the wording is compared without them.
+const plain = (text) => text.replace(/[  ]/g, " ");
+const dict = Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src", "i18n", `${l}.json`), "utf8"))).map(([k, v]) => [k, plain(v)]))]));
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const STORY = range(5).flatMap((n) => ["name", "problem", "value", "result", "shot_alt"].map((part) => `s${n}_${part}`));
 const STEPS = range(6).flatMap((n) => [`step${n}_title`, `step${n}_line`]);

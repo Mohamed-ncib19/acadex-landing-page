@@ -7,6 +7,216 @@
       "permanent": false
     },
     {
+      "source": "/fr/tarifs/",
+      "destination": "/fr/#plans",
+      "permanent": true
+    },
+    {
+      "source": "/fr/tarifs",
+      "destination": "/fr/#plans",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/emploi-du-temps/",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/emploi-du-temps",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/paie-professeurs/",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/paie-professeurs",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/presences/",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/presences",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/recus-paiements/",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/fonctionnalites/recus-paiements",
+      "destination": "/fr/#features",
+      "permanent": true
+    },
+    {
+      "source": "/fr/ecoles-privees/",
+      "destination": "/fr/#who",
+      "permanent": true
+    },
+    {
+      "source": "/fr/ecoles-privees",
+      "destination": "/fr/#who",
+      "permanent": true
+    },
+    {
+      "source": "/fr/centres-formation-soutien/",
+      "destination": "/fr/#who",
+      "permanent": true
+    },
+    {
+      "source": "/fr/centres-formation-soutien",
+      "destination": "/fr/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الأسعار/",
+      "destination": "/ar/#plans",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الأسعار",
+      "destination": "/ar/#plans",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1/",
+      "destination": "/ar/#plans",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
+      "destination": "/ar/#plans",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/أجور-الأساتذة/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/أجور-الأساتذة",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D8%A3%D8%AC%D9%88%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%AA%D8%B0%D8%A9/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D8%A3%D8%AC%D9%88%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%AA%D8%B0%D8%A9",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/أوراق-الحضور/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/أوراق-الحضور",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D8%A3%D9%88%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D8%A3%D9%88%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/جدول-الحصص/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/جدول-الحصص",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D8%AC%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AD%D8%B5%D8%B5/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D8%AC%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AD%D8%B5%D8%B5",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/وصولات-الخلاص/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/الميزات/وصولات-الخلاص",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D9%88%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D8%B5/",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D8%AA/%D9%88%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D8%B5",
+      "destination": "/ar/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ar/مدارس-خاصة/",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/مدارس-خاصة",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%AE%D8%A7%D8%B5%D8%A9/",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%AE%D8%A7%D8%B5%D8%A9",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/مراكز-الدروس-والتكوين/",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/مراكز-الدروس-والتكوين",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D9%86/",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
+      "source": "/ar/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D9%86",
+      "destination": "/ar/#who",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [{ "type": "header", "key": "accept-language", "value": "ar.*" }],
       "destination": "/ar/",

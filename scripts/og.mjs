@@ -36,6 +36,8 @@ export function findChrome() {
 function card(lang) {
   const t = (key) => escapeHtml(dictionaries[lang][key]);
   const rtl = lang === "ar";
+  // The brand is drawn above: the title without its « — Acadex » tail.
+  const title = t("og_title").replace(/\s*—\s*Acadex$/, "");
   const font = rtl ? '"Cairo"' : '"Plus Jakarta Sans"';
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">
@@ -49,18 +51,16 @@ function card(lang) {
 html, body { width: 1200px; height: 630px; overflow: hidden; }
 body {
   font-family: ${font}, sans-serif;
-  color: #fff;
-  background:
-    radial-gradient(700px 420px at ${rtl ? "88%" : "12%"} -8%, rgba(59, 130, 246, 0.34), transparent 70%),
-    radial-gradient(520px 360px at ${rtl ? "8%" : "92%"} 108%, rgba(245, 158, 11, 0.16), transparent 70%),
-    #07090E;
+  color: #0F172A;
+  background: #FFFFFF;
   position: relative;
 }
+.band { position: absolute; inset-block: 0; inset-inline-end: 0; width: 520px; background: #EFF6FF; }
 .text {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 64px;
-  width: 520px;
+  width: 560px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -68,39 +68,39 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 14px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
 .brand img { width: 58px; height: 58px; border-radius: 14px; }
-.kicker { font-size: ${rtl ? 23 : 21}px; font-weight: 700; color: #93C5FD; }
-h1 { font-size: ${rtl ? 54 : 52}px; line-height: ${rtl ? 1.32 : 1.14}; font-weight: 800; letter-spacing: ${rtl ? "0" : "-1.4px"}; }
-h1 span { display: block; }
-h1 .gold { color: #F59E0B; }
+.kicker { font-size: ${rtl ? 23 : 21}px; font-weight: 700; color: #2563EB; }
+h1 { font-size: ${rtl ? 54 : 52}px; line-height: ${rtl ? 1.32 : 1.14}; font-weight: 800; letter-spacing: ${rtl ? "0" : "-1.4px"}; color: #0F172A; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .chips span {
   padding: 8px 16px;
   border-radius: 999px;
   font-size: ${rtl ? 19 : 18}px;
   font-weight: 700;
-  color: #E2E8F0;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #2563EB;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
   white-space: nowrap;
 }
 .shot {
   position: absolute;
-  inset-inline-start: 632px;
+  inset-inline-start: 672px;
   top: 112px;
   width: 760px;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(255, 255, 255, 0.03);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22);
 }
 .shot img { display: block; width: 100%; }
+${rtl ? ".shot { direction: ltr; left: -16px; right: auto; width: 536px; } .shot img { width: 760px; max-width: none; }" : ""}
 </style>
 </head>
 <body>
+  <div class="band"></div>
   <div class="text">
     <div class="brand" dir="ltr"><img src="${fileUrl("assets/logo-512.png")}" alt=""><span>Acadex</span></div>
     <div class="kicker">${t("og_kicker")}</div>
-    <h1><span>${t("hero_h1_part1")}</span><span class="gold">${t("hero_h1_part2")}</span></h1>
+    <h1>${title}</h1>
     <div class="chips"><span>${t("og_chip1")}</span><span>${t("og_chip2")}</span><span>${t("og_chip3")}</span></div>
   </div>
   <div class="shot"><img src="${fileUrl("assets/demo-poster.webp")}" alt=""></div>
