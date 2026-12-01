@@ -25,6 +25,9 @@ const site = `http://localhost:${portArg > 0 ? Number(process.argv[portArg + 1])
 const LANGS = ["fr", "ar", "en"];
 const WIDTHS = [360, 768, 1280];
 // A well-formed request code, as the app puts it in the link (?rc=), to see its line.
+const listArg = (name) => { const at = process.argv.indexOf(name); return at > 0 ? process.argv[at + 1].split(",") : null; };
+const SECTIONS = listArg("--section");
+// A well-formed request code, as the app puts it in the link (?rc=), to see its line.
 const SAMPLE_RC = "ACX-R-7K2M4-QX9PL-3HT8W-A2B";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -97,6 +100,23 @@ async function main() {
       if (overflow > 0) console.warn(`  ${name}: the page is ${overflow}px wider than the screen`);
       await save(name, { width, height: await evaluate("Math.ceil(document.documentElement.scrollHeight)") });
     };
+
+    if (SECTIONS) {
+      for (const lang of listArg("--lang") || LANGS) {
+        for (const width of (listArg("--width") || ["1280", "360"]).map(Number)) {
+          await open(`${site}/${lang}/`, width, 800);
+          const height = await evaluate("Math.ceil(document.documentElement.scrollHeight)");
+          await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 760 });
+          await sleep(300);
+          for (const id of SECTIONS) {
+            const box = await evaluate(`(() => { const r = document.getElementById(${JSON.stringify(id)}).getBoundingClientRect(); return { x: 0, y: Math.round(r.top + scrollY), width: ${width}, height: Math.ceil(r.height) }; })()`);
+            await save(`${lang}-${width}-${id}.png`, box);
+          }
+        }
+      }
+      close();
+      return;
+    }
 
     for (const lang of LANGS) {
       for (const width of WIDTHS) {

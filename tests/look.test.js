@@ -6,10 +6,19 @@ const root = path.join(__dirname, "..");
 const css = fs.readFileSync(path.join(root, "assets", "site.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ selector: m[1].trim(), body: m[2] }));
 
-test("light by default: dark text on a light page, the app's blue, large type", () => {
+test("light with depth: ink on a light page, the app's blue answered by indigo-violet, one night band, large type", () => {
   const tokens = rules.find((r) => r.selector === ":root").body;
-  for (const token of ["--bg: #FFFFFF", "--text: #0F172A", "--muted: #475569", "--accent: #2563EB", "--accent-strong: #1D4ED8", "--gold: #B45309"]) assert.ok(tokens.includes(token), token);
-  assert.ok(/body\s*\{[^}]*font-size:\s*(18px|1\.125rem)/.test(css));
+  for (const token of ["--bg: #FFFFFF", "--canvas: #F4F6FC", "--text: #0B1126", "--muted: #4A5370", "--accent: #2563EB", "--accent-strong: #1D4ED8",
+    "--indigo: #4F46E5", "--violet: #7C3AED", "--night: #060A1C", "--on-night: #EEF1FF", "--on-night-muted: #AAB4DA", "--gold: #B45309", "--gold-bright: #F6B94A"]) assert.ok(tokens.includes(token), token);
+  assert.ok(/body\s*\{[^}]*font-size:\s*(17px|1\.0625rem)/.test(css));
+  // Headings in Bricolage Grotesque, text in Geist; on the Arabic page Alexandria for both, never tracked.
+  assert.ok(/--font:\s*"Geist"/.test(tokens) && /--font-display:\s*"Bricolage Grotesque"/.test(tokens));
+  const arabic = rules.find((r) => r.selector === ":lang(ar)").body;
+  assert.ok(/--font:\s*"Alexandria"/.test(arabic) && /--font-display:\s*"Alexandria"/.test(arabic));
+  assert.ok(/--track-display:\s*0;/.test(arabic) && /--track-head:\s*0;/.test(arabic), "Arabic letters are never spaced apart");
+  // The six steps are the one dark band; prices are set in figures of one width.
+  assert.ok(rules.some((r) => r.selector === ".how" && /var\(--night\)/.test(r.body)));
+  assert.ok(rules.some((r) => /\.plan-amount/.test(r.selector) && /tabular-nums/.test(r.body)));
   assert.equal(/prefers-color-scheme/.test(css), false, "one look: no second theme to keep in step");
 });
 
@@ -36,7 +45,7 @@ test("every class the pages use has a rule", () => {
 });
 
 test("the stylesheet stays small", () => {
-  assert.ok(Buffer.byteLength(css) < 45_000, `${Buffer.byteLength(css)} bytes`);
+  assert.ok(Buffer.byteLength(css) < 70_000, `${Buffer.byteLength(css)} bytes`);
 });
 
 test("a printed page shows every section, without the bars and the form", () => {

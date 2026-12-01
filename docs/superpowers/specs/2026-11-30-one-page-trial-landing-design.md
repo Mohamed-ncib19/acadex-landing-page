@@ -214,6 +214,9 @@ weeks; their visitors arrive on the page's matching section instead.
 
 ## 8. The look
 
+> **2026-12-01 — superseded.** The owner rejected the restrained look below the day it went live (« like a landing page from 2000 »). Its palette and fonts are replaced by the redesign on `landing/modern-look`:
+> Bricolage Grotesque (headings) and Geist (text) for French and English, Alexandria for Arabic; "bright, deep, alive" — a colour-field hero with the product window, cards with layered shadows, the six steps as one dark band, Complet as the deep gold card.
+
 The builder's proposal; the owner corrects it on the preview.
 
 - **Light by default.** The live site is dark only; the app's own screens and the office PCs it is read on are light. A light page with dark text is the largest single gain in legibility.

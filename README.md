@@ -27,6 +27,9 @@ index.html 404.html sitemap.xml robots.txt
 - `assets/site.css`, `assets/site.js` and the other assets are addressed with a
   fingerprint (`?v=…`), so they are cached for a year and never served stale.
 - No inline script: the security policy (`vercel.json`) refuses it.
+- Fonts are served by the site itself (`assets/fonts/`, licences in its
+  `README.txt`): Bricolage Grotesque for headings and Geist for text in French
+  and English, Alexandria for Arabic. No request to a font service.
 - The page of each language is complete in its raw HTML (texts, prices,
   structured data). The script only adds behaviour: the order form and the
   hash that opens it on a plan, the installer's version label, a reveal on

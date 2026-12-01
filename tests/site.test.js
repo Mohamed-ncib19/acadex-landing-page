@@ -182,8 +182,15 @@ test("fonts are served by the site, and every asset is addressed with its finger
       assert.ok(fs.existsSync(path.join(root, ref.split("?")[0])), `missing file: ${ref}`);
     }
   }
-  assert.ok(page.ar.includes('rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin'));
-  assert.ok(page.fr.includes('rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin'));
+  // The first screen's fonts are fetched early, and only those: Latin headline then text face; Alexandria for Arabic.
+  const preloads = (lang) => [...page[lang].matchAll(/<link rel="preload" as="font" type="font\/woff2" href="\/assets\/fonts\/([^"]+)" crossorigin>/g)].map((m) => m[1]);
+  assert.deepEqual(preloads("ar"), ["alexandria-arabic.woff2"]);
+  for (const lang of ["fr", "en"]) assert.deepEqual(preloads(lang), ["bricolage-grotesque-latin.woff2", "geist-latin.woff2"], lang);
+  // The stylesheet names every font file of the folder, each a real WOFF2 file, and nothing else is left there.
+  const named = [...new Set([...css.matchAll(/url\("\/assets\/fonts\/([^"]+)"\)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(named, ["alexandria-arabic.woff2", "bricolage-grotesque-latin-ext.woff2", "bricolage-grotesque-latin.woff2", "geist-latin-ext.woff2", "geist-latin.woff2"]);
+  assert.deepEqual(fs.readdirSync(path.join(root, "assets", "fonts")).filter((file) => file.endsWith(".woff2")).sort(), named);
+  for (const file of named) assert.equal(fs.readFileSync(path.join(root, "assets", "fonts", file)).subarray(0, 4).toString("latin1"), "wOF2", file);
   for (const [, file] of css.matchAll(/url\("(\/assets\/fonts\/[^"]+)"\)/g)) {
     assert.ok(fs.existsSync(path.join(root, file)), `missing font: ${file}`);
   }

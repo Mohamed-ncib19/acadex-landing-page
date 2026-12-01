@@ -51,8 +51,16 @@ function assetVersion(file) {
 }
 const asset = (file) => `/${file}?v=${assetVersion(file)}`;
 
-/** The font a page's own text is set in: fetched early, the others only if needed. */
-const MAIN_FONT = { ar: "assets/fonts/cairo-arabic.woff2", fr: "assets/fonts/plus-jakarta-sans-latin.woff2", en: "assets/fonts/plus-jakarta-sans-latin.woff2" };
+/**
+ * The fonts the first screen of a page is set in (its headline, then its text):
+ * fetched early. The others (the Latin words of the Arabic page, the accented
+ * letters of the latin-ext files) only when the text needs them.
+ */
+const FIRST_FONTS = {
+  ar: ["assets/fonts/alexandria-arabic.woff2"],
+  fr: ["assets/fonts/bricolage-grotesque-latin.woff2", "assets/fonts/geist-latin.woff2"],
+  en: ["assets/fonts/bricolage-grotesque-latin.woff2", "assets/fonts/geist-latin.woff2"],
+};
 
 // ── Working on the template without a DOM ───────────────────────
 // The template is ours and regular: an element that carries a hook never
@@ -234,7 +242,7 @@ function renderHead(lang) {
     '<meta name="theme-color" content="#FFFFFF">',
     ...renderVerificationTags(),
     ...renderSocialTags(lang),
-    `<link rel="preload" as="font" type="font/woff2" href="/${MAIN_FONT[lang]}" crossorigin>`,
+    ...FIRST_FONTS[lang].map((file) => `<link rel="preload" as="font" type="font/woff2" href="/${file}" crossorigin>`),
     // The hero's screenshot is the largest thing in the first screen: fetch it first.
     `<link rel="preload" as="image" href="${asset("assets/shots/finance.webp")}" fetchpriority="high">`,
     `<link rel="stylesheet" href="${asset("assets/site.css")}">`,
