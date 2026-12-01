@@ -33,6 +33,33 @@ test("Arabic is laid out with logical properties: nothing is pinned to the left 
   }
 });
 
+test("no background or transform origin is pinned to a side, except the three that must be", () => {
+  // Physical on purpose, one line each:
+  const allowed = [
+    // The screenshots are left-to-right pictures: their drawn window controls stay on the right in Arabic too.
+    [".shot:not(.hero-shot)::before", "background", "right"],
+    // The steps' line fills from the first step: from the left in French and English…
+    [".how .steps::after", "transform-origin", "left"],
+    // …and from the right in Arabic (there is no logical transform-origin).
+    ['[dir="rtl"] .how .steps::after', "transform-origin", "right"],
+  ];
+  const found = [];
+  for (const rule of rules) {
+    for (const declaration of rule.body.split(";")) {
+      const at = declaration.indexOf(":");
+      if (at < 0) continue;
+      const property = declaration.slice(0, at).trim();
+      let value = declaration.slice(at + 1);
+      if (/^background(-position(-x)?)?$/.test(property)) {
+        // Words inside an image (a data URL, a gradient) are not positions.
+        value = value.replace(/url\([^)]*\)/g, "").replace(/[a-z-]*gradient\((?:[^()]|\([^()]*\))*\)/g, "");
+      } else if (property !== "transform-origin") continue;
+      for (const [side] of value.matchAll(/\b(left|right)\b/g)) found.push([rule.selector, property, side]);
+    }
+  }
+  assert.deepEqual(found, allowed);
+});
+
 test("motion stops for visitors who ask for less of it, and every font swaps", () => {
   assert.ok(/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(css));
   assert.equal(css.split("font-display: swap").length - 1, css.split("@font-face").length - 1);

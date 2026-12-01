@@ -57,7 +57,8 @@ const asset = (file) => `/${file}?v=${assetVersion(file)}`;
  * letters of the latin-ext files) only when the text needs them.
  */
 const FIRST_FONTS = {
-  ar: ["assets/fonts/alexandria-arabic.woff2"],
+  // The Arabic page's spaces, digits and Latin words (Acadex, 299 DT) are set in Geist.
+  ar: ["assets/fonts/alexandria-arabic.woff2", "assets/fonts/geist-latin.woff2"],
   fr: ["assets/fonts/bricolage-grotesque-latin.woff2", "assets/fonts/geist-latin.woff2"],
   en: ["assets/fonts/bricolage-grotesque-latin.woff2", "assets/fonts/geist-latin.woff2"],
 };

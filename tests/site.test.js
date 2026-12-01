@@ -182,9 +182,9 @@ test("fonts are served by the site, and every asset is addressed with its finger
       assert.ok(fs.existsSync(path.join(root, ref.split("?")[0])), `missing file: ${ref}`);
     }
   }
-  // The first screen's fonts are fetched early, and only those: Latin headline then text face; Alexandria for Arabic.
+  // The first screen's fonts are fetched early, and only those: Latin headline then text face; Alexandria, then Geist for the Latin words and digits of the Arabic page.
   const preloads = (lang) => [...page[lang].matchAll(/<link rel="preload" as="font" type="font\/woff2" href="\/assets\/fonts\/([^"]+)" crossorigin>/g)].map((m) => m[1]);
-  assert.deepEqual(preloads("ar"), ["alexandria-arabic.woff2"]);
+  assert.deepEqual(preloads("ar"), ["alexandria-arabic.woff2", "geist-latin.woff2"]);
   for (const lang of ["fr", "en"]) assert.deepEqual(preloads(lang), ["bricolage-grotesque-latin.woff2", "geist-latin.woff2"], lang);
   // The stylesheet names every font file of the folder, each a real WOFF2 file, and nothing else is left there.
   const named = [...new Set([...css.matchAll(/url\("\/assets\/fonts\/([^"]+)"\)/g)].map((m) => m[1]))].sort();
