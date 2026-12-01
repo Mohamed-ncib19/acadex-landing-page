@@ -1,3 +1,5 @@
+> Superseded on 2026-11-30 by docs/superpowers/specs/2026-11-30-one-page-trial-landing-design.md (branch landing/one-page-trial). Nothing in this document is built.
+
 # Acadex Funnel Rebuild — Design
 
 Date: 2026-11-30
