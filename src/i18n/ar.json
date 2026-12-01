@@ -129,6 +129,7 @@
   "plans_title": "اختر باقتك",
   "plans_once": "دفعة واحدة · ترخيص مدى الحياة",
   "plans_note": "اختيار الباقة لا يكلّفك شيئاً في الحين: نتصل بك أولاً. في تونس، يتم الدفع نقداً أو عبر D17.",
+  "plans_noscript": "لاختيار باقة دون الاستمارة، اتصل بنا أو راسلنا: <a href=\"#contact\">معلومات الاتصال</a>.",
   "plan_choose_essentiel": "اختر Essentiel",
   "plan_choose_plus": "اختر Plus",
   "plan_choose_complet": "اختر Complet",

@@ -129,6 +129,7 @@
   "plans_title": "Choisissez votre plan",
   "plans_once": "Paiement unique · licence à vie",
   "plans_note": "Choisir un plan ne coûte rien sur le moment : nous vous appelons d'abord. En Tunisie, le paiement se fait en espèces ou par D17.",
+  "plans_noscript": "Pour choisir un plan sans le formulaire, appelez-nous ou écrivez-nous : <a href=\"#contact\">nos coordonnées</a>.",
   "plan_choose_essentiel": "Choisir Essentiel",
   "plan_choose_plus": "Choisir Plus",
   "plan_choose_complet": "Choisir Complet",
@@ -177,7 +178,7 @@
   "od_rc": "Poste reconnu : {code}",
   "od_done_ref": "Votre référence :",
   "od_done_site": "En attendant notre appel, commencez l'essai : 3 jours gratuits.",
-  "od_done_app": "Gardez Acadex ouvert : vous collerez votre code sous « J'ai mon code ».",
+  "od_done_app": "Gardez Acadex ouvert : vous collerez votre code sous « J'ai mon code ».",
   "bar_dl": "Télécharger",
   "bar_plans": "Choisir un plan",
   "aria_bar": "Accès rapide"

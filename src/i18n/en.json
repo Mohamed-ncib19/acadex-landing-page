@@ -129,6 +129,7 @@
   "plans_title": "Choose your plan",
   "plans_once": "One payment · licence for life",
   "plans_note": "Choosing a plan costs nothing on the spot: we call you first. In Tunisia, payment is made in cash or by D17.",
+  "plans_noscript": "To choose a plan without the form, call us or write to us: <a href=\"#contact\">our contact details</a>.",
   "plan_choose_essentiel": "Choose Essentiel",
   "plan_choose_plus": "Choose Plus",
   "plan_choose_complet": "Choose Complet",

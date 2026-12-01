@@ -452,6 +452,7 @@ main > .hero { padding-block: 40px 64px; }
 .plan-complet .plan-list { border-block-start-color: var(--gold-line); }
 
 .plans-note { margin-block-start: 28px; color: var(--muted); font-size: 1rem; }
+.plans-noscript { margin-block-start: 12px; font-size: 1rem; font-weight: 600; }
 @media (min-width: 1000px) {
   /* The three cards share their rows, so names, prices, lists and buttons line up. */
   .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; max-inline-size: none; }
@@ -732,4 +733,14 @@ main > .contact { padding-block-start: 56px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal.pre { opacity: 1; transform: none; }
+}
+
+/* ── Print ──────────────────────────────────────────────────
+   Every section on paper, even those not yet scrolled into view; the top bar
+   once, at the top; neither the phone bar nor the order form. */
+@media print {
+  .reveal.pre { opacity: 1; transform: none; }
+  .topbar { position: static; }
+  .bottom-bar, .mobile-cta, .order-dialog { display: none; }
+  body { padding-block-end: 0; }
 }

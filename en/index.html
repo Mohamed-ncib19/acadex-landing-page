@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Acadex: the dashboard of the school management software on Windows">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/shots/finance.webp?v=bee5188277" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=bac5603408">
+<link rel="stylesheet" href="/assets/site.css?v=cb9a431549">
 <script src="/assets/analytics.js?v=40af259e42" defer></script>
 <script src="/assets/plans.js?v=4f72c7448e" defer></script>
 <script src="/assets/order.js?v=4cf15b65b9" defer></script>
@@ -311,6 +311,8 @@
         </article>
       </div>
       <p class="plans-note">Choosing a plan costs nothing on the spot: we call you first. In Tunisia, payment is made in cash or by D17.</p>
+      <!-- Without the script the plan buttons open nothing: the contacts are one link away. -->
+      <noscript><p class="plans-noscript">To choose a plan without the form, call us or write to us: <a href="#contact">our contact details</a>.</p></noscript>
 
       <!-- Each row is marked from the first plan that includes it (the app's planIncludes). -->
       <details class="compare">
@@ -384,7 +386,7 @@
 <footer class="footer">
   <div class="wrap footer-in">
     <p class="footer-note">Your data stays on your PC. One payment, a licence for life.</p>
-    <p class="footer-copy">© 2026 Acadex · Windows 10 / 11</p>
+    <p class="footer-copy">© 2026 Acadex · Windows 10 / 11</p>
   </div>
 </footer>
 

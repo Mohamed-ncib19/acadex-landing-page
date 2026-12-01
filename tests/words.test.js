@@ -75,6 +75,27 @@ test("Arabic keeps Latin digits and « DT »; French and English hold no Arabic"
   for (const key of [...STORY, ...STEPS, ...FAQ]) assert.ok(/[؀-ۿ]/.test(dict.ar[key]), `ar.${key} is not in Arabic`);
 });
 
+test("no-break spaces where French punctuation and the fixed groups need them (read from the raw files)", () => {
+  const raw = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src", "i18n", `${l}.json`), "utf8"))]));
+  for (const [key, value] of Object.entries(raw.fr)) {
+    const visible = value.replace(/<[^>]*>/g, "").replace(/\bhttps?:\/\/\S+/g, "");
+    assert.equal(/ [:;?!»]|« /.test(visible), false, `fr.${key}: a plain space next to « : ; ? ! » or after «`);
+  }
+  const NB = " ";
+  for (const lang of LANGS) {
+    for (const [key, value] of Object.entries(raw[lang])) {
+      if (/^hero_/.test(key) || BUTTONS.includes(key)) {
+        for (const [, space] of value.matchAll(/3(\s)(jours|days|أيام)/g)) assert.equal(space, NB, `${lang}.${key}: « 3 days » with U+00A0`);
+      }
+      for (const found of value.matchAll(/Windows(\s)10(\s)\/(\s)11/g)) assert.deepEqual(found.slice(1), [NB, NB, NB], `${lang}.${key}: « Windows 10 / 11 » with U+00A0 only`);
+    }
+    assert.ok(raw[lang].hero_note.includes(`Windows${NB}10${NB}/${NB}11`), `${lang}.hero_note`);
+  }
+  const page = fs.readFileSync(path.join(__dirname, "..", "src", "page.html"), "utf8");
+  assert.ok(page.includes(`Windows${NB}10${NB}/${NB}11`), "the footer of the page");
+  assert.equal(/Windows 10 \/ 11/.test(page), false, "no plain-space « Windows 10 / 11 » left in the page");
+});
+
 test("the licence for life is said in the hero, the steps, the plans and the form", () => {
   const life = { fr: /à vie|une seule fois/i, en: /for life|lifetime|only once|one payment/i, ar: /مدى الحياة|مرة واحدة/ };
   for (const lang of LANGS) for (const key of ["hero_after", "how_motto", "plans_once", "od_once"]) assert.ok(life[lang].test(dict[lang][key]), `${lang}.${key}`);

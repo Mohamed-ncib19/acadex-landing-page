@@ -39,6 +39,14 @@ test("the stylesheet stays small", () => {
   assert.ok(Buffer.byteLength(css) < 45_000, `${Buffer.byteLength(css)} bytes`);
 });
 
+test("a printed page shows every section, without the bars and the form", () => {
+  const print = /@media\s+print\s*\{([\s\S]*?)\n\}/.exec(css);
+  assert.ok(print, "an @media print block");
+  assert.ok(/\.reveal\.pre\s*\{[^}]*opacity:\s*1[^}]*transform:\s*none/.test(print[1]), "the sections not yet scrolled into view are restored");
+  assert.ok(/\.topbar\s*\{[^}]*position:\s*static/.test(print[1]), "the top bar is not sticky");
+  assert.ok(/\.bottom-bar[^{]*\.order-dialog[^{]*\{[^}]*display:\s*none/.test(print[1]), "neither the phone bar nor the form is printed");
+});
+
 test("an element hidden by the script stays hidden, whatever its class displays", () => {
   assert.ok(/\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}/.test(css));
 });
