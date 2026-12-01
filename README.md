@@ -3,28 +3,36 @@
 The public site of **Acadex**, the offline school management app for Windows:
 https://acadex-rust.vercel.app/
 
-A static site with a small build of its own. The published files are committed;
-the host serves the folder as it is.
+One page per language (`/fr/`, `/ar/`, `/en/`), built around the app's **3-day
+free trial**: download, use everything for 3 days, then choose a plan; we call,
+the visitor pays once, and receives a code for a licence for life. A static site
+with a small build of its own: the published files are committed and the host
+serves the folder as it is.
 
 ## How it is made
 
 ```
-src/page.html            the home page, with data-i18n hooks
-src/i18n/{ar,fr,en}.json every text of the home page and the shared texts
-src/pages/<id>.<lang>.md the content pages (segments, features, pricing, blog)
+src/page.html            the page, with data-i18n hooks
+src/i18n/{ar,fr,en}.json every text of the page, the order form and the shared texts
+assets/plans.js          the three plans and their prices, in dinars
 site.config.json         address of the site, contacts, analytics, verification codes
+scripts/redirects.mjs    the 14 old addresses and where they lead
         │
         ▼  node scripts/build.mjs
-ar/ fr/ en/              one pre-rendered page per language, plus the content pages
+ar/ fr/ en/              one pre-rendered page per language
+ar/… fr/…                a small redirect page at each of the 14 old addresses
 index.html 404.html sitemap.xml robots.txt
 ```
 
 - `assets/site.css`, `assets/site.js` and the other assets are addressed with a
   fingerprint (`?v=…`), so they are cached for a year and never served stale.
 - No inline script: the security policy (`vercel.json`) refuses it.
-- The home page of each language is complete in its raw HTML (texts, prices of
-  the default country, structured data). The script only adds behaviour: the
-  order form, the country picker, the demo video.
+- The page of each language is complete in its raw HTML (texts, prices,
+  structured data). The script only adds behaviour: the order form and the
+  hash that opens it on a plan, the installer's version label, a reveal on
+  scroll. The demo video is a plain player that needs no script.
+- Prices are in dinars only (`150 DT`, `249 DT`, `299 DT`), written the same way
+  in the three languages. There is no country or currency picker.
 
 ## Commands
 
@@ -34,68 +42,75 @@ index.html 404.html sitemap.xml robots.txt
 | `node scripts/build.mjs --check` | Fails when a published file is out of date |
 | `node --test` | Runs the tests (they also run the check above) |
 | `node scripts/preview.mjs` | Serves the site on http://localhost:4173 with the redirects and headers of `vercel.json` |
-| `DRAFTS=1 node scripts/preview.mjs` | Same, and shows the draft articles (nothing is written) |
 | `ORDERS=fake node scripts/preview.mjs` | Same, and the order form succeeds without saving anything |
-| `GEO=FR node scripts/preview.mjs` | Same, as a visitor from France |
-| `node scripts/og.mjs` | Redraws the share images `assets/og-{ar,fr,en}.jpg` (needs Chrome) |
-| `node scripts/generate-rates.mjs` | Refreshes the exchange-rate snapshot (monthly is enough) |
-| `node scripts/generate-countries.mjs` | Refreshes the country list (rarely) |
+| `node scripts/shots.mjs` | Screenshots of the pages at phone, tablet and desktop widths, into `.shots/` (run the preview first; needs Chrome) |
+| `node scripts/og.mjs` | Redraws the share images `assets/og-{ar,fr,en}.jpg` (needs Chrome); then run the build |
 
 After any change to a source: build, test, commit the sources **and** the
 published files together.
 
-## Pages
+## Addresses
 
-| Address | Source |
+| Address | After |
 | --- | --- |
-| `/` | Redirects to `/ar/`, `/en/` or `/fr/` from the browser's language (`vercel.json`); the campaign parameters are kept |
-| `/ar/` `/fr/` `/en/` | `src/page.html` + `src/i18n/<lang>.json` |
-| `/fr/ecoles-privees/` · `/ar/مدارس-خاصة/` | `src/pages/schools.<lang>.md` |
-| `/fr/centres-formation-soutien/` · `/ar/مراكز-الدروس-والتكوين/` | `src/pages/centers.<lang>.md` |
-| `/fr/fonctionnalites/…/` · `/ar/الميزات/…/` | `attendance`, `timetable`, `receipts`, `payroll` |
-| `/fr/tarifs/` · `/ar/الأسعار/` | `src/pages/pricing.<lang>.md` + the `#plans` section of the home page |
-| `/fr/blog/…/` · `/ar/المدونة/…/` | the articles (`type: article`) |
-| `/download` | Redirects to the installer feed |
+| `/` | Redirects to `/ar/`, `/en/` or `/fr/` from the browser's language (`vercel.json`); the query string is kept |
+| `/ar/` `/fr/` `/en/` | The page: `src/page.html` + `src/i18n/<lang>.json` |
+| `/download` | Redirects to the installer feed; public |
+| The 14 addresses of the former site (pricing, four features, two segments, in French and Arabic) | 301 to the matching section of the page (`#plans`, `#features`, `#who`) |
+| Anything else | `404.html`, which links to the three languages |
 
-### Writing or changing a content page
+The 14 addresses are listed once, in `scripts/redirects.mjs`. From it come the
+42 rules of `vercel.json` (each address with and without its last slash; the
+Arabic ones also percent-encoded) and 14 small pages (`noindex`, canonical,
+`<meta refresh>`, one link) for a host that ignores `vercel.json`. The sitemap
+lists three addresses.
 
-A page is a Markdown file with a few settings on top; the format is described at
-the top of `scripts/content.mjs`. Two files with the same `<id>` are the same
-page in two languages and name each other (`hreflang`). The home pages link to a
-page only in the languages where it exists — there are no English content pages
-yet, so the English home page links to none.
+## The app's link
 
-Rules the tests enforce: a French and an Arabic version of every page, a title
-of 30–65 characters, a description of 110–165, one `h1`, every segment and
-feature page links to the pricing page and to the order form, every article
-links to one page of the site, every internal link leads somewhere.
+The app opens the site's order form with its own link, on the root:
 
-### Publishing an article
+```
+https://acadex-rust.vercel.app/?rc=<request code>&from=app#order-<plan>
+```
 
-The five launch articles are **drafts** (`status: draft`): not built, not in the
-sitemap, not linked. To publish one, after reading it:
+The host redirects `/` to a language from the browser's language and keeps the
+query; the browser re-attaches the fragment. On the page, the logo and the
+language links keep the query (and a language link the `#order-…` the page
+arrived with), so switching language keeps the request code.
 
-1. `DRAFTS=1 node scripts/preview.mjs`, open `/fr/blog/`.
-2. Remove the `status: draft` line in its `.fr.md` **and** its `.ar.md`.
-3. `node scripts/build.mjs`, `node --test`, commit.
-
-The blog index and the « Blog » links appear with the first published article.
+- `#order-essentiel`, `#order-plus` or `#order-complet` opens the form on that
+  plan; a bare `#order` opens it on Complet.
+- `rc` is the machine's request code (`ACX-R-…`). The form checks its shape,
+  shows it as one quiet line (« Poste reconnu : … ») and sends it as
+  `request_code`. A malformed `rc` is dropped silently: the order still goes
+  through.
+- `from=app` only changes the words of the confirmation: the visitor is told to
+  keep Acadex open and paste the code under « J'ai mon code » (no download
+  button, since the app is already installed).
+- `api/order-notion.js` writes the request code into the Notion column whose
+  name says « demande » or « request » (else one whose name contains « code »,
+  leaving aside activation code, reference, licence, key, postal and promo
+  codes). When the table has no such column, the code is written in the page's
+  text, with the origin (`application` or `site`). Nothing has to be prepared in
+  Notion.
 
 ## Prices
 
-Prices come from `assets/localization.js`: the TND, EUR, SAR and USD amounts are
-set by hand, other currencies convert through USD from the dated snapshot in
-`assets/rates.js`. The page never calls a live exchange-rate service. The pages
-are written with the prices of `pricingCountry` (Tunisia); a visitor elsewhere
-gets their own once `/api/geo` has answered.
+Prices come from `assets/plans.js`: Essentiel 150 DT, Plus 249 DT (before 450 DT),
+Complet 299 DT (before 600 DT), one payment, licence for life. The texts carry
+placeholders (`{p1}`, `{p2}`, `{p3}`) that the build fills; the page never reads a
+live service.
 
 ## Orders
 
 Every plan button opens the order form (`<dialog id="order-dialog">`); a link
-can open it too (`/fr/#order-plus`). The form asks for a name and a phone and
-posts to `api/order-notion.js`, a Vercel function that writes the request into a
-Notion database and answers with a reference. If the request cannot be saved,
-the visitor gets a ready-made summary with e-mail, phone and WhatsApp buttons.
+can open it too (`/fr/#order-plus`). Nothing is paid at this step: we call first.
+The form asks for a name and a phone and posts to `api/order-notion.js`, a Vercel
+function that writes the request into a Notion database and answers with a
+reference (`ACX-O-…`). If the request cannot be saved, the visitor can try
+again or reach us directly by WhatsApp, phone or e-mail; the WhatsApp link opens
+on a message that names the chosen plan and, for a visitor from the app, the
+request code.
 
 Environment variables on Vercel: `NOTION_API_KEY`, `NOTION_DATABASE_ID`,
 `NOTION_PAGE_ID`.
@@ -123,7 +138,7 @@ on Vercel).
 `assets/analytics.js` records these events, with one naming scheme:
 `download_click`, `plan_request_open`, `order_submit_success`,
 `order_submit_failure`, `whatsapp_click`, `phone_click`, `email_click`,
-`language_switch`, `demo_video_play`, `file_download`. Each carries the language
+`language_switch`, `demo_video_play`. Each carries the language
 and, when the visit came from a campaign link, `utm_source`, `utm_medium`,
 `utm_campaign`. The order form is observed from the outside; its code is not
 touched.
@@ -172,33 +187,51 @@ events; it is **not** stored with the order itself (owner's decision,
 node --test
 ```
 
-Country data, rates, prices and formatting, language and country resolution,
-phone numbers, the order payload, the geo endpoint, and the published pages:
-texts in the raw HTML, one language per page, headings, structured data, share
-cards, security headers, caching, the 404 page, measurement, and the content
-pages.
+The logic modules (plans, order form), the order route, the words (the three
+dictionaries hold the same keys, the fixed French is used word for word, no
+forbidden sentence), the page (one `h1`, the sections in order, the plan
+buttons, no inline script), its script, the look, the published files, the
+fourteen old addresses, the sitemap, the 404 page, security headers, caching and
+measurement.
+
+The order dialog's behaviour (the hash at load and when it changes, closing,
+the back button, the language switch) is proven by a manual walk in a browser;
+the script's tests only pin that the wiring exists.
 
 ## Publishing
+
+Work happens on a branch from `main`, shown on the local preview
+(`node scripts/preview.mjs`) before anything else. Merging to `main` and pushing
+it publishes the site, and it is done only when **both** are true:
+
+1. the app release that carries the trial is on the installer feed (the page
+   promises a 3-day trial and its download button must give it);
+2. the owner says go.
 
 - GitHub: `Mohamed-ncib19/acadex-landing-page`. Vercel (framework « None », no
   build command) serves the `main` branch at https://acadex-rust.vercel.app/.
 - A push to `main` publishes when the repository is connected in Vercel
   (*Settings → Git*). Otherwise: `vercel --prod` from this folder.
-- `.vercelignore` keeps `src/`, `scripts/`, `tests/` and `docs/` off the host.
+- `.vercelignore` keeps `src/`, `scripts/`, `tests/`, `docs/`, `.shots/` and
+  `.superpowers/` off the host.
 - A custom domain: change `origin` in `site.config.json`, rebuild, publish, then
   redirect the old address to the new one.
-- `api/geo.js` reads Vercel's country header. On another host, or from disk, the
-  page falls back to the browser's region and the manual picker.
 
 After a deploy, check:
 
 ```
-curl -sI https://acadex-rust.vercel.app/ | grep -i -E "^HTTP|^location"          # 307 to a language
-curl -sI "https://acadex-rust.vercel.app/?utm_source=test" | grep -i "^location" # the query is kept
+curl -sI https://acadex-rust.vercel.app/ | grep -i -E "^HTTP|^location"           # 307 to a language
+curl -sI "https://acadex-rust.vercel.app/?utm_source=test" | grep -i "^location"  # the query is kept
+curl -sI https://acadex-rust.vercel.app/fr/tarifs/ | grep -i -E "^HTTP|^location" # permanent redirect to /fr/#plans
+curl -sI "https://acadex-rust.vercel.app/fr/tarifs/?utm_source=test" | grep -i "^location" # expect /fr/?utm_source=test#plans
 curl -sI https://acadex-rust.vercel.app/fr/ | grep -i -E "content-security|strict-transport"
-curl -s  https://acadex-rust.vercel.app/sitemap.xml | grep -c "<url>"
-curl -sI "https://acadex-rust.vercel.app/ar/%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1/" | head -1   # an Arabic address answers 200
+curl -s  https://acadex-rust.vercel.app/sitemap.xml | grep -c "<loc>"             # 3
 ```
+
+The local preview places a kept query before the destination's anchor
+(`/fr/?utm_source=test#plans`); how the real host joins a query to a destination
+that has an anchor is only known from the `tarifs` check above, after the first
+deploy.
 
 ## The app's download and version
 
@@ -206,7 +239,8 @@ The download button goes to `/download`, which redirects to the update feed
 (`https://acadex-backup.zglm.workers.dev/updates/latest`); the feed redirects to
 the current installer, published by the app's CI on every push to its
 `production` branch. The version shown on the page is read from the same feed;
-if it cannot be reached, the page keeps its written label.
+if it cannot be reached, or the feed holds a pre-release (alpha, beta, rc), the
+label stays hidden.
 
 `downloads/` (ignored by git and by the host) may hold a local installer. Files
 offered by the site itself live in `assets/files/`.
