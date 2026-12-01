@@ -13,10 +13,12 @@ const template = read("src/page.html");
 const script = read("assets/site.js");
 const config = JSON.parse(read("site.config.json"));
 const vercel = JSON.parse(read("vercel.json"));
+const Plans = require("../assets/plans.js");
 const dict = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(read(`src/i18n/${lang}.json`))]));
 const page = Object.fromEntries(LANGS.map((lang) => [lang, read(`${lang}/index.html`)]));
 const ARABIC = /[؀-ۿ]/;
 const escapeText = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const loadBuild = () => import(pathToFileURL(path.join(root, "scripts", "build.mjs")).href);
 
 // ── The published files ─────────────────────────────────────────
 
@@ -115,6 +117,28 @@ test("every hook of the template names a text that exists", () => {
   const used = [...template.matchAll(/(?:data-i18n(?:-ph|-aria|-title|-alt)?|data-wa-msg)="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(used.length > 100);
   for (const key of new Set(used)) assert.ok(key in dict.fr, `missing dictionary key: ${key}`);
+});
+
+test("order saves through server Notion endpoint without exposing secrets", () => {
+  for (const source of [template, script, ...Object.values(page)]) {
+    assert.equal(source.includes("NOTION_API_KEY"), false);
+    assert.equal(source.includes("api.notion.com"), false);
+    assert.equal(source.includes("saveOrderToNotion"), false);
+  }
+  assert.ok(script.includes("/api/order-notion"));
+});
+
+test("owner placeholders never reach a visitor", async () => {
+  // The build leaves out a comment or a hidden block that holds a placeholder, and refuses one anywhere else…
+  const { dropPlaceholders } = await loadBuild();
+  assert.equal(typeof dropPlaceholders, "function");
+  const source = ["<p>a</p>", "<!-- TODO_OWNER: a name -->", '<div class="x" hidden>', "  <div>TODO_OWNER</div>", "</div>", "<!-- kept -->", "<p>b</p>", ""].join("\n");
+  assert.equal(dropPlaceholders(source), ["<p>a</p>", "<!-- kept -->", "<p>b</p>", ""].join("\n"));
+  assert.throws(() => dropPlaceholders("<p>TODO_OWNER</p>"), /TODO_OWNER/);
+  // …so none is published, not even hidden or in a comment.
+  for (const [lang, html] of Object.entries(page)) assert.equal(html.includes("TODO_OWNER"), false, `${lang}: a placeholder is published`);
+  // No text of the dictionaries may carry a placeholder: those are shown as they are.
+  for (const lang of LANGS) assert.equal(JSON.stringify(dict[lang]).includes("TODO_OWNER"), false);
 });
 
 test("every download button goes through the site's own /download", () => {
@@ -243,6 +267,28 @@ test("structured data: three offers in dinars, and the questions exactly as show
     const faq = graph.find((node) => node["@type"] === "FAQPage").mainEntity;
     assert.deepEqual(faq.map((q) => q.name), [1, 2, 3, 4, 5, 6, 7].map((n) => dict[lang][`faq${n}_q`]));
     assert.equal(JSON.stringify(data).includes("aggregateRating"), false);
+  }
+});
+
+test("structured data says what the page says, and nothing invented", () => {
+  // The answers carry the prices the build writes into {p1} {p2} {p3}.
+  const prices = { p1: Plans.priceText("essentiel"), p2: Plans.priceText("plus"), p3: Plans.priceText("complet") };
+  const fill = (text) => Object.entries(prices).reduce((out, [name, value]) => out.split(`{${name}}`).join(value), text);
+  for (const lang of LANGS) {
+    const blocks = [...page[lang].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(blocks.length, 1, `${lang}: one structured data block`);
+    const graph = JSON.parse(blocks[0][1])["@graph"];
+    assert.deepEqual(graph.map((node) => node["@type"]), ["Organization", "WebSite", "WebPage", "SoftwareApplication", "FAQPage"]);
+    const node = (type) => graph.find((entry) => entry["@type"] === type);
+    assert.ok(/Windows/.test(node("SoftwareApplication").operatingSystem));
+    assert.equal(node("WebPage").inLanguage, lang);
+    node("FAQPage").mainEntity.forEach((entry, i) => {
+      assert.ok(entry.acceptedAnswer.text.length > 20);
+      assert.equal(entry.acceptedAnswer.text, fill(dict[lang][`faq${i + 1}_a`]).replace(/<[^>]+>/g, ""), `${lang}: answer ${i + 1}`);
+    });
+    // No rating, review or award: there is none to show.
+    assert.equal(/"review"|ratingValue|"award"|aggregateRating/.test(blocks[0][1]), false);
+    assert.equal(/TODO_OWNER/.test(blocks[0][1]), false);
   }
 });
 

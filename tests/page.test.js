@@ -54,6 +54,13 @@ test("each plan shows its price in dinars and a button that names it and opens i
       assert.ok(button && button[1].includes(dict[lang][`plan_choose_${plan}`]), `${lang} ${plan}`);
     }
     assert.ok(/<details class="compare">/.test(plans) && !/<details class="compare"[^>]*\sopen/.test(plans));
+    // Every mark of the comparison says in words what it means; Essentiel, Plus, Complet hold 6, 9 and 14 rows.
+    const compare = /<details class="compare">[\s\S]*?<\/details>/.exec(plans)[0];
+    const rows = [...compare.matchAll(/<tr>\s*<th scope="row">[\s\S]*?<\/tr>/g)].map((m) => [...m[0].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]));
+    assert.equal(rows.length, 14);
+    for (const cells of rows) for (const cell of cells) assert.ok(cell.includes(dict[lang].cmp_yes) || cell.includes(dict[lang].cmp_no), `${lang}: ${cell}`);
+    const yes = (cell) => cell.includes(`>${dict[lang].cmp_yes}<`);
+    assert.deepEqual([0, 1, 2].map((col) => rows.filter((cells) => yes(cells[col])).length), [6, 9, 14], lang);
     assert.equal(/د\.ت|€|\$|EUR|USD|[٠-٩]/.test(page[lang].replace(/<script[\s\S]*?<\/script>/g, "")), false, "dinars only, Latin digits");
   }
 });
@@ -73,6 +80,7 @@ test("the licence for life is read in the hero, the steps, the plans and the ord
     assert.ok(slice(page[lang], "plans").includes(dict[lang].plans_once));
     const dialog = /<dialog[^>]*id="order-dialog"[\s\S]*?<\/dialog>/.exec(page[lang])[0];
     assert.ok(dialog.includes('id="od-price"') && dialog.includes(dict[lang].od_foot));
+    assert.ok(dialog.includes(dict[lang].plans_once), `${lang}: the order form says the licence is for life`);
   }
 });
 
@@ -85,6 +93,9 @@ test("the order form asks a plan, a name and a phone, and says nothing is paid n
     assert.ok(dialog.includes(dict[lang].od_submit));
     assert.deepEqual([...dialog.matchAll(/<li[^>]*data-step="(\d)"/g)].map((m) => m[1]), ["4", "5", "6"]);
     assert.deepEqual([...dialog.matchAll(/data-od-step="([a-z]+)"/g)].map((m) => m[1]), ["form", "done", "fallback"]);
+    // Only the form shows when the stylesheet or the script is missing.
+    const hidden = [...dialog.matchAll(/<[a-z]+\b[^>]*data-od-step="([a-z]+)"[^>]*>/g)].filter((m) => /\shidden[\s>]/.test(m[0])).map((m) => m[1]);
+    assert.deepEqual(hidden, ["done", "fallback"]);
   }
 });
 
