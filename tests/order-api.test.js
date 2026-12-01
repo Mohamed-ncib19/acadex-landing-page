@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const handler = require("../api/order-notion.js");
 
 // A stand-in for Notion: answers the two calls the endpoint makes, and counts them.
-function fakeNotion({ saveOk = true } = {}) {
+function fakeNotion({ saveOk = true, properties = { Nom: { type: "title" }, Téléphone: { type: "phone_number" }, Pack: { type: "select" } } } = {}) {
   const calls = [];
   const fetchStub = async (url, options = {}) => {
     calls.push({ url: String(url), method: options.method || "GET", body: options.body });
@@ -12,7 +12,7 @@ function fakeNotion({ saveOk = true } = {}) {
     const ok = isSave ? saveOk : true;
     const data = isSave
       ? (saveOk ? { id: "page" } : { object: "error", status: 400, code: "validation_error", message: "Secret column is not a property that exists." })
-      : { properties: { Nom: { type: "title" }, Téléphone: { type: "phone_number" }, Pack: { type: "select" } } };
+      : { properties };
     return { ok, status: ok ? 200 : 400, json: async () => data };
   };
   return { calls, fetchStub };
@@ -130,4 +130,68 @@ test("the endpoint still refuses other methods and a missing configuration", asy
     delete process.env.NOTION_API_KEY;
     assert.equal((await call(order(), { ip: "203.0.113.17" })).status, 503);
   });
+});
+
+const RC = "ACX-R-7K2MQ-0P9TZ-4HX1B-C3D";
+const saved = (notion) => JSON.parse(notion.calls.find((entry) => entry.url.endsWith("/v1/pages")).body);
+const pageText = (body) => body.children[0].callout.rich_text[0].text.content;
+
+test("an order from the app stores the request code in the table's own column, and in the page's text", async () => {
+  const properties = { Nom: { type: "title" }, Téléphone: { type: "phone_number" }, Pack: { type: "select" }, "Code de demande": { type: "rich_text" } };
+  await withNotion({ properties }, async (notion) => {
+    const answer = await call(order({ request_code: RC, source: "app" }), { ip: "203.0.113.31" });
+    assert.equal(answer.status, 201);
+    const body = saved(notion);
+    assert.deepEqual(body.properties["Code de demande"], { rich_text: [{ text: { content: RC } }] });
+    assert.ok(pageText(body).includes(`• Code de demande : ${RC}`));
+    assert.ok(pageText(body).includes("• Origine : application"));
+  });
+});
+
+test("a table with no column for it still receives the request code, in the page's text", async () => {
+  await withNotion({}, async (notion) => {
+    await call(order({ request_code: RC, source: "app" }), { ip: "203.0.113.32" });
+    const body = saved(notion);
+    assert.equal(Object.keys(body.properties).some((name) => /code|demande|request/i.test(name)), false);
+    assert.ok(pageText(body).includes(`• Code de demande : ${RC}`));
+  });
+});
+
+test("the column of the activation code never receives the request code", async () => {
+  const properties = { Nom: { type: "title" }, Téléphone: { type: "phone_number" }, Pack: { type: "select" }, "Code d'activation": { type: "rich_text" }, "Référence": { type: "rich_text" } };
+  await withNotion({ properties }, async (notion) => {
+    await call(order({ request_code: RC, source: "app" }), { ip: "203.0.113.33" });
+    const body = saved(notion);
+    assert.equal(body.properties["Code d'activation"], undefined);
+    assert.match(body.properties["Référence"].rich_text[0].text.content, /^ACX-O-/);
+    assert.ok(pageText(body).includes(RC));
+  });
+});
+
+test("a damaged request code is dropped and the order is still saved", async () => {
+  await withNotion({}, async (notion) => {
+    for (const [i, code] of ["<script>alert(1)</script>", "A".repeat(2000), "ACX-A-7K2MQ-0P9TZ-4HX1B-C3D", 42, { a: 1 }].entries()) {
+      const answer = await call(order({ request_code: code, source: "app" }), { ip: `203.0.113.${40 + i}` });
+      assert.equal(answer.status, 201);
+    }
+    for (const entry of notion.calls.filter((c) => c.url.endsWith("/v1/pages"))) {
+      assert.equal(/Code de demande|script|AAAAAAAA/.test(entry.body), false);
+    }
+  });
+});
+
+test("an order from the site says so and carries no code line", async () => {
+  await withNotion({}, async (notion) => {
+    await call(order(), { ip: "203.0.113.50" });
+    await call(order({ source: "<b>" }), { ip: "203.0.113.51" });
+    for (const entry of notion.calls.filter((c) => c.url.endsWith("/v1/pages"))) {
+      const text = pageText(JSON.parse(entry.body));
+      assert.ok(text.includes("• Origine : site"));
+      assert.equal(text.includes("Code de demande"), false);
+    }
+  });
+});
+
+test("the route and the page check the request code with the same pattern", () => {
+  assert.equal(handler.RC_PATTERN.source, require("../assets/order.js").RC_PATTERN.source);
 });

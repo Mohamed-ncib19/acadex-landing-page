@@ -53,6 +53,23 @@ function text(value, max = 500) {
   return typeof value === "string" ? value.normalize("NFC").replace(/\s+/g, " ").trim().slice(0, max) : "";
 }
 
+// The request code of a machine (the app shows it). The route keeps its own copy of the
+// pattern: the function does not depend on a file of assets/. A test keeps the two equal.
+const RC_PATTERN = /^ACX-R-[0-9A-Z]{5}-[0-9A-Z]{5}-[0-9A-Z]{5}-[0-9A-Z]{3}$/;
+
+// The table's column for the request code: its name says "demande" or "request", or else "code" —
+// never the activation code's column, never the reference's.
+function isRequestCodeColumn(lowerName) {
+  if (/activ|ref|réf/.test(lowerName)) return false;
+  return /demande|request|code/.test(lowerName);
+}
+
+/** A canonical request code, or "" (a non-string, a damaged or a foreign code is dropped). */
+function requestCodeOf(value) {
+  const code = text(value, 64).toUpperCase();
+  return RC_PATTERN.test(code) ? code : "";
+}
+
 function newReference() {
   const alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const bytes = new Uint8Array(6);
@@ -102,10 +119,12 @@ function buildProperties(db, order, reference) {
   let refProp = null;
   let dateProp = null;
   let statusProp = null;
+  let requestCodeProp = null;
 
   for (const [key, value] of Object.entries(props)) {
     const lk = key.toLowerCase().trim();
     if (value.type === "title") titleProp = key;
+    else if (!requestCodeProp && isRequestCodeColumn(lk)) requestCodeProp = key;
     else if (value.type === "phone_number" || /phone|t[eé]l|tel|هاتف/.test(lk)) phoneProp = { name: key, type: value.type };
     else if (/pack|plan|offre|باقة/.test(lk)) packProp = { name: key, type: value.type };
     else if (/price|prix|amount|montant|سعر/.test(lk)) priceProp = { name: key, type: value.type };
@@ -135,6 +154,7 @@ function buildProperties(db, order, reference) {
     else out[priceProp.name] = { rich_text: [{ text: { content: amountText } }] };
   }
 
+  if (requestCodeProp && order.request_code) out[requestCodeProp] = { rich_text: [{ text: { content: order.request_code } }] };
   if (refProp) out[refProp.name] = { rich_text: [{ text: { content: reference } }] };
   if (dateProp && dateProp.type === "date") out[dateProp.name] = { date: { start: new Date().toISOString() } };
   if (statusProp && statusProp.type === "select") out[statusProp.name] = { select: { name: "Nouveau" } };
@@ -190,6 +210,8 @@ async function handler(req, res) {
     currency: text(body.currency, 10).toUpperCase(),
     country: text(body.country, 2).toUpperCase(),
     lang: text(body.lang, 5).toLowerCase(),
+    request_code: requestCodeOf(body.request_code),
+    source: body.source === "app" ? "app" : "site",
   };
 
   try {
@@ -206,7 +228,7 @@ async function handler(req, res) {
             type: "callout",
             callout: {
               icon: { emoji: "📦" },
-              rich_text: [{ type: "text", text: { content: `Nouvelle commande Acadex\n• Référence : ${reference}\n• Client : ${order.contact_name}\n• Téléphone : ${order.phone}\n• Pack : ${pack.toUpperCase()}${order.amount_text ? ` (${order.amount_text})` : ""}\n• Pays : ${order.country || "-"}\n• Date : ${new Date().toLocaleString("fr-FR")}` } }],
+              rich_text: [{ type: "text", text: { content: `Nouvelle commande Acadex\n• Référence : ${reference}\n• Client : ${order.contact_name}\n• Téléphone : ${order.phone}\n• Pack : ${pack.toUpperCase()}${order.amount_text ? ` (${order.amount_text})` : ""}\n• Pays : ${order.country || "-"}${order.request_code ? `\n• Code de demande : ${order.request_code}` : ""}\n• Origine : ${order.source === "app" ? "application" : "site"}\n• Date : ${new Date().toLocaleString("fr-FR")}` } }],
             },
           },
         ],
@@ -226,3 +248,4 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
+module.exports.RC_PATTERN = RC_PATTERN;
