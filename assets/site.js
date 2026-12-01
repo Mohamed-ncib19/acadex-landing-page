@@ -322,6 +322,69 @@
     }
   })();
 
+  // ── The hero title names each kind of school in turn ─────────
+  // The page holds the plain title (« Toute votre école sur votre PC. »): that
+  // is what search engines and screen readers get. The script shows, in its
+  // place, the same words with the audience turning (école, centre de soutien…).
+  // Each frame of hero_rotate is « lead / noun »; a line that does not change
+  // between two frames stays still. Not started for visitors who ask for less
+  // motion; paused while the title is off screen or the tab is hidden.
+  (() => {
+    const title = document.querySelector(".hero-title");
+    const frames = tr("hero_rotate").split("|").map((frame) => frame.trim().split(" / "));
+    if (!title || reducedMotion || frames.length < 2 || !("IntersectionObserver" in window)) return;
+    const full = title.textContent;
+    const lines = frames[0].length;
+    if (frames.some((frame) => frame.length !== lines) || full.indexOf(frames[0].join(" ")) !== 0) return;
+
+    const span = (className, text) => {
+      const el = document.createElement("span");
+      el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+    const shown = span("hero-turn");
+    shown.setAttribute("aria-hidden", "true");
+    // One row per line; in a row, one item per distinct text, all in the same cell.
+    const rows = [];
+    for (let line = 0; line < lines; line += 1) {
+      const row = span("hero-rot " + (line === lines - 1 ? "hero-rot-noun" : "hero-rot-lead"));
+      const items = new Map();
+      for (const frame of frames) {
+        if (!items.has(frame[line])) items.set(frame[line], row.appendChild(span("hero-rot-item", frame[line])));
+      }
+      items.get(frames[0][line]).classList.add("is-on");
+      rows.push({ items, row });
+      shown.appendChild(row);
+    }
+    shown.appendChild(span("hero-rest", full.slice(frames[0].join(" ").length).trim()));
+    title.replaceChildren(span("sr-only", full), shown);
+
+    let at = 0;
+    let timer = 0;
+    let onScreen = false;
+    const step = () => {
+      const next = (at + 1) % frames.length;
+      rows.forEach(({ items }, line) => {
+        const from = items.get(frames[at][line]);
+        const to = items.get(frames[next][line]);
+        if (from === to) return;
+        from.classList.remove("is-on");
+        from.classList.add("is-off");
+        setTimeout(() => from.classList.remove("is-off"), 700);
+        to.classList.add("is-on");
+      });
+      at = next;
+    };
+    const run = () => {
+      const wanted = onScreen && !document.hidden;
+      if (wanted && !timer) timer = setInterval(step, 2600);
+      if (!wanted && timer) { clearInterval(timer); timer = 0; }
+    };
+    new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; run(); }).observe(title);
+    document.addEventListener("visibilitychange", run);
+  })();
+
   // ── Reveal on scroll ─────────────────────────────────────────
   // Only what is below the fold is hidden (class pre), then shown as it scrolls
   // into view; the first section and anything already passed never move. Not
