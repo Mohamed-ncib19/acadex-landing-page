@@ -17,7 +17,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fileUrl = (file) => pathToFileURL(path.join(ROOT, file)).href;
 const escapeHtml = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function findChrome() {
+/** The local Chrome or Edge executable (CHROME_PATH first). Also used by scripts/shots.mjs. */
+export function findChrome() {
   const candidates = [
     process.env.CHROME_PATH,
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -162,4 +163,5 @@ async function main() {
   }
 }
 
-await main();
+// Run only when called as a script, not when scripts/shots.mjs imports findChrome.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
