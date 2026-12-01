@@ -41,6 +41,8 @@
   "od_fb_title": "La demande n'a pas pu être envoyée",
   "od_fb_sub": "Réessayez, ou contactez-nous directement par WhatsApp ou par téléphone.",
   "od_fb_retry": "Réessayer",
+  "od_fb_wa": "Bonjour, je souhaite le plan {plan} d'Acadex.",
+  "od_fb_wa_rc": "Code de demande : {code}",
   "meta_title": "Acadex — gestion scolaire sur PC, 3 jours gratuits",
   "aria_lang": "Langue",
   "aria_close": "Fermer",

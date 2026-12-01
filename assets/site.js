@@ -26,6 +26,21 @@
     return text;
   }
 
+  // ── The query the visit arrived with ─────────────────────────
+  // A visitor from the app arrives with its request code and origin in the
+  // query (campaign links with their tags). The logo and the language links
+  // keep the whole query as it is; a language link also keeps the hash the page
+  // arrived with when it opens the order form, so the other language opens the
+  // same form with the same code. Every part is read from the address and from
+  // the link itself.
+  if (location.search) {
+    const arrivalHash = AcadexOrder.planFromHash(location.hash) ? location.hash : "";
+    document.querySelectorAll(".lang-btn[data-lang], .brand").forEach((link) => {
+      const hash = link.classList.contains("lang-btn") ? arrivalHash : "";
+      link.href = link.pathname + location.search + hash;
+    });
+  }
+
   // ── The order dialog ─────────────────────────────────────────
   const dialog = document.getElementById("order-dialog");
   const form = document.getElementById("order-form");
@@ -102,6 +117,11 @@
       sent = false;
     }
 
+    function openDialog() {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+
     function openOrder(plan) {
       forgetSentOrder();
       const radio = form.querySelector('input[name="pack"][value="' + plan + '"]');
@@ -109,10 +129,39 @@
       showPlan(plan);
       if (!dialog.hasAttribute("open")) {
         showStep("form");
-        if (typeof dialog.showModal === "function") dialog.showModal();
-        else dialog.setAttribute("open", "");
+        openDialog();
       }
       (nameInput.value.trim() ? phoneInput : nameInput).focus();
+    }
+
+    /**
+     * The outcome of a sending (received, or not saved), announced: the panel
+     * is shown, its heading takes the focus. A second Escape while sending may
+     * have closed the dialog anyway: it is opened again, so the outcome is seen.
+     */
+    function showOutcome(name) {
+      if (!dialog.hasAttribute("open")) openDialog();
+      showStep(name);
+      const heading = dialog.querySelector('[data-od-step="' + name + '"] h3');
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus();
+      }
+    }
+
+    /**
+     * The fallback's WhatsApp link: the same number, with a message that names the
+     * chosen plan and, for a visitor from the app, the request code, so the owner
+     * learns both even though the order was not saved.
+     */
+    function fillFallbackWhatsApp(plan) {
+      const link = dialog.querySelector('[data-od-step="fallback"] a[href*="wa.me"]');
+      if (!link) return;
+      const radio = form.querySelector('input[name="pack"][value="' + plan + '"]');
+      const label = radio && radio.parentNode ? radio.parentNode.querySelector(".od-plan-name") : null;
+      let message = tr("od_fb_wa", { plan: label ? label.textContent.trim() : plan });
+      if (requestCode) message += " " + tr("od_fb_wa_rc", { code: requestCode });
+      link.href = link.href.split("?")[0] + "?text=" + encodeURIComponent(message);
     }
 
     /** The one place that reads the address: at load and when it changes. */
@@ -181,15 +230,17 @@
       if (!payload) return showError(tr("od_err_phone"), "phone");
 
       setBusy(true);
-      const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), 12000);
+      let timer = null;
       let reference = null;
       try {
+        // A browser without AbortController sends without a time limit; the button comes back either way.
+        const abort = typeof AbortController === "function" ? new AbortController() : null;
+        if (abort) timer = setTimeout(() => abort.abort(), 12000);
         const res = await fetch("/api/order-notion", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(payload),
-          signal: abort.signal
+          signal: abort ? abort.signal : undefined
         });
         const answer = (await res.json().catch(() => null)) || {};
         if (res.status === 201 && answer.reference) {
@@ -206,26 +257,24 @@
         setBusy(false);
       }
 
-      if (reference === null) return showStep("fallback");
+      if (reference === null) {
+        fillFallbackWhatsApp(plan);
+        return showOutcome("fallback");
+      }
       const confirmation = AcadexOrder.confirmationFor(source);
       lastReference = reference;
       document.getElementById("od-ref").textContent = reference;
       document.getElementById("od-done-note").textContent = tr(confirmation.noteKey);
       document.getElementById("od-done-dl").hidden = !confirmation.download;
       sent = true;
-      showStep("done");
-      // The confirmation is announced: the focus moves to its heading.
-      const heading = dialog.querySelector('[data-od-step="done"] h3');
-      if (heading) {
-        heading.setAttribute("tabindex", "-1");
-        heading.focus();
-      }
+      showOutcome("done");
     });
 
     // Back to the form from the fallback panel: what was typed is still there.
     document.getElementById("od-fb-retry").addEventListener("click", () => {
       clearError();
       showStep("form");
+      nameInput.focus();
     });
 
     document.getElementById("od-copy").addEventListener("click", async (event) => {

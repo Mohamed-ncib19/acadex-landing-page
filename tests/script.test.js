@@ -45,3 +45,15 @@ test("opening from a plan link adds no history entry", () => {
 test("the backdrop only closes the form when the press started on it", () => {
   assert.ok(/addEventListener\("(mousedown|pointerdown)"/.test(script));
 });
+
+test("a visitor from the app keeps the request code when switching language", () => {
+  assert.ok(/querySelectorAll\("[^"]*\.lang-btn\[data-lang\][^"]*"\)/.test(script), "the language links are selected");
+  assert.ok(/\.brand\b/.test(script), "and the logo link");
+  assert.ok(/\.href\s*=\s*[a-z]+\.pathname\s*\+\s*location\.search/.test(script), "their href keeps the query the page arrived with");
+});
+
+test("the fallback's WhatsApp link carries the chosen plan and the request code", () => {
+  assert.ok(script.includes('tr("od_fb_wa"'), "od_fb_wa");
+  assert.ok(script.includes('tr("od_fb_wa_rc"'), "od_fb_wa_rc");
+  assert.ok(script.includes('[data-od-step="fallback"] a[href*="wa.me"]'), "the panel's own link is rewritten");
+});

@@ -41,6 +41,8 @@
   "od_fb_title": "Your request could not be sent",
   "od_fb_sub": "Try again, or contact us directly on WhatsApp or by phone.",
   "od_fb_retry": "Try again",
+  "od_fb_wa": "Hello, I would like the Acadex {plan} plan.",
+  "od_fb_wa_rc": "Request code: {code}",
   "meta_title": "Acadex — School management on your PC, 3 days free",
   "aria_lang": "Language",
   "aria_close": "Close",
