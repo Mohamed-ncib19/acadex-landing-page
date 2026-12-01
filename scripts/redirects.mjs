@@ -35,6 +35,17 @@ export function redirectRules() {
   return rules;
 }
 
+/**
+ * A redirect's destination with the visitor's own query (campaign tags) kept, placed
+ * before the destination's anchor: "/fr/#plans" + "?utm_source=fb" → "/fr/?utm_source=fb#plans".
+ * A destination that carries a query of its own is left as it is.
+ */
+export function withQuery(destination, search) {
+  if (!search || destination.includes("?")) return destination;
+  const anchor = destination.indexOf("#");
+  return anchor === -1 ? destination + search : destination.slice(0, anchor) + search + destination.slice(anchor);
+}
+
 /** One page per address: `<address without its leading slash>index.html`. */
 export function stubFiles() {
   const files = {};

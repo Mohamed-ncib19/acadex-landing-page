@@ -28,8 +28,9 @@ index.html 404.html sitemap.xml robots.txt
   fingerprint (`?v=…`), so they are cached for a year and never served stale.
 - No inline script: the security policy (`vercel.json`) refuses it.
 - The page of each language is complete in its raw HTML (texts, prices,
-  structured data). The script only adds behaviour: the order form, the demo
-  video, the hash that opens the form on a plan.
+  structured data). The script only adds behaviour: the order form and the
+  hash that opens it on a plan, the installer's version label, a reveal on
+  scroll. The demo video is a plain player that needs no script.
 - Prices are in dinars only (`150 DT`, `249 DT`, `299 DT`), written the same way
   in the three languages. There is no country or currency picker.
 
@@ -66,11 +67,16 @@ lists three addresses.
 
 ## The app's link
 
-The app opens the site's order form with its own link:
+The app opens the site's order form with its own link, on the root:
 
 ```
-https://acadex-rust.vercel.app/fr/?rc=<request code>&from=app#order-<plan>
+https://acadex-rust.vercel.app/?rc=<request code>&from=app#order-<plan>
 ```
+
+The host redirects `/` to a language from the browser's language and keeps the
+query; the browser re-attaches the fragment. On the page, the logo and the
+language links keep the query (and a language link the `#order-…` the page
+arrived with), so switching language keeps the request code.
 
 - `#order-essentiel`, `#order-plus` or `#order-complet` opens the form on that
   plan; a bare `#order` opens it on Complet.
@@ -101,8 +107,10 @@ Every plan button opens the order form (`<dialog id="order-dialog">`); a link
 can open it too (`/fr/#order-plus`). Nothing is paid at this step: we call first.
 The form asks for a name and a phone and posts to `api/order-notion.js`, a Vercel
 function that writes the request into a Notion database and answers with a
-reference (`ACX-O-…`). If the request cannot be saved, the visitor gets a
-ready-made summary with e-mail, phone and WhatsApp buttons.
+reference (`ACX-O-…`). If the request cannot be saved, the visitor can try
+again or reach us directly by WhatsApp, phone or e-mail; the WhatsApp link opens
+on a message that names the chosen plan and, for a visitor from the app, the
+request code.
 
 Environment variables on Vercel: `NOTION_API_KEY`, `NOTION_DATABASE_ID`,
 `NOTION_PAGE_ID`.
@@ -130,7 +138,7 @@ on Vercel).
 `assets/analytics.js` records these events, with one naming scheme:
 `download_click`, `plan_request_open`, `order_submit_success`,
 `order_submit_failure`, `whatsapp_click`, `phone_click`, `email_click`,
-`language_switch`, `demo_video_play`, `file_download`. Each carries the language
+`language_switch`, `demo_video_play`. Each carries the language
 and, when the visit came from a campaign link, `utm_source`, `utm_medium`,
 `utm_campaign`. The order form is observed from the outside; its code is not
 touched.
@@ -186,6 +194,10 @@ buttons, no inline script), its script, the look, the published files, the
 fourteen old addresses, the sitemap, the 404 page, security headers, caching and
 measurement.
 
+The order dialog's behaviour (the hash at load and when it changes, closing,
+the back button, the language switch) is proven by a manual walk in a browser;
+the script's tests only pin that the wiring exists.
+
 ## Publishing
 
 Work happens on a branch from `main`, shown on the local preview
@@ -200,7 +212,8 @@ it publishes the site, and it is done only when **both** are true:
   build command) serves the `main` branch at https://acadex-rust.vercel.app/.
 - A push to `main` publishes when the repository is connected in Vercel
   (*Settings → Git*). Otherwise: `vercel --prod` from this folder.
-- `.vercelignore` keeps `src/`, `scripts/`, `tests/` and `docs/` off the host.
+- `.vercelignore` keeps `src/`, `scripts/`, `tests/`, `docs/`, `.shots/` and
+  `.superpowers/` off the host.
 - A custom domain: change `origin` in `site.config.json`, rebuild, publish, then
   redirect the old address to the new one.
 
@@ -210,9 +223,15 @@ After a deploy, check:
 curl -sI https://acadex-rust.vercel.app/ | grep -i -E "^HTTP|^location"           # 307 to a language
 curl -sI "https://acadex-rust.vercel.app/?utm_source=test" | grep -i "^location"  # the query is kept
 curl -sI https://acadex-rust.vercel.app/fr/tarifs/ | grep -i -E "^HTTP|^location" # permanent redirect to /fr/#plans
+curl -sI "https://acadex-rust.vercel.app/fr/tarifs/?utm_source=test" | grep -i "^location" # expect /fr/?utm_source=test#plans
 curl -sI https://acadex-rust.vercel.app/fr/ | grep -i -E "content-security|strict-transport"
 curl -s  https://acadex-rust.vercel.app/sitemap.xml | grep -c "<loc>"             # 3
 ```
+
+The local preview places a kept query before the destination's anchor
+(`/fr/?utm_source=test#plans`); how the real host joins a query to a destination
+that has an anchor is only known from the `tarifs` check above, after the first
+deploy.
 
 ## The app's download and version
 
@@ -220,7 +239,8 @@ The download button goes to `/download`, which redirects to the update feed
 (`https://acadex-backup.zglm.workers.dev/updates/latest`); the feed redirects to
 the current installer, published by the app's CI on every push to its
 `production` branch. The version shown on the page is read from the same feed;
-if it cannot be reached, the page keeps its written label.
+if it cannot be reached, or the feed holds a pre-release (alpha, beta, rc), the
+label stays hidden.
 
 `downloads/` (ignored by git and by the host) may hold a local installer. Files
 offered by the site itself live in `assets/files/`.

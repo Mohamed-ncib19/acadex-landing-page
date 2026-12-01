@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { withQuery } from "./redirects.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.argv[2] || 4173);
@@ -53,9 +54,9 @@ http.createServer((req, res) => {
 
   for (const rule of cfg.redirects || []) {
     if (toRegex(rule.source).test(pathname) && hasMatches(rule, req, url)) {
-      // Like the host, a redirect keeps the query string (campaign links: /?utm_source=…).
-      const query = rule.destination.includes("?") ? "" : url.search;
-      res.writeHead(rule.permanent ? 308 : 307, { Location: rule.destination + query });
+      // Like the host, a redirect keeps the query string (campaign links: /?utm_source=…),
+      // placed before the destination's anchor.
+      res.writeHead(rule.permanent ? 308 : 307, { Location: withQuery(rule.destination, url.search) });
       return res.end();
     }
   }

@@ -64,7 +64,7 @@ function requestCodeColumn(props) {
   const columns = Object.entries(props).filter(([, value]) => value && value.type === "rich_text").map(([key]) => [key, key.toLowerCase().trim()]);
   const own = (lk) => !/activ|ref|réf/.test(lk);
   const found = columns.find(([, lk]) => own(lk) && /demande|request/.test(lk))
-    || columns.find(([, lk]) => own(lk) && /code/.test(lk) && !/licen|clé|cle|key|post|promo/.test(lk));
+    || columns.find(([, lk]) => own(lk) && /code/.test(lk) && !/licen|clé|cle|key|postal|promo/.test(lk));
   return found ? found[0] : null;
 }
 

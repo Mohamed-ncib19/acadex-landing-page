@@ -32,6 +32,15 @@ test("each one is a permanent redirect — with or without its last slash, typed
   assert.ok(vercel.redirects.every((r) => !r.destination.includes("?")), "a destination without a query: the host keeps the visitor's own (utm_…)");
 });
 
+test("the preview keeps the visitor's query before the destination's anchor", async () => {
+  const { withQuery } = await load();
+  assert.equal(withQuery("/fr/#plans", "?utm_source=fb"), "/fr/?utm_source=fb#plans");
+  assert.equal(withQuery("/fr/#plans", ""), "/fr/#plans");
+  assert.equal(withQuery("/download?x=1", "?utm_source=fb"), "/download?x=1", "a destination with its own query is left as it is");
+  assert.equal(withQuery("/fr/", "?utm_source=fb"), "/fr/?utm_source=fb");
+  assert.ok(fs.readFileSync(path.join(root, "scripts", "preview.mjs"), "utf8").includes("withQuery("), "the preview uses it");
+});
+
 test("each one also has a page that sends the visitor on, for a host or a spelling the rules miss", async () => {
   const { MOVED } = await load();
   for (const { from, to } of MOVED) {

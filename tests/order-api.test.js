@@ -208,6 +208,19 @@ test("the request-code column wins over a column that merely has \"code\" in its
   });
 });
 
+test("a column named « Code poste » receives the request code; a postal-code column does not", async () => {
+  for (const [i, [name, takes]] of [["Code poste", true], ["Code postal", false]].entries()) {
+    const properties = { ...base, [name]: { type: "rich_text" } };
+    await withNotion({ properties }, async (notion) => {
+      await call(order({ request_code: RC, source: "app" }), { ip: `203.0.113.${64 + i}` });
+      const body = saved(notion);
+      if (takes) assert.deepEqual(body.properties[name], { rich_text: [{ text: { content: RC } }] }, name);
+      else assert.equal(body.properties[name], undefined, name);
+      assert.ok(pageText(body).includes(RC));
+    });
+  }
+});
+
 test("a date or status column about the request is not taken", async () => {
   const properties = { ...base, "Date de la demande": { type: "date" }, "Statut de la demande": { type: "select" } };
   await withNotion({ properties }, async (notion) => {

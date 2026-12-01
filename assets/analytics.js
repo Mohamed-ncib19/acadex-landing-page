@@ -11,14 +11,13 @@
 // Events (one naming scheme: object_action, lower case):
 //   download_click        { location }
 //   plan_request_open     { pack, trigger: "button" | "link", from } — from: the page whose link opened the form
-//   file_download         { file }                                    — a file offered by an article
 //   order_submit_success  { pack }
 //   order_submit_failure  { pack, reason: "invalid_<field>" | "rejected" | "not_saved" }
 //   whatsapp_click        { location }
 //   phone_click           { location }
 //   email_click           { location }
 //   language_switch       { from, to }
-//   demo_video_play       { player: "inline" | "fullscreen" }
+//   demo_video_play       { player: "inline" }
 // Every event also carries { lang } and, when the visit came from a campaign
 // link, { utm_source, utm_medium, utm_campaign }.
 (function () {
@@ -132,17 +131,14 @@
 
   /** Where on the page an element sits: the header, a section, the order form… */
   function place(element) {
-    var box = element.closest("dialog, .mobile-cta, .cp-cta, .cp-hero, .cp-body, .cp-faq, header, footer, section[id]");
+    var box = element.closest("dialog, .mobile-cta, header, footer, section[id]");
     if (!box) return "page";
     if (box.matches(".mobile-cta")) return "mobile_bar";
-    if (box.matches(".cp-cta")) return "cta";
-    if (box.matches(".cp-hero")) return "hero";
-    if (box.matches(".cp-body, .cp-faq")) return "text";
     if (box.id === "order-dialog") return "order_form";
     return box.id || box.tagName.toLowerCase();
   }
 
-  /** The page of this site the visitor arrived from (a segment page, an article…), or "". */
+  /** The page of this site the visitor arrived from (another language, a redirect page…), or "". */
   function cameFrom() {
     try {
       var previous = new URL(document.referrer);
@@ -158,7 +154,6 @@
     if (target.hasAttribute("data-order-pack")) lastPackClick = Date.now();
     var href = target.getAttribute("href") || "";
     if (href === "/download") track("download_click", { location: place(target) });
-    else if (href.indexOf("/assets/files/") === 0) track("file_download", { file: href.split("/").pop() });
     else if (href.indexOf("https://wa.me/") === 0) track("whatsapp_click", { location: place(target) });
     else if (href.indexOf("tel:") === 0) track("phone_click", { location: place(target) });
     else if (href.indexOf("mailto:") === 0) track("email_click", { location: place(target) });
@@ -202,14 +197,13 @@
   }
 
   // The demo video: the first time it plays on this page view.
-  var played = false;
-  [["hero-demo-video", "inline"], ["theater-video", "fullscreen"]].forEach(function (entry) {
-    var video = document.getElementById(entry[0]);
-    if (!video) return;
+  var video = document.getElementById("hero-demo-video");
+  if (video) {
+    var played = false;
     video.addEventListener("play", function () {
       if (played) return;
       played = true;
-      track("demo_video_play", { player: entry[1] });
+      track("demo_video_play", { player: "inline" });
     });
-  });
+  }
 })();
