@@ -34,3 +34,14 @@ test("the script talks to the order route and the update feed, nothing else, and
 test("motion is switched off for visitors who ask for less of it", () => {
   assert.ok(script.includes("prefers-reduced-motion"));
 });
+
+test("opening from a plan link adds no history entry", () => {
+  assert.equal(/location\.hash\s*=[^=]/.test(script), false);
+  assert.equal(/pushState/.test(script), false);
+  assert.ok(/\[data-order-plan\]/.test(script) && /preventDefault\(\)/.test(script));
+  assert.ok(/replaceState\(null, "", [a-z]+\.hash\)/.test(script), "the link's own hash is written in place");
+});
+
+test("the backdrop only closes the form when the press started on it", () => {
+  assert.ok(/addEventListener\("(mousedown|pointerdown)"/.test(script));
+});

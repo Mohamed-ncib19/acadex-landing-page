@@ -41,6 +41,7 @@
     const source = AcadexOrder.sourceFrom(location.search);
     let sending = false;
     let sent = false;
+    let lastReference = "";
 
     // The request code, once, as one quiet line. Written as text, never as markup.
     const codeLine = document.getElementById("od-rc");
@@ -135,7 +136,14 @@
     }
 
     dialog.querySelectorAll("[data-od-close]").forEach((button) => button.addEventListener("click", closeOrder));
-    dialog.addEventListener("click", (event) => { if (event.target === dialog) closeOrder(); });
+    // The backdrop closes the form only when the press began on it too: a text
+    // selection dragged out of a field and released there must not close it.
+    let pressedOnBackdrop = false;
+    dialog.addEventListener("mousedown", (event) => { pressedOnBackdrop = event.target === dialog; });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog && pressedOnBackdrop) closeOrder();
+      pressedOnBackdrop = false;
+    });
     // Escape while sending is refused; every other way of closing ends in afterClose.
     dialog.addEventListener("cancel", (event) => { if (sending) event.preventDefault(); });
     dialog.addEventListener("close", afterClose);
@@ -200,11 +208,18 @@
 
       if (reference === null) return showStep("fallback");
       const confirmation = AcadexOrder.confirmationFor(source);
+      lastReference = reference;
       document.getElementById("od-ref").textContent = reference;
       document.getElementById("od-done-note").textContent = tr(confirmation.noteKey);
       document.getElementById("od-done-dl").hidden = !confirmation.download;
       sent = true;
       showStep("done");
+      // The confirmation is announced: the focus moves to its heading.
+      const heading = dialog.querySelector('[data-od-step="done"] h3');
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus();
+      }
     });
 
     // Back to the form from the fallback panel: what was typed is still there.
@@ -216,7 +231,7 @@
     document.getElementById("od-copy").addEventListener("click", async (event) => {
       const button = event.currentTarget;
       try {
-        await navigator.clipboard.writeText(document.getElementById("od-ref").textContent);
+        await navigator.clipboard.writeText(lastReference);
         button.textContent = tr("od_copied");
         setTimeout(() => { button.textContent = tr("od_copy"); }, 1800);
       } catch (e) {
@@ -224,6 +239,16 @@
       }
     });
 
+    // A plan link opens the form without adding a history entry: the back
+    // button then leaves the page instead of reopening a closed form.
+    document.addEventListener("click", (event) => {
+      const link = event.target && event.target.closest ? event.target.closest("[data-order-plan]") : null;
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (typeof history.replaceState !== "function") return;
+      event.preventDefault();
+      history.replaceState(null, "", link.hash);
+      followHash();
+    });
     window.addEventListener("hashchange", followHash);
     followHash();
   }
@@ -265,7 +290,7 @@
           observer.unobserve(el);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
     document.querySelectorAll("main section:not(.hero)").forEach((el) => {
       el.classList.add("reveal");
       observer.observe(el);
