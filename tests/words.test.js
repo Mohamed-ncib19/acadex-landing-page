@@ -103,9 +103,13 @@ test("the licence for life is said in the hero, the steps, the plans and the for
 
 test("the hero title turns through the four audiences, starting with the title itself", () => {
   for (const lang of LANGS) {
-    const frames = dict[lang].hero_rotate.split("|").map((frame) => frame.trim().split(" / "));
+    const marked = dict[lang].hero_rotate.split("|").map((frame) => frame.trim().split(" / "));
+    const noun = marked[0].findIndex((text) => text.startsWith("*"));
+    assert.ok(noun >= 0, `${lang}: the audience line is marked with *`);
+    assert.ok(marked.every((frame) => frame.length === marked[0].length && frame[noun].startsWith("*") && frame.filter((text) => text.startsWith("*")).length === 1),
+      `${lang}: every frame has the same lines, the audience on the same one`);
+    const frames = marked.map((frame) => frame.map((text) => text.replace(/^\*/, "")));
     assert.equal(frames.length, 4, `${lang}: école, soutien, formation, langues`);
-    assert.ok(frames.every((frame) => frame.length === frames[0].length), `${lang}: every frame has the same lines`);
     assert.ok(dict[lang].hero_title.startsWith(frames[0].join(" ")), `${lang}: the first frame is the start of hero_title`);
     assert.equal(new Set(frames.map((frame) => frame.join(" "))).size, 4, `${lang}: four different frames`);
   }

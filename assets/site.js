@@ -326,16 +326,21 @@
   // The page holds the plain title (« Toute votre école sur votre PC. »): that
   // is what search engines and screen readers get. The script shows, in its
   // place, the same words with the audience turning (école, centre de soutien…).
-  // Each frame of hero_rotate is « lead / noun »; a line that does not change
-  // between two frames stays still. Not started for visitors who ask for less
-  // motion; paused while the title is off screen or the tab is hidden.
+  // Each frame of hero_rotate is its lines, split by « / »; the line marked
+  // with « * » is the audience, the only words that move. The other lines only
+  // change when grammar asks (Toute → Tout, كلها → كله), in place, without
+  // motion. Not started for visitors who ask for less motion; paused while the
+  // title is off screen or the tab is hidden.
   (() => {
     const title = document.querySelector(".hero-title");
-    const frames = tr("hero_rotate").split("|").map((frame) => frame.trim().split(" / "));
-    if (!title || reducedMotion || frames.length < 2 || !("IntersectionObserver" in window)) return;
+    const marked = tr("hero_rotate").split("|").map((frame) => frame.trim().split(" / "));
+    if (!title || reducedMotion || marked.length < 2 || !("IntersectionObserver" in window)) return;
+    const nounLine = marked[0].findIndex((text) => text.charAt(0) === "*");
+    const frames = marked.map((frame) => frame.map((text) => text.replace(/^\*/, "")));
     const full = title.textContent;
     const lines = frames[0].length;
-    if (frames.some((frame) => frame.length !== lines) || full.indexOf(frames[0].join(" ")) !== 0) return;
+    if (nounLine < 0 || marked.some((frame) => frame.length !== lines || frame[nounLine].charAt(0) !== "*")) return;
+    if (full.indexOf(frames[0].join(" ")) !== 0) return;
 
     const span = (className, text) => {
       const el = document.createElement("span");
@@ -348,7 +353,7 @@
     // One row per line; in a row, one item per distinct text, all in the same cell.
     const rows = [];
     for (let line = 0; line < lines; line += 1) {
-      const row = span("hero-rot " + (line === lines - 1 ? "hero-rot-noun" : "hero-rot-lead"));
+      const row = span("hero-rot " + (line === nounLine ? "hero-rot-noun" : "hero-rot-still"));
       const items = new Map();
       for (const frame of frames) {
         if (!items.has(frame[line])) items.set(frame[line], row.appendChild(span("hero-rot-item", frame[line])));
@@ -357,7 +362,8 @@
       rows.push({ items, row });
       shown.appendChild(row);
     }
-    shown.appendChild(span("hero-rest", full.slice(frames[0].join(" ").length).trim()));
+    const rest = full.slice(frames[0].join(" ").length).trim();
+    if (rest) shown.appendChild(span("hero-rest", rest));
     title.replaceChildren(span("sr-only", full), shown);
 
     let at = 0;
@@ -369,6 +375,11 @@
         const from = items.get(frames[at][line]);
         const to = items.get(frames[next][line]);
         if (from === to) return;
+        if (line !== nounLine) {
+          // Grammar only: swapped in place while the audience crosses over.
+          setTimeout(() => { from.classList.remove("is-on"); to.classList.add("is-on"); }, 275);
+          return;
+        }
         from.classList.remove("is-on");
         from.classList.add("is-off");
         setTimeout(() => from.classList.remove("is-off"), 700);

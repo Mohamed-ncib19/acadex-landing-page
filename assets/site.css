@@ -448,6 +448,8 @@ main > .hero { padding-block: 56px 88px; overflow: clip; isolation: isolate; }
 .hero-rot-item.is-on { opacity: 1; transform: none; }
 .hero-rot-item.is-off { opacity: 0; transform: translateY(-0.45em); }
 .hero-rot-noun .hero-rot-item { padding-block-end: 0.06em; color: var(--accent-strong); white-space: nowrap; }
+/* The other lines never move: only their grammar changes, in place. */
+.hero-rot-still .hero-rot-item { transform: none; transition: none; }
 @media (max-width: 759px) { .hero-rot-noun { font-size: min(1em, 9.6vw); } }
 .hero-sub {
   margin-block-start: 20px;
