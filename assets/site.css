@@ -312,7 +312,7 @@ main > section { position: relative; padding-block: 80px; }
 @media (min-width: 760px) { .nav-cta { display: inline-flex; } }
 
 /* ── Screenshots, framed as the app's window ─────────────────
-   Frames of the demo video, caption bar included: always shown whole. The
+   The app itself at 1280 px wide, light theme: always shown whole. The
    window controls are drawn the Windows way round, as in the app. */
 .shot {
   position: relative;
