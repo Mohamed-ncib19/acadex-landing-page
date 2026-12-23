@@ -33,7 +33,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/shots/finance.webp?v=f324575e27" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=1be1f15e2f">
+<link rel="stylesheet" href="/assets/site.css?v=ea5a245c30">
 <script src="/assets/analytics.js?v=a542c86d7a" defer></script>
 <script src="/assets/plans.js?v=4f72c7448e" defer></script>
 <script src="/assets/order.js?v=4cf15b65b9" defer></script>
@@ -44,6 +44,9 @@
 
 <!-- ── Icons: drawn once, used by reference (decoration only) ── -->
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-plan-essentiel" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-plan-plus" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></symbol>
+  <symbol id="i-plan-complet" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
   <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10.5l7-4 7 4V21M10 21v-4.5h4V21M12 6.5V2.5l3.2 1.3L12 5"/><path d="M8.5 13h.01M15.5 13h.01"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9.5V15"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.5C4.5 4.5 8 4 12 6c4-2 7.5-1.5 9.5-.5V19c-2-1-5.5-1.5-9.5.5-4-2-7.5-1.5-9.5-.5z"/><path d="M12 6v13.5"/></symbol>
@@ -316,6 +319,7 @@
       <h2 class="sec-title">Choisissez votre plan</h2>
       <div class="plan-grid">
         <article class="plan" data-plan="essentiel">
+          <span class="ico plan-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plan-essentiel"/></svg></span>
           <h3 class="plan-name">Essentiel</h3>
           <p class="plan-tag">Le quotidien de l'école : gestion, planning, présence, encaissements, impressions.</p>
           <p class="plan-price"><span class="plan-amount" data-price="essentiel">150 DT</span></p>
@@ -332,6 +336,7 @@
         </article>
 
         <article class="plan" data-plan="plus">
+          <span class="ico plan-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plan-plus"/></svg></span>
           <h3 class="plan-name">Plus</h3>
           <p class="plan-tag">Tout l'Essentiel, plus l'import Excel et la sauvegarde cloud automatique.</p>
           <p class="plan-price"><del class="plan-old" data-old-price="plus">450 DT</del> <span class="plan-amount" data-price="plus">249 DT</span></p>
@@ -347,6 +352,7 @@
 
         <article class="plan plan-complet" data-plan="complet">
           <p class="plan-ribbon">Tout inclus</p>
+          <span class="ico plan-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plan-complet"/></svg></span>
           <h3 class="plan-name">Complet</h3>
           <p class="plan-tag">Tout le Plus, plus le pilotage de l'école : analyses, rapports, exports et audit.</p>
           <p class="plan-price"><del class="plan-old" data-old-price="complet">600 DT</del> <span class="plan-amount" data-price="complet">299 DT</span></p>
